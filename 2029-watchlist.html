@@ -230,29 +230,6 @@ DMVExposureHoops Monthly Watchlist
 
 <!-- MONTH BUTTONS -->
 
-<div class="month-buttons">
-
-<button
-class="month-button active"
-id="septemberButton"
-onclick="showMonth('september')">
-
-September 2026
-
-</button>
-
-<button
-class="month-button"
-id="octoberButton"
-onclick="showMonth('october')">
-
-October 2026
-
-</button>
-
-</div>
-
-
 <!-- =========================
      SEPTEMBER 2026
 ========================= -->
@@ -674,92 +651,54 @@ function showMonth(month) {
 .player-profile-link:hover{color:#ff8a33;text-decoration:underline}
 .watchlist-no-results{display:none;text-align:center;color:#aaa;padding:18px}
 </style>
-<script>
+
+
+
+<script id="2028-style-month-dropdown-and-search">
 (function(){
- const input=document.getElementById('watchlistSearch');
- if(!input)return;
- const cards=[...document.querySelectorAll('.player')];
- const noResults=document.getElementById('watchlistNoResults');
- const profiles=typeof players !== 'undefined' ? players : [];
- const profileFor=name=>profiles.find(p=>p.name.toLowerCase()===name.trim().toLowerCase());
- cards.forEach(card=>{
-   const nameEl=card.querySelector('.player-name')||card.querySelector('h3');
-   if(!nameEl)return;
-   const name=nameEl.textContent.replace(/^\s*\d+[.)]?\s*/,'').trim();
-   const p=profileFor(name);
-   if(p && !nameEl.querySelector('a')){
-     const a=document.createElement('a');
-     a.className='player-profile-link';
-     a.href='player.html?name='+encodeURIComponent(p.name);
-     a.textContent=name;
-     nameEl.textContent='';
-     nameEl.appendChild(a);
-   }
- });
- function filter(){
-   const q=input.value.trim().toLowerCase();
-   let shown=0;
-   cards.forEach(card=>{
-     const name=card.querySelector('.player-name')||card.querySelector('h3');
-     const match=!q||(name&&name.textContent.toLowerCase().includes(q));
-     card.style.display=match?'':'none';
-     if(match)shown++;
-   });
-   if(noResults)noResults.style.display=q&&shown===0?'block':'none';
+ const months=[{id:"september",label:"September 2026"},{id:"october",label:"October 2026"}];
+ const oldInput=document.getElementById("watchlistSearch")||document.getElementById("search");
+ if(!oldInput)return;
+ const input=oldInput.cloneNode(true); input.id="watchlistSearch"; oldInput.replaceWith(input);
+ let select=document.getElementById("month");
+ if(!select){select=document.createElement("select");select.id="month";select.setAttribute("aria-label","Choose watchlist month");input.parentNode.insertBefore(select,input);}
+ select.innerHTML=months.map(m=>'<option value="'+m.id+'">'+m.label+'</option>').join("");
+ select.className="month-select";
+ const controls=document.createElement("div");controls.className="controls";select.parentNode.insertBefore(controls,select);controls.appendChild(select);
+ document.querySelectorAll(".month-buttons").forEach(el=>el.remove());
+ let noResults=document.getElementById("watchlistNoResults");
+ if(!noResults){noResults=document.createElement("p");noResults.id="watchlistNoResults";input.insertAdjacentElement("afterend",noResults);}
+ noResults.className="watchlist-no-results";noResults.textContent="No players match your search.";
+ function filterPlayers(){
+  const q=input.value.trim().toLowerCase(),section=document.getElementById(select.value);
+  const cards=section?[...section.querySelectorAll(".player")]:[];let count=0;
+  cards.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.style.display=match?"":"none";if(match)count++;});
+  noResults.style.display=q&&count===0?"block":"none";
  }
- input.addEventListener('input',filter);
+ function showSelectedMonth(){
+  months.forEach(m=>{const section=document.getElementById(m.id);if(!section)return;const visible=m.id===select.value;section.style.display=visible?"block":"none";section.querySelectorAll(".watchlist").forEach(list=>list.classList.toggle("active",visible));});
+  filterPlayers();
+ }
+ select.addEventListener("change",showSelectedMonth);input.addEventListener("input",filterPlayers);
+ function linkProfiles(){
+  const profiles=typeof players!=="undefined"?players:[];
+  months.forEach(m=>{const section=document.getElementById(m.id);if(!section)return;section.querySelectorAll(".player").forEach(card=>{
+   const nameEl=card.querySelector(".player-name")||card.querySelector("h3");if(!nameEl||nameEl.querySelector("a"))return;
+   const name=nameEl.textContent.replace(/^\s*\d+[.)]?\s*/,"").trim();
+   const match=profiles.find(p=>p.name.toLowerCase()===name.toLowerCase());
+   if(match){const a=document.createElement("a");a.href="player.html?name="+encodeURIComponent(match.name);a.className="player-profile-link";a.textContent=name;nameEl.textContent="";nameEl.appendChild(a);}
+  });});
+ }
+ linkProfiles();showSelectedMonth();
 })();
 </script>
-<style id="consistent-watchlist-layout">
-/* Shared watchlist card layout: one full-width row per player */
-.watchlist{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:850px!important;margin:0 auto!important}
-.watchlist .player{width:100%!important;min-height:88px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;padding:18px 22px!important;margin:0!important;background:linear-gradient(110deg,#17191d,#121316)!important;border:1px solid #303238!important;border-radius:22px!important;border-left:1px solid #303238!important;box-shadow:none!important;transform:none!important}
-.watchlist .rank{flex:0 0 48px!important;width:48px!important;color:#ff6a00!important;font-size:22px!important;font-weight:900!important}
-.watchlist .player-info{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important}
-.watchlist .player-name{font-size:20px!important;font-weight:800!important;color:#f7f7f8!important;margin:0!important}
-.watchlist .player-height{margin-left:auto!important;flex:0 0 auto!important;color:#aeb0b5!important;font-size:17px!important;font-weight:400!important}
-.watchlist .player:hover{border-color:#41444b!important}
-.watchlist-search{display:block!important;width:min(100%,620px)!important;margin:18px auto 28px!important;padding:15px 18px!important;background:#151515!important;color:#fff!important;border:1px solid #3b3d42!important;border-radius:12px!important;font-size:17px!important}
+<style id="dropdown-watchlist-controls">
+.controls{display:flex;justify-content:center;margin:24px 0 18px}
+.month-select{width:min(100%,620px);background:#151515;color:#fff;border:1px solid #444;padding:15px 18px;border-radius:12px;font-size:17px}
+.watchlist-search{display:block;width:min(100%,620px);margin:18px auto 24px;padding:15px 18px;background:#151515;color:#fff;border:1px solid #3b3d42;border-radius:12px;font-size:17px}
 .watchlist-no-results{display:none;text-align:center;color:#aaa;padding:18px}
-@media(max-width:600px){.watchlist .player{padding:17px 15px!important;gap:10px!important}.watchlist .rank{flex-basis:42px!important;width:42px!important;font-size:20px!important}.watchlist .player-name{font-size:17px!important}.watchlist .player-height{font-size:15px!important}}
+.player-profile-link{color:inherit;text-decoration:none}
+.player-profile-link:hover{color:#ff8a33;text-decoration:underline}
 </style>
-<script id="shared-watchlist-search-and-profile-links">
-(function(){
- const input=document.getElementById('watchlistSearch')||document.getElementById('search');
- const empty=document.getElementById('watchlistNoResults');
- const profileData=typeof players!=='undefined'?players:[];
- function prepareCards(){
-  document.querySelectorAll('.watchlist .player, .player-list .player, #september .player, #october .player').forEach(card=>{
-   const nameEl=card.querySelector('.player-name')||card.querySelector('.player-info h3')||card.querySelector('h3');
-   if(!nameEl)return;
-   const clean=nameEl.textContent.replace(/^\\s*\\d+[.)]?\\s*/,'').trim();
-   const height=card.querySelector('.player-height');
-   const info=card.querySelector('.player-info');
-   if(height&&info&&height.parentElement!==card)card.appendChild(height);
-   const match=profileData.find(p=>p.name.toLowerCase()===clean.toLowerCase());
-   if(match&&!nameEl.querySelector('a')){
-    const a=document.createElement('a');a.href='player.html?name='+encodeURIComponent(match.name);a.className='player-profile-link';a.textContent=nameEl.textContent;a.style.color='inherit';a.style.textDecoration='none';nameEl.textContent='';nameEl.appendChild(a);
-   }
-  });
- }
- function filterCards(){
-  if(!input)return;
-  const q=input.value.trim().toLowerCase();
-  const cards=[...document.querySelectorAll('.watchlist .player, #september .player, #october .player')];
-  let shown=0;
-  cards.forEach(card=>{
-   const visible=!q||card.textContent.toLowerCase().includes(q);
-   card.style.display=visible?'':'none';
-   if(visible)shown++;
-  });
-  if(empty)empty.style.display=q&&shown===0?'block':'none';
- }
- prepareCards();
- if(input){input.addEventListener('input',filterCards);if(input.value)filterCards();}
- document.querySelectorAll('.month-button,.month-buttons button').forEach(btn=>btn.addEventListener('click',()=>setTimeout(()=>{prepareCards();filterCards()},0)));
- const observer=new MutationObserver(()=>{prepareCards();filterCards()});
- document.querySelectorAll('.watchlist,#september,#october').forEach(el=>observer.observe(el,{childList:true,subtree:true}));
-})();
-</script>
 </body>
 </html>
