@@ -505,5 +505,56 @@
  input.addEventListener('input',filter);
 })();
 </script>
+<style id="consistent-watchlist-layout">
+/* Shared watchlist card layout: one full-width row per player */
+.watchlist{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:850px!important;margin:0 auto!important}
+.watchlist .player{width:100%!important;min-height:88px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;padding:18px 22px!important;margin:0!important;background:linear-gradient(110deg,#17191d,#121316)!important;border:1px solid #303238!important;border-radius:22px!important;border-left:1px solid #303238!important;box-shadow:none!important;transform:none!important}
+.watchlist .rank{flex:0 0 48px!important;width:48px!important;color:#ff6a00!important;font-size:22px!important;font-weight:900!important}
+.watchlist .player-info{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important}
+.watchlist .player-name{font-size:20px!important;font-weight:800!important;color:#f7f7f8!important;margin:0!important}
+.watchlist .player-height{margin-left:auto!important;flex:0 0 auto!important;color:#aeb0b5!important;font-size:17px!important;font-weight:400!important}
+.watchlist .player:hover{border-color:#41444b!important}
+.watchlist-search{display:block!important;width:min(100%,620px)!important;margin:18px auto 28px!important;padding:15px 18px!important;background:#151515!important;color:#fff!important;border:1px solid #3b3d42!important;border-radius:12px!important;font-size:17px!important}
+.watchlist-no-results{display:none;text-align:center;color:#aaa;padding:18px}
+@media(max-width:600px){.watchlist .player{padding:17px 15px!important;gap:10px!important}.watchlist .rank{flex-basis:42px!important;width:42px!important;font-size:20px!important}.watchlist .player-name{font-size:17px!important}.watchlist .player-height{font-size:15px!important}}
+</style>
+<script id="shared-watchlist-search-and-profile-links">
+(function(){
+ const input=document.getElementById('watchlistSearch')||document.getElementById('search');
+ const empty=document.getElementById('watchlistNoResults');
+ const profileData=typeof players!=='undefined'?players:[];
+ function prepareCards(){
+  document.querySelectorAll('.watchlist .player, .player-list .player, #september .player, #october .player').forEach(card=>{
+   const nameEl=card.querySelector('.player-name')||card.querySelector('.player-info h3')||card.querySelector('h3');
+   if(!nameEl)return;
+   const clean=nameEl.textContent.replace(/^\\s*\\d+[.)]?\\s*/,'').trim();
+   const height=card.querySelector('.player-height');
+   const info=card.querySelector('.player-info');
+   if(height&&info&&height.parentElement!==card)card.appendChild(height);
+   const match=profileData.find(p=>p.name.toLowerCase()===clean.toLowerCase());
+   if(match&&!nameEl.querySelector('a')){
+    const a=document.createElement('a');a.href='player.html?name='+encodeURIComponent(match.name);a.className='player-profile-link';a.textContent=nameEl.textContent;a.style.color='inherit';a.style.textDecoration='none';nameEl.textContent='';nameEl.appendChild(a);
+   }
+  });
+ }
+ function filterCards(){
+  if(!input)return;
+  const q=input.value.trim().toLowerCase();
+  const cards=[...document.querySelectorAll('.watchlist .player, #september .player, #october .player')];
+  let shown=0;
+  cards.forEach(card=>{
+   const visible=!q||card.textContent.toLowerCase().includes(q);
+   card.style.display=visible?'':'none';
+   if(visible)shown++;
+  });
+  if(empty)empty.style.display=q&&shown===0?'block':'none';
+ }
+ prepareCards();
+ if(input){input.addEventListener('input',filterCards);if(input.value)filterCards();}
+ document.querySelectorAll('.month-button,.month-buttons button').forEach(btn=>btn.addEventListener('click',()=>setTimeout(()=>{prepareCards();filterCards()},0)));
+ const observer=new MutationObserver(()=>{prepareCards();filterCards()});
+ document.querySelectorAll('.watchlist,#september,#october').forEach(el=>observer.observe(el,{childList:true,subtree:true}));
+})();
+</script>
 </body>
 </html>
