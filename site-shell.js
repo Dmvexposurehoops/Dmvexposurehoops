@@ -1,5 +1,6 @@
 (() => {
   const links = [
+    ["Home","index.html"],
     ["Player Profiles","players.html"],
     ["Articles","articles.html"],
     ["Watchlists","watchlists.html"],
