@@ -2,4 +2,4 @@
 const i=Number(new URLSearchParams(location.search).get('id')),a=articles[i],root=document.getElementById('article');if(!a){root.textContent='Article not found.'}else{document.title=a.title+' | DMVExposureHoops';const meta=document.createElement('div');meta.className='eyebrow';meta.textContent='CLASS OF '+(a.classYear||'—')+' · '+(a.date||'');const h=document.createElement('h1');h.textContent=a.title;const p=document.createElement('p');p.className='full-content';p.style.whiteSpace='pre-line';p.textContent=a.content||'';root.append(meta,h,p)}
 </script><script src="SearchIndex.js?v=20261206"></script>
 <script src="site-search.js?v=20261206"></script>
-</body></html>
+<script src="site-shell.js?v=20261206"></script></body></html>
