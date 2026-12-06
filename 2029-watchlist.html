@@ -50,6 +50,26 @@ padding:18px;
 .player h3{margin:0 0 8px}
 .height{color:#aaa}
 footer{text-align:center;padding:35px;color:#666}
+
+/* Mobile-first vertical list: never create side-by-side player columns */
+.players{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-flow:row!important;
+ gap:15px!important;
+ width:100%!important;
+ max-width:100%!important;
+}
+.players>.player{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.container{width:100%!important;max-width:760px!important}
+
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -81,6 +101,7 @@ Monthly DMVExposureHoops watchlist for the Class of 2029
 
 <select id="month" onchange="displayPlayers()">
 <option value="september">September 2026</option>
+<option value="october">October 2026</option>
 </select>
 
 </div>
@@ -180,18 +201,20 @@ displayPlayers();
 
 <script src="Players.js"></script>
 <script>
-function linkPlayerProfiles(){
- const profiles=typeof players!=="undefined"?players:[];
- document.querySelectorAll("#players .player").forEach(card=>{
-  const h=card.querySelector("h3"); if(!h||h.querySelector("a"))return;
-  const name=h.textContent.replace(/^\\s*\\d+[.)]?\\s*/,"").trim();
-  const p=profiles.find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(p){const a=document.createElement("a");a.href="player.html?name="+encodeURIComponent(p.name);a.className="player-profile-link";a.textContent=h.textContent;a.style.color="inherit";a.style.textDecoration="none";h.textContent="";h.appendChild(a);}
- });
-}
-const originalDisplayPlayers=displayPlayers;
-displayPlayers=function(){originalDisplayPlayers();linkPlayerProfiles();};
-linkPlayerProfiles();
+(function(){
+ const profiles=typeof players !== 'undefined' ? players : [];
+ function linkProfiles(){
+  document.querySelectorAll('#players .player').forEach(card=>{
+   const h=card.querySelector('h3'); if(!h||h.querySelector('a'))return;
+   const name=h.textContent.replace(/^\\s*\\d+[.)]?\\s*/,'').trim();
+   const p=profiles.find(x=>x.name.toLowerCase()===name.toLowerCase());
+   if(p){const a=document.createElement('a');a.href='player.html?name='+encodeURIComponent(p.name);a.className='player-profile-link';a.style.color='inherit';a.style.textDecoration='none';a.textContent=h.textContent;h.textContent='';h.appendChild(a);}
+  });
+ }
+ const original=window.displayPlayers;
+ if(typeof original==='function'){window.displayPlayers=function(){original();linkProfiles();};}
+ linkProfiles();
+})();
 </script>
 <style>.player-profile-link:hover{color:#ff8a33!important;text-decoration:underline!important}</style>
 </body>
