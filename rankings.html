@@ -13,6 +13,6 @@
 const selector=document.getElementById('classSelect'),frame=document.getElementById('classFrame');
 function prepareFrame(){try{const d=frame.contentDocument;if(!d)return;const style=d.createElement('style');style.textContent='header, nav, footer, .logo{display:none!important} body{background:#080808!important} .container{padding-top:18px!important} h1,.subtitle{display:none!important}';d.head.appendChild(style);const resize=()=>{frame.style.height=Math.max(650,d.documentElement.scrollHeight,d.body.scrollHeight)+'px'};resize();setTimeout(resize,250);setTimeout(resize,800);d.querySelectorAll('button,select,input').forEach(el=>el.addEventListener('click',()=>setTimeout(resize,150)));}catch(e){frame.style.height='1800px'}}
 selector.addEventListener('change',()=>{frame.src=selector.value});frame.addEventListener('load',prepareFrame);prepareFrame();
-</script><script src="SearchIndex.js"></script>
-<script src="site-search.js"></script>
+</script><script src="SearchIndex.js?v=20261206"></script>
+<script src="site-search.js?v=20261206"></script>
 </body></html>
