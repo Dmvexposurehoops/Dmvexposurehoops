@@ -4,7 +4,7 @@
     const header=document.querySelector('header,.top');
     const wrap=document.createElement('div');
     wrap.className='site-global-search';
-    wrap.style.cssText='position:relative;display:block;flex:1 1 100%;width:100%;max-width:560px;min-width:220px;margin:10px 0 0 auto;z-index:100;';
+    wrap.style.cssText='position:relative;display:block;flex:0 1 300px;width:clamp(130px,28vw,300px);max-width:300px;min-width:130px;margin:0 10px 0 auto;z-index:100;';
     const input=document.createElement('input');
     input.type='search';
     input.placeholder='Search players, articles, rankings, watchlists...';
@@ -17,7 +17,7 @@
     panel.setAttribute('role','listbox');
     panel.style.cssText='position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:99999;max-height:60vh;overflow:auto;background:#15171a;border:1px solid #454a51;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:6px;';
     wrap.append(input,panel);
-    if(header) header.appendChild(wrap);
+    if(header){const menu=header.querySelector('.de-menu-wrap');if(menu)header.insertBefore(wrap,menu);else header.appendChild(wrap);}
     else document.body.insertBefore(wrap,document.body.firstChild);
     const data=Array.isArray(window.siteSearchIndex)?window.siteSearchIndex:[];
     function render(){
