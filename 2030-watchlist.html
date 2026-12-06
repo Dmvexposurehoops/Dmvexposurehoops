@@ -1,207 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>2030 Watchlist | DMVExposureHoops</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#080808;color:#fff}
+header{background:#111;border-bottom:2px solid #ff6a00;padding:20px;text-align:center}
+.logo{font-size:28px;font-weight:bold}.logo span{color:#ff6a00}
+nav{margin-top:15px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{color:#fff;text-decoration:none;font-size:14px;padding:6px}
+nav a:hover{color:#ff6a00}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+h1{text-align:center;color:#ff6a00;font-size:36px}
+.subtitle{text-align:center;color:#aaa}
+.controls{text-align:center;margin:25px 0}
+select{
+background:#151515;
+color:#fff;
+border:1px solid #ff6a00;
+padding:12px 18px;
+border-radius:7px;
+font-size:16px;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #080808;
-  color: white;
+.search{
+width:100%;
+padding:14px;
+background:#151515;
+border:1px solid #333;
+border-radius:7px;
+color:#fff;
+font-size:16px;
+margin-bottom:20px;
 }
-
-/* HEADER */
-
-header {
-  background: #101010;
-  border-bottom: 2px solid #ff6a00;
-  padding: 20px;
-  text-align: center;
+.players{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:15px;
 }
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
+.player{
+background:#121212;
+border:1px solid #292929;
+border-left:4px solid #ff6a00;
+border-radius:7px;
+padding:18px;
 }
-
-.logo span {
-  color: #ff6a00;
-}
-
-nav {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  padding: 8px 10px;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  background: #ff6a00;
-}
-
-/* MAIN */
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 50px 20px;
-}
-
-.page-title {
-  text-align: center;
-  font-size: 42px;
-  margin-bottom: 10px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #999;
-  font-size: 17px;
-  margin-bottom: 30px;
-}
-
-/* MONTH BUTTONS */
-
-.month-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 35px;
-  flex-wrap: wrap;
-}
-
-.month-button {
-  background: #151515;
-  color: white;
-  border: 1px solid #333;
-  padding: 12px 25px;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.month-button:hover {
-  border-color: #ff6a00;
-}
-
-.month-button.active {
-  background: #ff6a00;
-  border-color: #ff6a00;
-  color: white;
-}
-
-/* WATCHLIST */
-
-.watchlist {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.player {
-  background: #121212;
-  border: 1px solid #292929;
-  border-left: 4px solid #ff6a00;
-  border-radius: 8px;
-  padding: 18px 20px;
-  display: flex;
-  align-items: center;
-  transition: 0.2s;
-}
-
-.player:hover {
-  transform: translateY(-3px);
-  border-color: #ff6a00;
-}
-
-.rank {
-  font-size: 21px;
-  font-weight: bold;
-  color: #ff6a00;
-  width: 45px;
-}
-
-.player-info {
-  flex: 1;
-}
-
-.player-name {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.player-height {
-  color: #999;
-  font-size: 14px;
-}
-
-/* MONTH TITLE */
-
-.month-title {
-  text-align: center;
-  color: #ff6a00;
-  font-size: 26px;
-  margin-bottom: 25px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  color: #666;
-  padding: 40px 20px;
-  font-size: 14px;
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-
-  .watchlist {
-    grid-template-columns: 1fr;
-  }
-
-  .page-title {
-    font-size: 34px;
-  }
-
-}
-
+.player h3{margin:0 0 8px}
+.height{color:#aaa}
+footer{text-align:center;padding:35px;color:#666}
 </style>
-
 <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
 
-
 <header>
-
-<div class="logo">
-DMV<span>Exposure</span>Hoops
-</div>
+<div class="logo">DMV<span>Exposure</span>Hoops</div>
 
 <nav>
 <a href="index.html">Home</a>
@@ -211,494 +67,132 @@ DMV<span>Exposure</span>Hoops
 <a href="rankings.html">Rankings</a>
 <a href="exposure.html">Get Exposure</a>
 </nav>
-
 </header>
 
+<div class="container">
 
-<main class="container">
-
-<h1 class="page-title">
-2030 Watchlist
-</h1>
+<h1>2030 Watchlist</h1>
 
 <p class="subtitle">
-DMVExposureHoops Monthly Watchlist
+Monthly DMVExposureHoops watchlist for the Class of 2030
 </p>
 
+<div class="controls">
 
-<!-- MONTH SELECTOR -->
+<select id="month" onchange="displayPlayers()">
+<option value="september">September 2026</option>
+</select>
 
-<!-- =========================
-     SEPTEMBER
-========================= -->
-
-<input id="watchlistSearch" class="watchlist-search" type="search" placeholder="Search players..." aria-label="Search players"><p id="watchlistNoResults" class="watchlist-no-results">No players match your search.</p>
-
-<div id="september">
-
-<h2 class="month-title">
-September 2026
-</h2>
-
-<div class="watchlist">
-
-
-<div class="player">
-<div class="rank">01</div>
-<div class="player-info">
-<div class="player-name">Jacob Torres</div>
-<div class="player-height">5'10"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">02</div>
-<div class="player-info">
-<div class="player-name">Tamir Orr</div>
-<div class="player-height">6'1"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">03</div>
-<div class="player-info">
-<div class="player-name">Liam Gonzalez</div>
-<div class="player-height">5'11"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">04</div>
-<div class="player-info">
-<div class="player-name">Henry Merritt</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">05</div>
-<div class="player-info">
-<div class="player-name">Mason Gonzalez</div>
-<div class="player-height">5'7"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">06</div>
-<div class="player-info">
-<div class="player-name">DJ Spears</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">07</div>
-<div class="player-info">
-<div class="player-name">Ishamell McCany</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">08</div>
-<div class="player-info">
-<div class="player-name">Kayleb Wilson</div>
-<div class="player-height">6'3"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">09</div>
-<div class="player-info">
-<div class="player-name">Amare Rodriguez</div>
-<div class="player-height">6'1"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">10</div>
-<div class="player-info">
-<div class="player-name">Ricky Anderson</div>
-<div class="player-height">5'11"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">11</div>
-<div class="player-info">
-<div class="player-name">Peyton Scott</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">12</div>
-<div class="player-info">
-<div class="player-name">Dandrea Freeman</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">13</div>
-<div class="player-info">
-<div class="player-name">Andreas Miranda</div>
-<div class="player-height">6'3"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">14</div>
-<div class="player-info">
-<div class="player-name">Marquise Joseph</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">15</div>
-<div class="player-info">
-<div class="player-name">Robert Walker</div>
-<div class="player-height">6'1"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">16</div>
-<div class="player-info">
-<div class="player-name">CJ Ansari</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">17</div>
-<div class="player-info">
-<div class="player-name">Christopher Bou</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">18</div>
-<div class="player-info">
-<div class="player-name">Edwin Morales Chan</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">19</div>
-<div class="player-info">
-<div class="player-name">Dylan Hall</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">20</div>
-<div class="player-info">
-<div class="player-name">Allen Adeoye</div>
-<div class="player-height">5'10"</div>
-</div>
-</div>
-
-
-</div>
-
-</div>
-
-
-<!-- =========================
-     OCTOBER
-========================= -->
-
-<div id="october" style="display: none;">
-
-<h2 class="month-title">
-October 2026
-</h2>
-
-<div class="watchlist">
-
-
-<div class="player">
-<div class="rank">01</div>
-<div class="player-info">
-<div class="player-name">Xavier Guerra</div>
-<div class="player-height">5'7"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">02</div>
-<div class="player-info">
-<div class="player-name">Ry’Leigh Wimbush</div>
-<div class="player-height">5'10"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">03</div>
-<div class="player-info">
-<div class="player-name">Jayvien Rowe</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">04</div>
-<div class="player-info">
-<div class="player-name">Hasaan Stevens</div>
-<div class="player-height">5'5"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">05</div>
-<div class="player-info">
-<div class="player-name">Adrian Peña</div>
-<div class="player-height">5'11"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">06</div>
-<div class="player-info">
-<div class="player-name">Hayden Langerud</div>
-<div class="player-height">5'3"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">07</div>
-<div class="player-info">
-<div class="player-name">Tyrell Pinkney</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">08</div>
-<div class="player-info">
-<div class="player-name">Jeremiah Wureh</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">09</div>
-<div class="player-info">
-<div class="player-name">Amare Rodriguez</div>
-<div class="player-height">6'1"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">10</div>
-<div class="player-info">
-<div class="player-name">Kyan Bissell</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">11</div>
-<div class="player-info">
-<div class="player-name">Mickeal Belcher</div>
-<div class="player-height">5'10"</div>
 </div>
-</div>
-
-<div class="player">
-<div class="rank">12</div>
-<div class="player-info">
-<div class="player-name">Rodney Brimlett</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">13</div>
-<div class="player-info">
-<div class="player-name">Israel Moore</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">14</div>
-<div class="player-info">
-<div class="player-name">Zach Taylor</div>
-<div class="player-height">5'2"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">15</div>
-<div class="player-info">
-<div class="player-name">Abdiel Hernandez</div>
-<div class="player-height">5'8"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">16</div>
-<div class="player-info">
-<div class="player-name">Ifeanyi Simon Duru</div>
-<div class="player-height">5'10"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">17</div>
-<div class="player-info">
-<div class="player-name">Uriah Smitherman</div>
-<div class="player-height">5'5"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">18</div>
-<div class="player-info">
-<div class="player-name">Mason Savoy</div>
-<div class="player-height">5'11"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">19</div>
-<div class="player-info">
-<div class="player-name">Israel Smith</div>
-<div class="player-height">5'9"</div>
-</div>
-</div>
-
-<div class="player">
-<div class="rank">20</div>
-<div class="player-info">
-<div class="player-name">Karter Hill</div>
-<div class="player-height">6'0"</div>
-</div>
-</div>
 
+<input
+id="search"
+class="search"
+placeholder="Search players..."
+onkeyup="displayPlayers()"
+>
 
-</div>
+<div id="players" class="players"></div>
 
 </div>
-
-</main>
-
-
-<footer>
-
-© 2026 DMVExposureHoops
-
-<br><br>
-
-2030 Watchlist • September & October 2026
-
-</footer>
 
+<footer>© 2026 DMVExposureHoops</footer>
 
 <script>
 
-function showMonth(month) {
+const watchlists = {
+september: [
+["Jacob Torres","5'10\""],
+["Tamir Orr","6'1\""],
+["Liam Gonzalez","5'11\""],
+["Henry Merritt","5'8\""],
+["Mason Gonzalez","5'7\""],
+["DJ Spears","5'9\""],
+["Ishamell McCany","6'0\""],
+["Kayleb Wilson","6'3\""],
+["Amare Rodriguez","6'1\""],
+["Ricky Anderson","5'11\""],
+["Peyton Scott","5'9\""],
+["Dandrea Freeman","5'9\""],
+["Andreas Miranda","6'3\""],
+["Marquise Joseph","5'8\""],
+["Robert Walker","6'1\""],
+["CJ Ansari","5'9\""],
+["Christopher Bou","6'0\""],
+["Edwin Morales Chan","5'9\""],
+["Dylan Hall","6'0\""],
+["Allen Adeoye","5'10\""]
+],
 
-  const september =
-    document.getElementById("september");
+october: [
+["Xavier Guerra","5'7\""],
+["Ry’Leigh Wimbush","5'10\""],
+["Jayvien Rowe","5'8\""],
+["Hasaan Stevens","5'5\""],
+["Adrian Peña","5'11\""],
+["Hayden Langerud","5'3\""],
+["Tyrell Pinkney","6'0\""],
+["Jeremiah Wureh","5'8\""],
+["Amare Rodriguez","6'1\""],
+["Kyan Bissell","5'9\""],
+["Mickeal Belcher","5'10\""],
+["Rodney Brimlett","6'0\""],
+["Israel Moore","5'8\""],
+["Zach Taylor","5'2\""],
+["Abdiel Hernandez","5'8\""],
+["Ifeanyi Simon Duru","5'10\""],
+["Uriah Smitherman","5'5\""],
+["Mason Savoy","5'11\""],
+["Israel Smith","5'9\""],
+["Karter Hill","6'0\""]
+]
+};
 
-  const october =
-    document.getElementById("october");
+function displayPlayers(){
 
-  const septemberButton =
-    document.getElementById("septemberButton");
+const month=document.getElementById("month").value;
+const search=document.getElementById("search").value.toLowerCase();
 
-  const octoberButton =
-    document.getElementById("octoberButton");
+const container=document.getElementById("players");
 
+container.innerHTML="";
 
-  if (month === "september") {
+watchlists[month]
+.filter(player =>
+player[0].toLowerCase().includes(search)
+)
+.forEach((player,index)=>{
 
-    september.style.display = "block";
-    october.style.display = "none";
+container.innerHTML+=`
+<div class="player">
+<h3>${index+1}. ${player[0]}</h3>
+<div class="height">Height: ${player[1]}</div>
+</div>
+`;
 
-    septemberButton.classList.add("active");
-    octoberButton.classList.remove("active");
-
-  }
-
-
-  if (month === "october") {
-
-    september.style.display = "none";
-    october.style.display = "block";
-
-    septemberButton.classList.remove("active");
-    octoberButton.classList.add("active");
-
-  }
+});
 
 }
+
+displayPlayers();
 
 </script>
 
 <script src="Players.js"></script>
-<style>
-.watchlist-search{display:block;width:min(100%,620px);margin:18px auto 24px;padding:14px 16px;background:#151515;color:#fff;border:1px solid #444;border-radius:8px;font-size:16px}
-.watchlist-search:focus{outline:2px solid #ff6a00;outline-offset:2px}
-.player-profile-link{color:inherit;text-decoration:none}
-.player-profile-link:hover{color:#ff8a33;text-decoration:underline}
-.watchlist-no-results{display:none;text-align:center;color:#aaa;padding:18px}
-</style>
-
-
-
-<script id="2028-style-month-dropdown-and-search">
-(function(){
- const months=[{id:"september",label:"September 2026"},{id:"october",label:"October 2026"}];
- const oldInput=document.getElementById("watchlistSearch")||document.getElementById("search");
- if(!oldInput)return;
- const input=oldInput.cloneNode(true); input.id="watchlistSearch"; oldInput.replaceWith(input);
- let select=document.getElementById("month");
- if(!select){select=document.createElement("select");select.id="month";select.setAttribute("aria-label","Choose watchlist month");input.parentNode.insertBefore(select,input);}
- select.innerHTML=months.map(m=>'<option value="'+m.id+'">'+m.label+'</option>').join("");
- select.className="month-select";
- const controls=document.createElement("div");controls.className="controls";select.parentNode.insertBefore(controls,select);controls.appendChild(select);
- document.querySelectorAll(".month-buttons").forEach(el=>el.remove());
- let noResults=document.getElementById("watchlistNoResults");
- if(!noResults){noResults=document.createElement("p");noResults.id="watchlistNoResults";input.insertAdjacentElement("afterend",noResults);}
- noResults.className="watchlist-no-results";noResults.textContent="No players match your search.";
- function filterPlayers(){
-  const q=input.value.trim().toLowerCase(),section=document.getElementById(select.value);
-  const cards=section?[...section.querySelectorAll(".player")]:[];let count=0;
-  cards.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.style.display=match?"":"none";if(match)count++;});
-  noResults.style.display=q&&count===0?"block":"none";
- }
- function showSelectedMonth(){
-  months.forEach(m=>{const section=document.getElementById(m.id);if(!section)return;const visible=m.id===select.value;section.style.display=visible?"block":"none";section.querySelectorAll(".watchlist").forEach(list=>list.classList.toggle("active",visible));});
-  filterPlayers();
- }
- select.addEventListener("change",showSelectedMonth);input.addEventListener("input",filterPlayers);
- function linkProfiles(){
-  const profiles=typeof players!=="undefined"?players:[];
-  months.forEach(m=>{const section=document.getElementById(m.id);if(!section)return;section.querySelectorAll(".player").forEach(card=>{
-   const nameEl=card.querySelector(".player-name")||card.querySelector("h3");if(!nameEl||nameEl.querySelector("a"))return;
-   const name=nameEl.textContent.replace(/^\s*\d+[.)]?\s*/,"").trim();
-   const match=profiles.find(p=>p.name.toLowerCase()===name.toLowerCase());
-   if(match){const a=document.createElement("a");a.href="player.html?name="+encodeURIComponent(match.name);a.className="player-profile-link";a.textContent=name;nameEl.textContent="";nameEl.appendChild(a);}
-  });});
- }
- linkProfiles();showSelectedMonth();
-})();
+<script>
+function linkPlayerProfiles(){
+ const profiles=typeof players!=="undefined"?players:[];
+ document.querySelectorAll("#players .player").forEach(card=>{
+  const h=card.querySelector("h3"); if(!h||h.querySelector("a"))return;
+  const name=h.textContent.replace(/^\\s*\\d+[.)]?\\s*/,"").trim();
+  const p=profiles.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(p){const a=document.createElement("a");a.href="player.html?name="+encodeURIComponent(p.name);a.className="player-profile-link";a.textContent=h.textContent;a.style.color="inherit";a.style.textDecoration="none";h.textContent="";h.appendChild(a);}
+ });
+}
+const originalDisplayPlayers=displayPlayers;
+displayPlayers=function(){originalDisplayPlayers();linkPlayerProfiles();};
+linkPlayerProfiles();
 </script>
-<style id="dropdown-watchlist-controls">
-.controls{display:flex;justify-content:center;margin:24px 0 18px}
-.month-select{width:min(100%,620px);background:#151515;color:#fff;border:1px solid #444;padding:15px 18px;border-radius:12px;font-size:17px}
-.watchlist-search{display:block;width:min(100%,620px);margin:18px auto 24px;padding:15px 18px;background:#151515;color:#fff;border:1px solid #3b3d42;border-radius:12px;font-size:17px}
-.watchlist-no-results{display:none;text-align:center;color:#aaa;padding:18px}
-.player-profile-link{color:inherit;text-decoration:none}
-.player-profile-link:hover{color:#ff8a33;text-decoration:underline}
-</style>
+<style>.player-profile-link:hover{color:#ff8a33!important;text-decoration:underline!important}</style>
 </body>
 </html>
