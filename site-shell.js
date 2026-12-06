@@ -31,15 +31,17 @@
     .de-menu-button[aria-expanded="true"] span:first-child{transform:translateY(9px) rotate(45deg)!important}
     .de-menu-button[aria-expanded="true"] span:nth-child(2){opacity:0!important}
     .de-menu-button[aria-expanded="true"] span:last-child{transform:translateY(-9px) rotate(-45deg)!important}
-    .site-global-search{position:relative!important;z-index:1!important;min-width:0!important}\n    .de-menu-panel{position:absolute!important;z-index:40!important;top:calc(100% + 13px)!important;right:0!important;width:min(290px,calc(100vw - 32px))!important;padding:10px!important;display:none!important;flex-direction:column!important;gap:3px!important;background:#17191d!important;border:1px solid #343941!important;border-radius:14px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+    .site-search-row{position:relative!important;z-index:5!important;display:flex!important;justify-content:flex-end!important;width:100%!important;padding:10px clamp(16px,4vw,48px)!important;box-sizing:border-box!important;background:transparent!important}\n    .site-global-search{position:relative!important;z-index:5!important;display:block!important;flex:0 1 320px!important;width:min(320px,100%)!important;max-width:320px!important;min-width:0!important;margin:0!important}\n    .site-global-search input{width:100%!important}\n    .de-menu-panel{position:absolute!important;z-index:40!important;top:calc(100% + 13px)!important;right:0!important;width:min(290px,calc(100vw - 32px))!important;padding:10px!important;display:none!important;flex-direction:column!important;gap:3px!important;background:#17191d!important;border:1px solid #343941!important;border-radius:14px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
     .de-menu-panel[data-open="true"]{display:flex!important}
     .de-menu-panel a,.de-theme-toggle{display:flex!important;width:100%!important;align-items:center!important;padding:12px 13px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#f5f6f8!important;text-decoration:none!important;font:650 14px/1.3 inherit!important;text-align:left!important;cursor:pointer!important}
     .de-menu-panel a:hover,.de-theme-toggle:hover{background:rgba(255,116,23,.14)!important;color:var(--de-orange,#ff7417)!important}
     .de-menu-divider{height:1px!important;background:var(--de-line,#343941)!important;margin:6px 4px!important}
-    @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 16px!important;flex-wrap:wrap!important}.de-brand{order:1!important}.de-menu-wrap{order:2!important}.site-global-search{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important;margin:4px 0 0!important}.de-menu-button{width:44px!important;height:44px!important}}
+    @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 16px!important;flex-wrap:nowrap!important}.de-brand{order:1!important}.de-menu-wrap{order:2!important}.site-search-row{padding:8px 16px!important}.site-global-search{flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important}.de-menu-button{width:44px!important;height:44px!important}}
   `;
   document.head.appendChild(style);
   const oldHeader = document.querySelector("body > header");
+  const searchWrap = document.querySelector(".site-global-search");
+  if (searchWrap && searchWrap.parentElement) searchWrap.parentElement.removeChild(searchWrap);
   const header = document.createElement("header");
   header.className = "de-site-header";
   const brand = document.createElement("a");
@@ -73,4 +75,5 @@
   document.addEventListener("click",e=>{if(!wrap.contains(e.target)){panel.setAttribute("data-open","false");button.setAttribute("aria-expanded","false")}});
   wrap.append(button,panel);header.append(brand,wrap);
   if(oldHeader)oldHeader.replaceWith(header);else document.body.insertBefore(header,document.body.firstChild);
+  if(searchWrap){const searchRow=document.createElement("div");searchRow.className="site-search-row";searchRow.appendChild(searchWrap);header.insertAdjacentElement("afterend",searchRow);}
 })();
