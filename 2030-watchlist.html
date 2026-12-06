@@ -177,30 +177,6 @@ container.innerHTML+=`
 displayPlayers();
 
 </script>
-<script src="Players.js"></script>
-<script>
-const renderWatchlist = window.displayPlayers;
-window.displayPlayers = function() {
-  renderWatchlist();
-  const profileData = typeof players !== "undefined" ? players : [];
-  document.querySelectorAll("#players .player h3").forEach(heading => {
-    if (heading.querySelector("a")) return;
-    const playerName = heading.textContent.replace(/^\s*\d+[.)]?\s*/, "").trim();
-    const profile = profileData.find(p => p.name.toLowerCase() === playerName.toLowerCase());
-    if (!profile) return;
-    const link = document.createElement("a");
-    link.href = "player.html?name=" + encodeURIComponent(profile.name);
-    link.textContent = heading.textContent;
-    link.className = "player-profile-link";
-    link.style.color = "inherit";
-    link.style.textDecoration = "none";
-    heading.textContent = "";
-    heading.appendChild(link);
-  });
-};
-displayPlayers();
-</script>
-<style>.player-profile-link:hover{color:#ff8a33!important;text-decoration:underline!important}</style>
 
 <script src="Players.js"></script>
 <script>
