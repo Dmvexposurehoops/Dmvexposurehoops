@@ -35,6 +35,7 @@ Dillard can make shots both on and off the ball, while also using his handle to 
     school: "Forest Park High School",
     aauTeam: "",
     highlightLink: "https://vimeo.com/1172502196?fl=pl&fe=sh",
+    image: "images/gabriel-frempong-profile.jpg",
     bio: `Gabriel Frempong is a 5'10", 170-pound Class of 2028 point guard at Forest Park High School. He is a crafty, shifty three-level scorer who uses his quickness and ball-handling ability to create separation, attack gaps, get downhill, and put pressure on opposing defenses.
 On the defensive end, Frempong brings intensity and a lockdown mentality, using his quickness and effort to make life difficult for opposing guards. His ability to contribute on both ends of the floor makes him a dynamic two-way presence in the backcourt.`
   }
