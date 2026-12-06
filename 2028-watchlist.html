@@ -162,7 +162,7 @@ displayPlayers();
 <script src="Players.js"></script>
 <script>
 (function(){
- const profiles=Array.isArray(window.players)?window.players:[];
+ const profiles=typeof players !== 'undefined' ? players : [];
  function linkProfiles(){
   document.querySelectorAll('#players .player').forEach(card=>{
    const h=card.querySelector('h3'); if(!h||h.querySelector('a'))return;
