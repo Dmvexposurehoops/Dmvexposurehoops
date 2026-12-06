@@ -556,5 +556,6 @@
  document.querySelectorAll('.watchlist,#september,#october').forEach(el=>observer.observe(el,{childList:true,subtree:true}));
 })();
 </script>
+<style id="month-visibility-fix">.watchlist:not(.active){display:none!important}.watchlist.active{display:grid!important}</style>
 </body>
 </html>
