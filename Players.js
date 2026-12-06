@@ -14,6 +14,18 @@ On the defensive end, his shot-blocking ability gives him the potential to disru
 What separates Harris is his high basketball IQ, allowing him to read the game, recognize opportunities, and make smart decisions on the court.`
   },
   {
+    name: "Princeton Dillard",
+    classYear: "2030",
+    height: "5'11\"",
+    weight: "125 lbs",
+    position: "PG/SG",
+    school: "Bassett High School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Princeton Dillard is a 5'11", 125-pound Class of 2030 guard at Bassett High School who plays both point guard and shooting guard. He brings strong ball-handling ability and can create opportunities with the ball in his hands.
+Dillard can make shots both on and off the ball, while also using his handle to get to the basket. His ability to contribute on both sides of the floor gives him ways to impact the game beyond scoring.`
+  },
+  {
     name: "Gabriel Frempong",
     classYear: "2028",
     height: "5'10\"",
