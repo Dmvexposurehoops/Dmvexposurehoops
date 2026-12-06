@@ -2168,12 +2168,4 @@ window.siteSearchIndex = [
     "detail": "Class of 2031 · October 2026",
     "url": "2031-watchlist.html?month=october#player-jayden-chen",
     "searchText": "Jayden Chen 2031 october"
-  },
-  {
-    "name": "Jeremiah Harris",
-    "type": "Article",
-    "detail": "Jeremiah Harris — 2029 Wing/Forward Profile",
-    "url": "article.html?id=0",
-    "searchText": "Jeremiah Harris — 2029 Wing/Forward Profile"
-  }
-];
+  }];
