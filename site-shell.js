@@ -1,0 +1,76 @@
+(() => {
+  const links = [
+    ["Player Profiles","players.html"],
+    ["Articles","articles.html"],
+    ["Watchlists","watchlists.html"],
+    ["Rankings","rankings.html"],
+    ["Get Exposure","exposure.html"]
+  ];
+  const style = document.createElement("style");
+  style.textContent = `
+    :root[data-de-theme="light"]{--de-bg:#f5f7fb;--de-panel:#fff;--de-panel-2:#fff;--de-line:#dce3ee;--de-text:#17243a;--de-muted:#5d6b80;--de-orange:#2563eb;--de-orange-soft:#3b82f6;color-scheme:light}
+    :root[data-de-theme="light"] body{background:#f5f7fb!important;color:#17243a!important}
+    :root[data-de-theme="light"] body:before{background:radial-gradient(ellipse at 85% 0%,rgba(37,99,235,.09),transparent 36%)!important}
+    :root[data-de-theme="light"] header.de-site-header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dce3ee!important}
+    :root[data-de-theme="light"] .de-brand{color:#17243a!important}
+    :root[data-de-theme="light"] .de-menu-panel{background:#fff!important;border-color:#dce3ee!important;box-shadow:0 18px 40px rgba(20,40,80,.16)!important}
+    :root[data-de-theme="light"] .de-menu-panel a,:root[data-de-theme="light"] .de-theme-toggle{color:#17243a!important}
+    :root[data-de-theme="light"] .de-menu-panel a:hover,:root[data-de-theme="light"] .de-theme-toggle:hover{background:#eff6ff!important}
+    :root[data-de-theme="light"] .card,:root[data-de-theme="light"] .player-card,:root[data-de-theme="light"] .article-card,:root[data-de-theme="light"] .ranking,:root[data-de-theme="light"] .watchlist,:root[data-de-theme="light"] .player,:root[data-de-theme="light"] .frame-wrap{background:#fff!important;border-color:#dce3ee!important;box-shadow:0 8px 22px rgba(20,40,80,.06)!important}
+    :root[data-de-theme="light"] h1,:root[data-de-theme="light"] h2,:root[data-de-theme="light"] h3,:root[data-de-theme="light"] h4,:root[data-de-theme="light"] .name,:root[data-de-theme="light"] .player-name{color:#17243a!important}
+    :root[data-de-theme="light"] p,:root[data-de-theme="light"] .school,:root[data-de-theme="light"] .subtitle{color:#5d6b80!important}
+    :root[data-de-theme="light"] input,:root[data-de-theme="light"] select,:root[data-de-theme="light"] textarea{background:#fff!important;color:#17243a!important;border-color:#cbd5e1!important}
+    :root[data-de-theme="light"] footer{background:#eef2f8!important;color:#64748b!important;border-color:#dce3ee!important}
+    .de-site-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%!important;min-height:82px!important;padding:14px clamp(18px,4vw,48px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-direction:row!important;gap:20px!important;background:rgba(15,16,18,.97)!important;border-bottom:1px solid #292d32!important;backdrop-filter:blur(14px)!important}
+    .de-brand{display:inline-flex!important;align-items:center!important;gap:0!important;color:#fff!important;text-decoration:none!important;font-size:clamp(20px,3vw,30px)!important;font-weight:950!important;letter-spacing:-.06em!important;white-space:nowrap!important}
+    .de-brand span{color:var(--de-orange,#ff7417)!important}
+    .de-menu-wrap{position:relative!important;display:flex!important;align-items:center!important}
+    .de-menu-button{width:48px!important;height:48px!important;border:0!important;background:transparent!important;color:var(--de-text,#fff)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:6px!important;cursor:pointer!important;border-radius:10px!important}
+    .de-menu-button:hover{background:rgba(127,127,127,.12)!important}
+    .de-menu-button span{display:block!important;width:31px!important;height:3px!important;border-radius:4px!important;background:currentColor!important;transition:transform .18s,opacity .18s!important}
+    .de-menu-button[aria-expanded="true"] span:first-child{transform:translateY(9px) rotate(45deg)!important}
+    .de-menu-button[aria-expanded="true"] span:nth-child(2){opacity:0!important}
+    .de-menu-button[aria-expanded="true"] span:last-child{transform:translateY(-9px) rotate(-45deg)!important}
+    .de-menu-panel{position:absolute!important;top:calc(100% + 13px)!important;right:0!important;width:min(290px,calc(100vw - 32px))!important;padding:10px!important;display:none!important;flex-direction:column!important;gap:3px!important;background:#17191d!important;border:1px solid #343941!important;border-radius:14px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+    .de-menu-panel[data-open="true"]{display:flex!important}
+    .de-menu-panel a,.de-theme-toggle{display:flex!important;width:100%!important;align-items:center!important;padding:12px 13px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#f5f6f8!important;text-decoration:none!important;font:650 14px/1.3 inherit!important;text-align:left!important;cursor:pointer!important}
+    .de-menu-panel a:hover,.de-theme-toggle:hover{background:rgba(255,116,23,.14)!important;color:var(--de-orange,#ff7417)!important}
+    .de-menu-divider{height:1px!important;background:var(--de-line,#343941)!important;margin:6px 4px!important}
+    @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 16px!important}.de-menu-button{width:44px!important;height:44px!important}}
+  `;
+  document.head.appendChild(style);
+  const oldHeader = document.querySelector("body > header");
+  const header = document.createElement("header");
+  header.className = "de-site-header";
+  const brand = document.createElement("a");
+  brand.className = "de-brand";
+  brand.href = "index.html";
+  brand.innerHTML = 'DMV<span>Exposure</span>Hoops';
+  const wrap = document.createElement("div");
+  wrap.className = "de-menu-wrap";
+  const button = document.createElement("button");
+  button.className = "de-menu-button";
+  button.type = "button";
+  button.setAttribute("aria-label","Open site menu");
+  button.setAttribute("aria-expanded","false");
+  button.innerHTML = "<span></span><span></span><span></span>";
+  const panel = document.createElement("nav");
+  panel.className = "de-menu-panel";
+  panel.setAttribute("aria-label","Site pages");
+  links.forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.textContent=label;panel.appendChild(a)});
+  const divider=document.createElement("div");divider.className="de-menu-divider";panel.appendChild(divider);
+  const theme=document.createElement("button");theme.type="button";theme.className="de-theme-toggle";panel.appendChild(theme);
+  const setTheme = mode => {
+    document.documentElement.setAttribute("data-de-theme",mode);
+    try{localStorage.setItem("dmvexposure-theme",mode)}catch(e){}
+    theme.textContent = mode==="dark" ? "☀  Switch to light mode" : "☾  Switch to dark mode";
+    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=mode==="dark"?"#090a0c":"#f5f7fb";
+  };
+  let saved="dark";try{saved=localStorage.getItem("dmvexposure-theme")||"dark"}catch(e){}
+  setTheme(saved==="light"?"light":"dark");
+  theme.addEventListener("click",()=>setTheme(document.documentElement.getAttribute("data-de-theme")==="dark"?"light":"dark"));
+  button.addEventListener("click",()=>{const open=panel.getAttribute("data-open")==="true";panel.setAttribute("data-open",String(!open));button.setAttribute("aria-expanded",String(!open));button.setAttribute("aria-label",open?"Open site menu":"Close site menu")});
+  document.addEventListener("click",e=>{if(!wrap.contains(e.target)){panel.setAttribute("data-open","false");button.setAttribute("aria-expanded","false")}});
+  wrap.append(button,panel);header.append(brand,wrap);
+  if(oldHeader)oldHeader.replaceWith(header);else document.body.insertBefore(header,document.body.firstChild);
+})();
