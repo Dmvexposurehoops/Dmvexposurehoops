@@ -36,7 +36,7 @@
     .de-menu-panel a,.de-theme-toggle{display:flex!important;width:100%!important;align-items:center!important;padding:12px 13px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#f5f6f8!important;text-decoration:none!important;font:650 14px/1.3 inherit!important;text-align:left!important;cursor:pointer!important}
     .de-menu-panel a:hover,.de-theme-toggle:hover{background:rgba(255,116,23,.14)!important;color:var(--de-orange,#ff7417)!important}
     .de-menu-divider{height:1px!important;background:var(--de-line,#343941)!important;margin:6px 4px!important}
-    @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 16px!important}.de-menu-button{width:44px!important;height:44px!important}}
+    @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 16px!important;flex-wrap:wrap!important}.de-brand{order:1!important}.de-menu-wrap{order:2!important}.site-global-search{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important;margin:4px 0 0!important}.de-menu-button{width:44px!important;height:44px!important}}
   `;
   document.head.appendChild(style);
   const oldHeader = document.querySelector("body > header");
