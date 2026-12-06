@@ -680,7 +680,7 @@ function showMonth(month) {
  if(!input)return;
  const cards=[...document.querySelectorAll('.player')];
  const noResults=document.getElementById('watchlistNoResults');
- const profiles=Array.isArray(window.players)?window.players:[];
+ const profiles=typeof players !== 'undefined' ? players : [];
  const profileFor=name=>profiles.find(p=>p.name.toLowerCase()===name.trim().toLowerCase());
  cards.forEach(card=>{
    const nameEl=card.querySelector('.player-name')||card.querySelector('h3');
