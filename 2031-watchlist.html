@@ -50,26 +50,6 @@ padding:18px;
 .player h3{margin:0 0 8px}
 .height{color:#aaa}
 footer{text-align:center;padding:35px;color:#666}
-
-/* Mobile-first vertical list: never create side-by-side player columns */
-.players{
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-auto-flow:row!important;
- gap:15px!important;
- width:100%!important;
- max-width:100%!important;
-}
-.players>.player{
- display:block!important;
- width:100%!important;
- min-width:0!important;
- max-width:100%!important;
- margin:0!important;
-}
-html,body{width:100%;max-width:100%;overflow-x:hidden}
-.container{width:100%!important;max-width:760px!important}
-
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -101,7 +81,6 @@ Monthly DMVExposureHoops watchlist for the Class of 2031
 
 <select id="month" onchange="displayPlayers()">
 <option value="september">September 2026</option>
-<option value="october">October 2026</option>
 </select>
 
 </div>
@@ -198,6 +177,30 @@ container.innerHTML+=`
 displayPlayers();
 
 </script>
+<script src="Players.js"></script>
+<script>
+const renderWatchlist = window.displayPlayers;
+window.displayPlayers = function() {
+  renderWatchlist();
+  const profileData = typeof players !== "undefined" ? players : [];
+  document.querySelectorAll("#players .player h3").forEach(heading => {
+    if (heading.querySelector("a")) return;
+    const playerName = heading.textContent.replace(/^\s*\d+[.)]?\s*/, "").trim();
+    const profile = profileData.find(p => p.name.toLowerCase() === playerName.toLowerCase());
+    if (!profile) return;
+    const link = document.createElement("a");
+    link.href = "player.html?name=" + encodeURIComponent(profile.name);
+    link.textContent = heading.textContent;
+    link.className = "player-profile-link";
+    link.style.color = "inherit";
+    link.style.textDecoration = "none";
+    heading.textContent = "";
+    heading.appendChild(link);
+  });
+};
+displayPlayers();
+</script>
+<style>.player-profile-link:hover{color:#ff8a33!important;text-decoration:underline!important}</style>
 
 <script src="Players.js"></script>
 <script>
