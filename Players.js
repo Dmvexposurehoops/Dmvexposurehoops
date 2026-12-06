@@ -3,7 +3,7 @@ const players = [
     name: "Jeremiah Harris",
     classYear: "2029",
     height: "6'4\"",
-    weight: "160 lbs",
+    weight: "175 lbs",
     position: "Wing/Forward",
     school: "Woodbridge Senior High School",
     aauTeam: "Bayou Elite",
