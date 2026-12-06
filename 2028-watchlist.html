@@ -159,5 +159,23 @@ displayPlayers();
 
 </script>
 
+<script src="Players.js"></script>
+<script>
+(function(){
+ const profiles=Array.isArray(window.players)?window.players:[];
+ function linkProfiles(){
+  document.querySelectorAll('#players .player').forEach(card=>{
+   const h=card.querySelector('h3'); if(!h||h.querySelector('a'))return;
+   const name=h.textContent.replace(/^\\s*\\d+[.)]?\\s*/,'').trim();
+   const p=profiles.find(x=>x.name.toLowerCase()===name.toLowerCase());
+   if(p){const a=document.createElement('a');a.href='player.html?name='+encodeURIComponent(p.name);a.className='player-profile-link';a.style.color='inherit';a.style.textDecoration='none';a.textContent=h.textContent;h.textContent='';h.appendChild(a);}
+  });
+ }
+ const original=window.displayPlayers;
+ if(typeof original==='function'){window.displayPlayers=function(){original();linkProfiles();};}
+ linkProfiles();
+})();
+</script>
+<style>.player-profile-link:hover{color:#ff8a33!important;text-decoration:underline!important}</style>
 </body>
 </html>
