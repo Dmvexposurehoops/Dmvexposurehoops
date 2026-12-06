@@ -1,4 +1,4 @@
-const siteSearchIndex = [
+window.siteSearchIndex = [
   {
     "name": "Jeremiah Harris",
     "type": "Player Profile",
@@ -1197,11 +1197,277 @@ const siteSearchIndex = [
     "searchText": "Micah Hogg 2028 september"
   },
   {
+    "name": "Lennox Zelaya",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-lennox-zelaya",
+    "searchText": "Lennox Zelaya 2028 september"
+  },
+  {
+    "name": "Bryson Robinson",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-bryson-robinson",
+    "searchText": "Bryson Robinson 2028 september"
+  },
+  {
+    "name": "Carmelo Kalbach IV",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-carmelo-kalbach-iv",
+    "searchText": "Carmelo Kalbach IV 2028 september"
+  },
+  {
+    "name": "Mason Brown",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-mason-brown",
+    "searchText": "Mason Brown 2028 september"
+  },
+  {
+    "name": "Breshun Wilson",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-breshun-wilson",
+    "searchText": "Breshun Wilson 2028 september"
+  },
+  {
+    "name": "MJ Patterson",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-mj-patterson",
+    "searchText": "MJ Patterson 2028 september"
+  },
+  {
+    "name": "Miguel Novoa",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-miguel-novoa",
+    "searchText": "Miguel Novoa 2028 september"
+  },
+  {
+    "name": "Aaron Carswell",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-aaron-carswell",
+    "searchText": "Aaron Carswell 2028 september"
+  },
+  {
+    "name": "Cael Quattlebaum",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-cael-quattlebaum",
+    "searchText": "Cael Quattlebaum 2028 september"
+  },
+  {
+    "name": "Britan Johnson",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-britan-johnson",
+    "searchText": "Britan Johnson 2028 september"
+  },
+  {
+    "name": "Joweliel Cubero",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-joweliel-cubero",
+    "searchText": "Joweliel Cubero 2028 september"
+  },
+  {
+    "name": "Christian Lyle",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-christian-lyle",
+    "searchText": "Christian Lyle 2028 september"
+  },
+  {
+    "name": "Israel Akinnawonu",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-israel-akinnawonu",
+    "searchText": "Israel Akinnawonu 2028 september"
+  },
+  {
+    "name": "Jairus Shaw-Taylor",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-jairus-shaw-taylor",
+    "searchText": "Jairus Shaw-Taylor 2028 september"
+  },
+  {
+    "name": "Correy Johnson",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-correy-johnson",
+    "searchText": "Correy Johnson 2028 september"
+  },
+  {
+    "name": "Kare Evans",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-kare-evans",
+    "searchText": "Kare Evans 2028 september"
+  },
+  {
+    "name": "Eden Mayala",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-eden-mayala",
+    "searchText": "Eden Mayala 2028 september"
+  },
+  {
+    "name": "Tristan Hutchins",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-tristan-hutchins",
+    "searchText": "Tristan Hutchins 2028 september"
+  },
+  {
+    "name": "Kian Towles",
+    "type": "Watchlist",
+    "detail": "Class of 2028 · September 2026",
+    "url": "2028-watchlist.html?month=september#player-kian-towles",
+    "searchText": "Kian Towles 2028 september"
+  },
+  {
     "name": "Noah Vasquez",
     "type": "Watchlist",
     "detail": "Class of 2029 · September 2026",
     "url": "2029-watchlist.html?month=september#player-noah-vasquez",
     "searchText": "Noah Vasquez 2029 september"
+  },
+  {
+    "name": "Julian Soto",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-julian-soto",
+    "searchText": "Julian Soto 2029 september"
+  },
+  {
+    "name": "Kalvin Byrd",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-kalvin-byrd",
+    "searchText": "Kalvin Byrd 2029 september"
+  },
+  {
+    "name": "Heath Collins",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-heath-collins",
+    "searchText": "Heath Collins 2029 september"
+  },
+  {
+    "name": "Kaleb Schrader",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-kaleb-schrader",
+    "searchText": "Kaleb Schrader 2029 september"
+  },
+  {
+    "name": "Mason Wilcox",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-mason-wilcox",
+    "searchText": "Mason Wilcox 2029 september"
+  },
+  {
+    "name": "Zyqoun Roberts",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-zyqoun-roberts",
+    "searchText": "Zyqoun Roberts 2029 september"
+  },
+  {
+    "name": "Jacob Rainey",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-jacob-rainey",
+    "searchText": "Jacob Rainey 2029 september"
+  },
+  {
+    "name": "Jeremiah Harris",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-jeremiah-harris",
+    "searchText": "Jeremiah Harris 2029 september"
+  },
+  {
+    "name": "Joseph McGill",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-joseph-mcgill",
+    "searchText": "Joseph McGill 2029 september"
+  },
+  {
+    "name": "Truett Crosby",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-truett-crosby",
+    "searchText": "Truett Crosby 2029 september"
+  },
+  {
+    "name": "Jace Nunley",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-jace-nunley",
+    "searchText": "Jace Nunley 2029 september"
+  },
+  {
+    "name": "Tyler Adams",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-tyler-adams",
+    "searchText": "Tyler Adams 2029 september"
+  },
+  {
+    "name": "Cameron Moore",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-cameron-moore",
+    "searchText": "Cameron Moore 2029 september"
+  },
+  {
+    "name": "Michael Ealey Jr",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-michael-ealey-jr",
+    "searchText": "Michael Ealey Jr 2029 september"
+  },
+  {
+    "name": "Johann Rodriguez",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-johann-rodriguez",
+    "searchText": "Johann Rodriguez 2029 september"
+  },
+  {
+    "name": "Ayden Burress",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-ayden-burress",
+    "searchText": "Ayden Burress 2029 september"
+  },
+  {
+    "name": "Mansoor Mohammed",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-mansoor-mohammed",
+    "searchText": "Mansoor Mohammed 2029 september"
+  },
+  {
+    "name": "Bryce Ureña",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-bryce-urena",
+    "searchText": "Bryce Ureña 2029 september"
+  },
+  {
+    "name": "Johnny Merlo",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · September 2026",
+    "url": "2029-watchlist.html?month=september#player-johnny-merlo",
+    "searchText": "Johnny Merlo 2029 september"
   },
   {
     "name": "Braylon Samples",
@@ -1211,11 +1477,277 @@ const siteSearchIndex = [
     "searchText": "Braylon Samples 2029 october"
   },
   {
+    "name": "Luka Prostran",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-luka-prostran",
+    "searchText": "Luka Prostran 2029 october"
+  },
+  {
+    "name": "Jy’terious Hoytt",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-jy-terious-hoytt",
+    "searchText": "Jy’terious Hoytt 2029 october"
+  },
+  {
+    "name": "Roddy Barnes",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-roddy-barnes",
+    "searchText": "Roddy Barnes 2029 october"
+  },
+  {
+    "name": "Kaleb Schrader",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-kaleb-schrader",
+    "searchText": "Kaleb Schrader 2029 october"
+  },
+  {
+    "name": "Malik Walker",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-malik-walker",
+    "searchText": "Malik Walker 2029 october"
+  },
+  {
+    "name": "Dylan Jacobs",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-dylan-jacobs",
+    "searchText": "Dylan Jacobs 2029 october"
+  },
+  {
+    "name": "Emilio Cruz",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-emilio-cruz",
+    "searchText": "Emilio Cruz 2029 october"
+  },
+  {
+    "name": "Joseph McGill",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-joseph-mcgill",
+    "searchText": "Joseph McGill 2029 october"
+  },
+  {
+    "name": "Lucas Krok",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-lucas-krok",
+    "searchText": "Lucas Krok 2029 october"
+  },
+  {
+    "name": "Johann Rodriguez",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-johann-rodriguez",
+    "searchText": "Johann Rodriguez 2029 october"
+  },
+  {
+    "name": "Tristain Morgan",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-tristain-morgan",
+    "searchText": "Tristain Morgan 2029 october"
+  },
+  {
+    "name": "Pedro Mena",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-pedro-mena",
+    "searchText": "Pedro Mena 2029 october"
+  },
+  {
+    "name": "Amir Hill",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-amir-hill",
+    "searchText": "Amir Hill 2029 october"
+  },
+  {
+    "name": "Brian Kaminski",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-brian-kaminski",
+    "searchText": "Brian Kaminski 2029 october"
+  },
+  {
+    "name": "Jordan Russell",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-jordan-russell",
+    "searchText": "Jordan Russell 2029 october"
+  },
+  {
+    "name": "Noah Vasquez",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-noah-vasquez",
+    "searchText": "Noah Vasquez 2029 october"
+  },
+  {
+    "name": "Mark Martin",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-mark-martin",
+    "searchText": "Mark Martin 2029 october"
+  },
+  {
+    "name": "Mason Gregory",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-mason-gregory",
+    "searchText": "Mason Gregory 2029 october"
+  },
+  {
+    "name": "Djibryl Sangare",
+    "type": "Watchlist",
+    "detail": "Class of 2029 · October 2026",
+    "url": "2029-watchlist.html?month=october#player-djibryl-sangare",
+    "searchText": "Djibryl Sangare 2029 october"
+  },
+  {
     "name": "Jacob Torres",
     "type": "Watchlist",
     "detail": "Class of 2030 · September 2026",
     "url": "2030-watchlist.html?month=september#player-jacob-torres",
     "searchText": "Jacob Torres 2030 september"
+  },
+  {
+    "name": "Tamir Orr",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-tamir-orr",
+    "searchText": "Tamir Orr 2030 september"
+  },
+  {
+    "name": "Liam Gonzalez",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-liam-gonzalez",
+    "searchText": "Liam Gonzalez 2030 september"
+  },
+  {
+    "name": "Henry Merritt",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-henry-merritt",
+    "searchText": "Henry Merritt 2030 september"
+  },
+  {
+    "name": "Mason Gonzalez",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-mason-gonzalez",
+    "searchText": "Mason Gonzalez 2030 september"
+  },
+  {
+    "name": "DJ Spears",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-dj-spears",
+    "searchText": "DJ Spears 2030 september"
+  },
+  {
+    "name": "Ishamell McCany",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-ishamell-mccany",
+    "searchText": "Ishamell McCany 2030 september"
+  },
+  {
+    "name": "Kayleb Wilson",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-kayleb-wilson",
+    "searchText": "Kayleb Wilson 2030 september"
+  },
+  {
+    "name": "Amare Rodriguez",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-amare-rodriguez",
+    "searchText": "Amare Rodriguez 2030 september"
+  },
+  {
+    "name": "Ricky Anderson",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-ricky-anderson",
+    "searchText": "Ricky Anderson 2030 september"
+  },
+  {
+    "name": "Peyton Scott",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-peyton-scott",
+    "searchText": "Peyton Scott 2030 september"
+  },
+  {
+    "name": "Dandrea Freeman",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-dandrea-freeman",
+    "searchText": "Dandrea Freeman 2030 september"
+  },
+  {
+    "name": "Andreas Miranda",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-andreas-miranda",
+    "searchText": "Andreas Miranda 2030 september"
+  },
+  {
+    "name": "Marquise Joseph",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-marquise-joseph",
+    "searchText": "Marquise Joseph 2030 september"
+  },
+  {
+    "name": "Robert Walker",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-robert-walker",
+    "searchText": "Robert Walker 2030 september"
+  },
+  {
+    "name": "CJ Ansari",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-cj-ansari",
+    "searchText": "CJ Ansari 2030 september"
+  },
+  {
+    "name": "Christopher Bou",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-christopher-bou",
+    "searchText": "Christopher Bou 2030 september"
+  },
+  {
+    "name": "Edwin Morales Chan",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-edwin-morales-chan",
+    "searchText": "Edwin Morales Chan 2030 september"
+  },
+  {
+    "name": "Dylan Hall",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-dylan-hall",
+    "searchText": "Dylan Hall 2030 september"
+  },
+  {
+    "name": "Allen Adeoye",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · September 2026",
+    "url": "2030-watchlist.html?month=september#player-allen-adeoye",
+    "searchText": "Allen Adeoye 2030 september"
   },
   {
     "name": "Xavier Guerra",
@@ -1225,6 +1757,139 @@ const siteSearchIndex = [
     "searchText": "Xavier Guerra 2030 october"
   },
   {
+    "name": "Ry’Leigh Wimbush",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-ry-leigh-wimbush",
+    "searchText": "Ry’Leigh Wimbush 2030 october"
+  },
+  {
+    "name": "Jayvien Rowe",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-jayvien-rowe",
+    "searchText": "Jayvien Rowe 2030 october"
+  },
+  {
+    "name": "Hasaan Stevens",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-hasaan-stevens",
+    "searchText": "Hasaan Stevens 2030 october"
+  },
+  {
+    "name": "Adrian Peña",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-adrian-pena",
+    "searchText": "Adrian Peña 2030 october"
+  },
+  {
+    "name": "Hayden Langerud",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-hayden-langerud",
+    "searchText": "Hayden Langerud 2030 october"
+  },
+  {
+    "name": "Tyrell Pinkney",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-tyrell-pinkney",
+    "searchText": "Tyrell Pinkney 2030 october"
+  },
+  {
+    "name": "Jeremiah Wureh",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-jeremiah-wureh",
+    "searchText": "Jeremiah Wureh 2030 october"
+  },
+  {
+    "name": "Amare Rodriguez",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-amare-rodriguez",
+    "searchText": "Amare Rodriguez 2030 october"
+  },
+  {
+    "name": "Kyan Bissell",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-kyan-bissell",
+    "searchText": "Kyan Bissell 2030 october"
+  },
+  {
+    "name": "Mickeal Belcher",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-mickeal-belcher",
+    "searchText": "Mickeal Belcher 2030 october"
+  },
+  {
+    "name": "Rodney Brimlett",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-rodney-brimlett",
+    "searchText": "Rodney Brimlett 2030 october"
+  },
+  {
+    "name": "Israel Moore",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-israel-moore",
+    "searchText": "Israel Moore 2030 october"
+  },
+  {
+    "name": "Zach Taylor",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-zach-taylor",
+    "searchText": "Zach Taylor 2030 october"
+  },
+  {
+    "name": "Abdiel Hernandez",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-abdiel-hernandez",
+    "searchText": "Abdiel Hernandez 2030 october"
+  },
+  {
+    "name": "Ifeanyi Simon Duru",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-ifeanyi-simon-duru",
+    "searchText": "Ifeanyi Simon Duru 2030 october"
+  },
+  {
+    "name": "Uriah Smitherman",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-uriah-smitherman",
+    "searchText": "Uriah Smitherman 2030 october"
+  },
+  {
+    "name": "Mason Savoy",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-mason-savoy",
+    "searchText": "Mason Savoy 2030 october"
+  },
+  {
+    "name": "Israel Smith",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-israel-smith",
+    "searchText": "Israel Smith 2030 october"
+  },
+  {
+    "name": "Karter Hill",
+    "type": "Watchlist",
+    "detail": "Class of 2030 · October 2026",
+    "url": "2030-watchlist.html?month=october#player-karter-hill",
+    "searchText": "Karter Hill 2030 october"
+  },
+  {
     "name": "Titan Jamison",
     "type": "Watchlist",
     "detail": "Class of 2031 · September 2026",
@@ -1232,11 +1897,277 @@ const siteSearchIndex = [
     "searchText": "Titan Jamison 2031 september"
   },
   {
+    "name": "Henry Johnson",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-henry-johnson",
+    "searchText": "Henry Johnson 2031 september"
+  },
+  {
+    "name": "Samuel Bundu",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-samuel-bundu",
+    "searchText": "Samuel Bundu 2031 september"
+  },
+  {
+    "name": "Nate Gbagi",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-nate-gbagi",
+    "searchText": "Nate Gbagi 2031 september"
+  },
+  {
+    "name": "Raymond Stewart",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-raymond-stewart",
+    "searchText": "Raymond Stewart 2031 september"
+  },
+  {
+    "name": "Jordan Lee",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-jordan-lee",
+    "searchText": "Jordan Lee 2031 september"
+  },
+  {
+    "name": "EJ Potts",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-ej-potts",
+    "searchText": "EJ Potts 2031 september"
+  },
+  {
+    "name": "Yeudiel Matos",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-yeudiel-matos",
+    "searchText": "Yeudiel Matos 2031 september"
+  },
+  {
+    "name": "Keegan Hepner",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-keegan-hepner",
+    "searchText": "Keegan Hepner 2031 september"
+  },
+  {
+    "name": "Andre Reese",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-andre-reese",
+    "searchText": "Andre Reese 2031 september"
+  },
+  {
+    "name": "Toryon Finister",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-toryon-finister",
+    "searchText": "Toryon Finister 2031 september"
+  },
+  {
+    "name": "Tyson Bizzelle",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-tyson-bizzelle",
+    "searchText": "Tyson Bizzelle 2031 september"
+  },
+  {
+    "name": "Daveion Fields",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-daveion-fields",
+    "searchText": "Daveion Fields 2031 september"
+  },
+  {
+    "name": "Jeremy Caceres",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-jeremy-caceres",
+    "searchText": "Jeremy Caceres 2031 september"
+  },
+  {
+    "name": "Graeson Porter",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-graeson-porter",
+    "searchText": "Graeson Porter 2031 september"
+  },
+  {
+    "name": "Navarre Champ-Nelson",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-navarre-champ-nelson",
+    "searchText": "Navarre Champ-Nelson 2031 september"
+  },
+  {
+    "name": "Marquell Wright",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-marquell-wright",
+    "searchText": "Marquell Wright 2031 september"
+  },
+  {
+    "name": "Kingsley Chen",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-kingsley-chen",
+    "searchText": "Kingsley Chen 2031 september"
+  },
+  {
+    "name": "Jordan Pesseh",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-jordan-pesseh",
+    "searchText": "Jordan Pesseh 2031 september"
+  },
+  {
+    "name": "Dylan Morris",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · September 2026",
+    "url": "2031-watchlist.html?month=september#player-dylan-morris",
+    "searchText": "Dylan Morris 2031 september"
+  },
+  {
     "name": "Dante Diaz",
     "type": "Watchlist",
     "detail": "Class of 2031 · October 2026",
     "url": "2031-watchlist.html?month=october#player-dante-diaz",
     "searchText": "Dante Diaz 2031 october"
+  },
+  {
+    "name": "Royce Johnson",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-royce-johnson",
+    "searchText": "Royce Johnson 2031 october"
+  },
+  {
+    "name": "Colton Smith",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-colton-smith",
+    "searchText": "Colton Smith 2031 october"
+  },
+  {
+    "name": "Ibrahima Camara",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-ibrahima-camara",
+    "searchText": "Ibrahima Camara 2031 october"
+  },
+  {
+    "name": "Tanner Roach",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-tanner-roach",
+    "searchText": "Tanner Roach 2031 october"
+  },
+  {
+    "name": "Aden Zaks",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-aden-zaks",
+    "searchText": "Aden Zaks 2031 october"
+  },
+  {
+    "name": "Jeremy Pena",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-jeremy-pena",
+    "searchText": "Jeremy Pena 2031 october"
+  },
+  {
+    "name": "Takayden Truss",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-takayden-truss",
+    "searchText": "Takayden Truss 2031 october"
+  },
+  {
+    "name": "Keith Tapscott",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-keith-tapscott",
+    "searchText": "Keith Tapscott 2031 october"
+  },
+  {
+    "name": "TyRon Boyd",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-tyron-boyd",
+    "searchText": "TyRon Boyd 2031 october"
+  },
+  {
+    "name": "Kingsley Chen",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-kingsley-chen",
+    "searchText": "Kingsley Chen 2031 october"
+  },
+  {
+    "name": "Toryon Finister",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-toryon-finister",
+    "searchText": "Toryon Finister 2031 october"
+  },
+  {
+    "name": "Marquell Wright",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-marquell-wright",
+    "searchText": "Marquell Wright 2031 october"
+  },
+  {
+    "name": "Brody Blocker",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-brody-blocker",
+    "searchText": "Brody Blocker 2031 october"
+  },
+  {
+    "name": "Jaden Sanders",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-jaden-sanders",
+    "searchText": "Jaden Sanders 2031 october"
+  },
+  {
+    "name": "Kyren Benguche",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-kyren-benguche",
+    "searchText": "Kyren Benguche 2031 october"
+  },
+  {
+    "name": "Jadyn Gravely",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-jadyn-gravely",
+    "searchText": "Jadyn Gravely 2031 october"
+  },
+  {
+    "name": "Nick Delise",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-nick-delise",
+    "searchText": "Nick Delise 2031 october"
+  },
+  {
+    "name": "Mohammed Manju",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-mohammed-manju",
+    "searchText": "Mohammed Manju 2031 october"
+  },
+  {
+    "name": "Jayden Chen",
+    "type": "Watchlist",
+    "detail": "Class of 2031 · October 2026",
+    "url": "2031-watchlist.html?month=october#player-jayden-chen",
+    "searchText": "Jayden Chen 2031 october"
   },
   {
     "name": "Jeremiah Harris",
