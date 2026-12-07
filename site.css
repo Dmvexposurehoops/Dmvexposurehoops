@@ -38,7 +38,8 @@ p{color:var(--de-muted)}
 .toolbar,.controls,.search-container,.results-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;margin:22px 0!important}
 input,select,textarea,.search{background:#101215!important;color:#f8f8f8!important;border:1px solid #373c43!important;border-radius:10px!important;padding:12px 14px!important;font:inherit!important;max-width:100%!important}
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,116,23,.5)!important;outline-offset:2px!important}
-.player-card{overflow:hidden!important;padding:0!important}.card-banner{background:linear-gradient(120deg,rgba(255,116,23,.26),#202328)!important}.card-content{padding:18px!important}.initials{background:var(--de-orange)!important;color:#17110c!important;font-weight:950!important}.class-label,.position,.tag{color:var(--de-orange)!important}
+.player-card{overflow:hidden!important;padding:0!important}.card-banner{background:linear-gradient(120deg,rgba(255,116,23,.26),#202328)!important}.card-content{padding:18px!important}
+.player-card-avatar{width:88px;height:88px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid var(--de-orange);box-shadow:0 4px 16px rgba(0,0,0,.3);margin:14px auto;display:block}.initials{background:var(--de-orange)!important;color:#17110c!important;font-weight:950!important}.class-label,.position,.tag{color:var(--de-orange)!important}
 .ranking,.player,.watchlist{padding:14px 18px!important;margin:10px 0!important;display:flex!important;align-items:center!important;gap:14px!important}
 .number,.rank{color:var(--de-orange)!important;font-weight:950!important}
 .name,.player-name{color:var(--de-text)!important;font-weight:800!important}
