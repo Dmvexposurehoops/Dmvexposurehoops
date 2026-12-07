@@ -77,5 +77,18 @@ Taylor also brings a shooting element to his game, giving him another way to con
     highlightLink: "",
     bio: `Tristan Hutchins is a 5'9", 130-pound Class of 2028 shooting guard/combo guard at University High School. He is a capable facilitator who uses his court vision to recognize opportunities and help create looks for his teammates.
 Hutchins also brings defensive ability to his game, giving him ways to make an impact beyond facilitating the offense. His combination of playmaking vision and defense allows him to contribute on both ends of the floor.`
+  },
+  {
+    name: "Mason Gregory",
+    classYear: "2029",
+    height: "5'5\"",
+    weight: "165 lbs",
+    position: "Point Guard",
+    school: "College Achieve Monmouth Regional",
+    aauTeam: "",
+    highlightLink: "",
+    image: "images/mason-gregory-profile.svg",
+    bio: `Mason Gregory is a 5'5", 165-pound Class of 2029 point guard who previously attended College Achieve Monmouth Regional. He takes pride in his mid-range game and ability to finish inside, using his scoring skills to create opportunities and put pressure on opposing defenses.
+Gregory also brings a strong defensive mindset, competing on both ends of the floor and looking to make plays for his team. His focus on defending, contributing offensively, and helping his teammates reflects his all-around approach to the game.`
   }
 ];
