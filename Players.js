@@ -114,5 +114,18 @@ Chen also adds perimeter shooting to his offensive game, with the ability to kno
     highlightLink: "",
     bio: `Ibrahima Camara is a 5'2", 110-pound Class of 2031 combo guard at Neelsville Middle School. As a team-oriented guard, he values moving the ball, making the right plays, and contributing to the flow of the offense. His shooting gives him another way to help his team and keep the defense accountable.
 Camara's approach is built around being a reliable teammate who can contribute as a shooter while playing in the backcourt. His ability to operate as a combo guard gives him opportunities to support the offense in different ways and make an impact within the team's overall game plan.`
+  },
+  {
+    name: "Malik Caldwell",
+    classYear: "2028",
+    height: "5'10\"",
+    weight: "160 lbs",
+    position: "Point Guard",
+    school: "Green Street Academy",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Malik Caldwell is a 5'10", 160-pound Class of 2028 point guard at Green Street Academy. He brings a shifty handle and a flashy style to the backcourt, using his movement and creativity to keep defenders off balance. As a shooter, Caldwell adds a perimeter scoring threat and can make defenses account for him beyond the arc.
+
+Caldwell also shows good touch around the rim, giving him another way to score when he gets into the paint. His combination of shooting, shiftiness, and touch around the basket gives him multiple ways to contribute offensively.`
   }
 ];
