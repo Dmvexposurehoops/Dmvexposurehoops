@@ -65,4 +65,17 @@ His shooting ability gives him a way to contribute offensively without needing t
     bio: `Zach Taylor is a 5'2", 95-pound point guard at Hebron High School in the Class of 2030. As a playmaker, he looks to handle the ball, create opportunities for teammates, and help organize the offense.
 Taylor also brings a shooting element to his game, giving him another way to contribute offensively. His combination of playmaking and perimeter shooting makes him a guard who can create for others while remaining a scoring threat.`
   }
+,
+  {
+    name: "Tristan Hutchins",
+    classYear: "2028",
+    height: "5'9\"",
+    weight: "130 lbs",
+    position: "Shooting Guard/Combo Guard",
+    school: "University High School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Tristan Hutchins is a 5'9", 130-pound Class of 2028 shooting guard/combo guard at University High School. He is a capable facilitator who uses his court vision to recognize opportunities and help create looks for his teammates.
+Hutchins also brings defensive ability to his game, giving him ways to make an impact beyond facilitating the offense. His combination of playmaking vision and defense allows him to contribute on both ends of the floor.`
+  }
 ];
