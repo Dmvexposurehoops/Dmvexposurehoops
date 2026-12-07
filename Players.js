@@ -50,6 +50,5 @@ On the defensive end, Frempong brings intensity and a lockdown mentality, using 
     highlightLink: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTM2NjkxMDQ4MDI0Mzgz?gwpx=cWQyY2s1NnJhaWZ4",
     bio: `Adrian Pena is a 6'0", 180-pound small forward at Grand St Campus in the Class of 2030. As a shooter, he brings a perimeter scoring option to the floor and can help create spacing for his team.
 His shooting ability gives him a way to contribute offensively without needing to have the ball in his hands on every possession. As he continues developing, that skill can help him become a more versatile scoring threat from the small forward position.`,
-    image: "images/adrian-pena-profile.jpg"
   }
 ];
