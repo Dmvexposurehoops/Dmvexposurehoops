@@ -90,5 +90,18 @@ Hutchins also brings defensive ability to his game, giving him ways to make an i
     image: "images/mason-gregory-profile.svg",
     bio: `Mason Gregory is a 5'5", 165-pound Class of 2029 point guard who previously attended College Achieve Monmouth Regional. He takes pride in his mid-range game and ability to finish inside, using his scoring skills to create opportunities and put pressure on opposing defenses.
 Gregory also brings a strong defensive mindset, competing on both ends of the floor and looking to make plays for his team. His focus on defending, contributing offensively, and helping his teammates reflects his all-around approach to the game.`
+  },
+  {
+    name: "Kingsley Chen",
+    classYear: "2031",
+    height: "5'8\"",
+    weight: "170 lbs",
+    position: "Point Guard",
+    school: "",
+    aauTeam: "",
+    highlightLink: "https://youtube.com/shorts/WQODC8xEKo0?si=ATXTi5RfyYQndvIU",
+    image: "images/kingsley-chen-profile.svg",
+    bio: `Kingsley Chen is a 5'8", 170-pound Class of 2031 point guard who brings speed and an aggressive slashing game to the floor. He looks to attack the basket, get into the paint, and finish through contact, using his quickness to put pressure on opposing defenses.
+Chen also adds perimeter shooting to his offensive game, with the ability to knock down three-pointers when defenders give him space. His combination of downhill attacking and outside shooting gives him multiple ways to score and contribute offensively.`
   }
 ];
