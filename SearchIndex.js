@@ -1,5 +1,12 @@
 window.siteSearchIndex = [
   {
+    "name": "Ibrahima Camara",
+    "type": "Player Profile",
+    "detail": "Class of 2031 · Player profile",
+    "url": "player.html?name=Ibrahima%20Camara",
+    "searchText": "Ibrahima Camara Neelsville Middle School Combo Guard 2031 team player shooter"
+  },
+  {
     "name": "Kingsley Chen",
     "type": "Player Profile",
     "detail": "Class of 2031 · Player profile",
