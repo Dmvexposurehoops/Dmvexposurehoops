@@ -38,5 +38,18 @@ Dillard can make shots both on and off the ball, while also using his handle to 
     image: "images/gabriel-frempong-profile.jpg",
     bio: `Gabriel Frempong is a 5'10", 170-pound Class of 2028 point guard at Forest Park High School. He is a crafty, shifty three-level scorer who uses his quickness and ball-handling ability to create separation, attack gaps, get downhill, and put pressure on opposing defenses.
 On the defensive end, Frempong brings intensity and a lockdown mentality, using his quickness and effort to make life difficult for opposing guards. His ability to contribute on both ends of the floor makes him a dynamic two-way presence in the backcourt.`
+  },
+  {
+    name: "Adrian Pena",
+    classYear: "2030",
+    height: "6'0\"",
+    weight: "180 lbs",
+    position: "Small Forward",
+    school: "Grand St Campus",
+    aauTeam: "",
+    highlightLink: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTM2NjkxMDQ4MDI0Mzgz?gwpx=cWQyY2s1NnJhaWZ4",
+    bio: `Adrian Pena is a 6'0", 180-pound small forward at Grand St Campus in the Class of 2030. As a shooter, he brings a perimeter scoring option to the floor and can help create spacing for his team.
+His shooting ability gives him a way to contribute offensively without needing to have the ball in his hands on every possession. As he continues developing, that skill can help him become a more versatile scoring threat from the small forward position.`,
+    image: "images/adrian-pena-profile.jpg"
   }
 ];
