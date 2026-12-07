@@ -1,5 +1,12 @@
 window.siteSearchIndex = [
   {
+    "name": "Malik Caldwell",
+    "type": "Player Profile",
+    "detail": "Class of 2028 · Player profile",
+    "url": "player.html?name=Malik%20Caldwell",
+    "searchText": "Malik Caldwell Green Street Academy Point Guard 2028 5'10 160 lbs shooter shifty flashy touch around rim"
+  },
+  {
     "name": "Ibrahima Camara",
     "type": "Player Profile",
     "detail": "Class of 2031 · Player profile",
