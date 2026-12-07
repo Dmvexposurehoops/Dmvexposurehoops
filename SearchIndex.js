@@ -1,5 +1,13 @@
 window.siteSearchIndex = [
   {
+    "name": "Mason Gregory",
+    "type": "Player Profile",
+    "detail": "Class of 2029 · Player profile",
+    "url": "player.html?name=Mason%20Gregory",
+    "searchText": "Mason Gregory College Achieve Monmouth Regional Point Guard 2029 mid-range finishing defense"
+  },
+
+  {
     "name": "Tristan Hutchins",
     "type": "Player Profile",
     "detail": "Class of 2028 · Player profile",
