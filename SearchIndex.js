@@ -1,5 +1,13 @@
 window.siteSearchIndex = [
   {
+    "name": "Zach Taylor",
+    "type": "Player Profile",
+    "detail": "Class of 2030 · Player profile",
+    "url": "player.html?name=Zach%20Taylor",
+    "searchText": "Zach Taylor Hebron High School Point Guard 2030 playmaking shooter"
+  },
+
+  {
     "name": "Adrian Pena",
     "type": "Player Profile",
     "detail": "Class of 2030 · Player profile",

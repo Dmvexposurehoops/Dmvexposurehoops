@@ -50,6 +50,19 @@ On the defensive end, Frempong brings intensity and a lockdown mentality, using 
     highlightLink: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTM2NjkxMDQ4MDI0Mzgz?gwpx=cWQyY2s1NnJhaWZ4",
     image: "images/adrian-pena-profile.jpg",
     bio: `Adrian Pena is a 6'0", 180-pound small forward at Grand St Campus in the Class of 2030. As a shooter, he brings a perimeter scoring option to the floor and can help create spacing for his team.
-His shooting ability gives him a way to contribute offensively without needing to have the ball in his hands on every possession. As he continues developing, that skill can help him become a more versatile scoring threat from the small forward position.`,
+His shooting ability gives him a way to contribute offensively without needing to have the ball in his hands on every possession. As he continues developing, that skill can help him become a more versatile scoring threat from the small forward position.`
+  },
+  {
+    name: "Zach Taylor",
+    classYear: "2030",
+    height: "5'2\"",
+    weight: "95 lbs",
+    position: "Point Guard",
+    school: "Hebron High School",
+    aauTeam: "",
+    highlightLink: "https://www.youtube.com/@zachtaylor1.0?si=n7VMxNqJMH-UOxd5",
+    image: "images/zach-taylor-profile.jpg",
+    bio: `Zach Taylor is a 5'2", 95-pound point guard at Hebron High School in the Class of 2030. As a playmaker, he looks to handle the ball, create opportunities for teammates, and help organize the offense.
+Taylor also brings a shooting element to his game, giving him another way to contribute offensively. His combination of playmaking and perimeter shooting makes him a guard who can create for others while remaining a scoring threat.`
   }
 ];
