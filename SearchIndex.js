@@ -1,5 +1,13 @@
 window.siteSearchIndex = [
   {
+    "name": "Kingsley Chen",
+    "type": "Player Profile",
+    "detail": "Class of 2031 · Player profile",
+    "url": "player.html?name=Kingsley%20Chen",
+    "searchText": "Kingsley Chen Point Guard 2031 slasher speed attacking rim three point shooting"
+  },
+
+  {
     "name": "Mason Gregory",
     "type": "Player Profile",
     "detail": "Class of 2029 · Player profile",
