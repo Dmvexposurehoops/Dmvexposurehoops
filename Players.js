@@ -104,4 +104,17 @@ Gregory also brings a strong defensive mindset, competing on both ends of the fl
     bio: `Kingsley Chen is a 5'8", 170-pound Class of 2031 point guard who brings speed and an aggressive slashing game to the floor. He looks to attack the basket, get into the paint, and finish through contact, using his quickness to put pressure on opposing defenses.
 Chen also adds perimeter shooting to his offensive game, with the ability to knock down three-pointers when defenders give him space. His combination of downhill attacking and outside shooting gives him multiple ways to score and contribute offensively.`
   }
+  ,
+  {
+    name: "Ibrahima Camara",
+    classYear: "2031",
+    height: "5'2\"",
+    weight: "110 lbs",
+    position: "Combo Guard",
+    school: "Neelsville Middle School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Ibrahima Camara is a 5'2", 110-pound Class of 2031 combo guard at Neelsville Middle School. As a team-oriented guard, he values moving the ball, making the right plays, and contributing to the flow of the offense. His shooting gives him another way to help his team and keep the defense accountable.
+Camara's approach is built around being a reliable teammate who can contribute as a shooter while playing in the backcourt. His ability to operate as a combo guard gives him opportunities to support the offense in different ways and make an impact within the team's overall game plan.`
+  }
 ];
