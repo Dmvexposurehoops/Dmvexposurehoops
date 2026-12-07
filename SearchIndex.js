@@ -1,5 +1,12 @@
 window.siteSearchIndex = [
   {
+    "name": "Adrian Pena",
+    "type": "Player Profile",
+    "detail": "Class of 2030 · Player profile",
+    "url": "player.html?name=Adrian%20Pena",
+    "searchText": "Adrian Pena Grand St Campus Small Forward 2030"
+  },
+  {
     "name": "Jeremiah Harris",
     "type": "Player Profile",
     "detail": "Class of 2029 · Player profile",
