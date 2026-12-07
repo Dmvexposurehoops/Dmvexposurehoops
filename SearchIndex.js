@@ -1,5 +1,13 @@
 window.siteSearchIndex = [
   {
+    "name": "Tristan Hutchins",
+    "type": "Player Profile",
+    "detail": "Class of 2028 · Player profile",
+    "url": "player.html?name=Tristan%20Hutchins",
+    "searchText": "Tristan Hutchins University High School Shooting Guard Combo Guard 2028 facilitator court vision defense"
+  },
+
+  {
     "name": "Zach Taylor",
     "type": "Player Profile",
     "detail": "Class of 2030 · Player profile",
