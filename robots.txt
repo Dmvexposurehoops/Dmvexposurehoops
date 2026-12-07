@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dmvexposurehoops.com/sitemap.xml
+Sitemap: https://dmvexposurehoops.github.io/Dmvexposurehoops/sitemap.xml
