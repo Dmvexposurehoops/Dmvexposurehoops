@@ -5,6 +5,7 @@
     ["Articles","articles.html"],
     ["Watchlists","watchlists.html"],
     ["Rankings","rankings.html"],
+    ["Frequently Asked Questions","faq.html"],
     ["Get Exposure","exposure.html"]
   ];
   const style = document.createElement("style");
