@@ -128,4 +128,18 @@ Camara's approach is built around being a reliable teammate who can contribute a
 
 Caldwell also shows good touch around the rim, giving him another way to score when he gets into the paint. His combination of shooting, shiftiness, and touch around the basket gives him multiple ways to contribute offensively.`
   }
+  {
+    name: "Andrea Vega",
+    classYear: "2028",
+    height: "",
+    weight: "138 lbs",
+    position: "SG/SF",
+    school: "Manhattan Center for Science and Mathematics",
+    aauTeam: "",
+    highlightLink: "",
+    image: "images/andrea-vega-profile.jpg",
+    bio: `Andrea Vega is a 138-pound Class of 2028 guard/forward at Manhattan Center for Science and Mathematics who brings a slashing approach to the game. As a shooting guard and small forward, she looks to attack the basket and put pressure on the defense by getting downhill.
+Vega's slashing style gives her a direct way to create offense, using drives toward the rim to challenge defenders and get into scoring areas. The photo captures her attacking the basket in traffic, reflecting the aggressive, downhill approach that defines her game.
+Do you want to be next? DM us “work” to get started!!`
+  },
 ];
