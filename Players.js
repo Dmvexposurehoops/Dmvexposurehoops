@@ -127,7 +127,7 @@ Camara's approach is built around being a reliable teammate who can contribute a
     bio: `Malik Caldwell is a 5'10", 160-pound Class of 2028 point guard at Green Street Academy. He brings a shifty handle and a flashy style to the backcourt, using his movement and creativity to keep defenders off balance. As a shooter, Caldwell adds a perimeter scoring threat and can make defenses account for him beyond the arc.
 
 Caldwell also shows good touch around the rim, giving him another way to score when he gets into the paint. His combination of shooting, shiftiness, and touch around the basket gives him multiple ways to contribute offensively.`
-  }
+  },
   {
     name: "Andrea Vega",
     classYear: "2028",
