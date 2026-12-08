@@ -1,4 +1,20 @@
 var players = window.players = [
+
+{
+    name: "Makenzie Tibbs",
+    classYear: "2029",
+    height: "5'3\"",
+    weight: "",
+    position: "",
+    school: "Osbourn Park High School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Makenzie Tibbs is a 5'3" Class of 2029 player at Osbourn Park High School who brings an aggressive attacking mindset to the court. She excels at getting downhill and attacking the rim, using her ability to drive toward the basket to put pressure on opposing defenses.
+Tibbs also brings shooting ability and the confidence to create opportunities for herself and her teammates. Her ability to score and make plays for others gives her multiple ways to contribute offensively.
+As she continues to develop, Tibbs is focused on becoming a more consistent and well-rounded player who can impact the game in multiple ways.
+Do you want to be next? DM us “work” to get started!!`
+  },
+
 {
     name: "Jeremiah Harris",
     classYear: "2029",
