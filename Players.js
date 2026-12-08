@@ -1,4 +1,4 @@
-window.players = [
+var players = window.players = [
 {
     name: "Jeremiah Harris",
     classYear: "2029",
