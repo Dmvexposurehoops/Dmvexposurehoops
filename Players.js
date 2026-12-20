@@ -157,4 +157,18 @@ Caldwell also shows good touch around the rim, giving him another way to score w
 Vega's slashing style gives her a direct way to create offense, using drives toward the rim to challenge defenders and get into scoring areas. The photo captures her attacking the basket in traffic, reflecting the aggressive, downhill approach that defines her game.
 Do you want to be next? DM us “work” to get started!!`
   },
+
+  {
+    name: "Morgan Nwosu",
+    classYear: "2029",
+    height: "6'8\\"",
+    weight: "215 lbs",
+    position: "Power Forward/Center",
+    school: "Forest Park High School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Morgan Nwosu is a 6'8", 215-pound Class of 2029 big man at Forest Park High School in Woodbridge, Virginia. He brings a strong presence around the basket, with the ability to finish inside and convert opportunities in the paint.
+
+Nwosu also makes an impact on the defensive end as a good shot blocker, using his size and timing to challenge opponents around the rim. On the glass, he contributes as a rebounder and helps his team compete for possessions on both ends of the floor.`
+  },
 ];
