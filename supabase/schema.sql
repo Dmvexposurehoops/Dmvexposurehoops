@@ -133,6 +133,15 @@ drop policy if exists "Admins manage mentions" on public.mentions;
 create policy "Admins manage mentions" on public.mentions
   for all to authenticated using (public.is_dmv_admin()) with check (public.is_dmv_admin());
 
+-- Explicit API privileges for the browser client.
+-- Row Level Security policies above still control which rows each user can access.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to anon, authenticated;
+grant select on public.mentions to anon, authenticated;
+grant select, insert, update on public.submissions to authenticated;
+grant select, insert, update on public.profile_claims to authenticated;
+grant select on public.admin_users to authenticated;
+
 -- Admin access is intentionally NOT self-service. Add the verified owner user
 -- from the SQL editor after their account is created:
 -- insert into public.admin_users (user_id) values ('AUTH-USER-UUID-HERE');
