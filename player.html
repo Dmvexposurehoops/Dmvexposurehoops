@@ -8,12 +8,13 @@
 <main><a class="back-button" href="players.html">← All Players</a><div id="profile"></div></main>
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="Players.js?v=20261222-allplayers1"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers3"></script>
+<script src="Players.js?v=20261222-profilefix2"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=4"></script>
 <script>
 (async function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
-const existing=(window.players||[]).find(x=>x.name.toLowerCase()===requestedName.toLowerCase());
+const playerList=Array.isArray(window.players)?window.players:[];
+const existing=playerList.find(x=>String(x&&x.name||'').trim().toLowerCase()===requestedName.toLowerCase());
 if(!requestedName){root.innerHTML='<div class="empty-state">No player was selected. <a href="players.html">Browse all players</a>.</div>';return;}
 const p=existing||{name:requestedName,classYear:params.get('classYear')||'',school:params.get('school')||'',height:params.get('height')||'',weight:'',position:'',aauTeam:'',bio:'This player appears in DMVExposureHoops coverage. Profile details have not yet been submitted or verified.'};
 document.title=p.name+' | DMVExposureHoops';
