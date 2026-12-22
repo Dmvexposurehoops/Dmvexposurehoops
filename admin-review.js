@@ -1,0 +1,73 @@
+(function(){
+ const $=id=>document.getElementById(id);
+ const authPanel=$('authPanel'),adminPanel=$('adminPanel'),global=$('globalStatus'),list=$('requests');
+ const say=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')};
+ if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){say(global,'Admin review is not configured.','error');return;}
+ const db=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
+ function isClaim(s){return s.submission_type==='other'&&(s.title||'').startsWith('Profile claim: ');}
+ function field(message,label){const line=(message||'').split('\n').find(x=>x.startsWith(label+':'));return line?line.slice(label.length+1).trim():'';}
+ function render(rows){
+  list.innerHTML='';
+  if(!rows.length){const empty=document.createElement('div');empty.className='panel';empty.textContent='No pending submissions. You are all caught up.';list.append(empty);return;}
+  rows.forEach(s=>{
+   const card=document.createElement('article');card.className='request';
+   const heading=document.createElement('h2');heading.textContent=s.title||s.submission_type.replaceAll('_',' ');
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=(isClaim(s)?'PROFILE CLAIM':'SUBMISSION')+' · '+new Date(s.created_at).toLocaleString()+' · Account '+s.user_id;
+   const body=document.createElement('pre');body.textContent=s.message||'No details provided.';
+   const actions=document.createElement('div');actions.className='actions';
+   const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
+   const reject=document.createElement('button');reject.className='reject';reject.textContent='Reject';
+   approve.addEventListener('click',()=>review(s,'approved',approve,reject));
+   reject.addEventListener('click',()=>review(s,'rejected',approve,reject));
+   actions.append(approve,reject);card.append(heading,meta,body,actions);list.append(card);
+  });
+ }
+ async function approveClaim(s){
+  const name=field(s.message,'Player'),classYear=field(s.message,'Class'),school=field(s.message,'School');
+  if(!name)throw new Error('The claim does not contain a player name. Please reject it or investigate manually.');
+  let query=db.from('profiles').select('id,owner_id').ilike('name',name).limit(2);
+  if(school)query=query.ilike('school',school);
+  const {data:matches,error:lookupError}=await query;
+  if(lookupError)throw lookupError;
+  if(matches.length>1)throw new Error('More than one database profile matches this player. Resolve the duplicate manually before approving.');
+  let profileId;
+  if(matches.length===1){
+   const match=matches[0];
+   if(match.owner_id&&match.owner_id!==s.user_id)throw new Error('This profile is already connected to another account. Do not approve this claim without verifying ownership.');
+   const {error}=await db.from('profiles').update({owner_id:s.user_id,status:'approved',class_year:classYear||null,school:school||null,updated_at:new Date().toISOString()}).eq('id',match.id);
+   if(error)throw error;profileId=match.id;
+  }else{
+   const {data,error}=await db.from('profiles').insert({owner_id:s.user_id,name,class_year:classYear||null,school:school||null,status:'approved'}).select('id').single();
+   if(error)throw error;profileId=data.id;
+  }
+  const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profileId,reviewed_at:new Date().toISOString()}).eq('id',s.id);
+  if(submissionError)throw submissionError;
+ }
+ async function review(s,decision,approve,reject){
+  if(!window.confirm((decision==='approved'?'Approve':'Reject')+' this request?'))return;
+  approve.disabled=true;reject.disabled=true;
+  try{
+   if(decision==='approved'&&isClaim(s))await approveClaim(s);
+   else {const {error}=await db.from('submissions').update({status:decision,reviewed_at:new Date().toISOString()}).eq('id',s.id);if(error)throw error;}
+   say($('reviewStatus'),'Request '+decision+'.','good');await load();
+  }catch(err){say($('reviewStatus'),'Could not '+decision+' this request: '+err.message,'error');approve.disabled=false;reject.disabled=false;}
+ }
+ async function load(){
+  say($('reviewStatus'),'Loading pending submissions…');
+  const {data,error}=await db.from('submissions').select('id,user_id,submission_type,title,message,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  if(error){say($('reviewStatus'),'Unable to load submissions: '+error.message,'error');return;}
+  render(data||[]);say($('reviewStatus'),(data||[]).length+' pending submission(s).','good');
+ }
+ async function enter(){
+  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  if(!session){authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');return;}
+  const {data:isAdmin,error:adminError}=await db.rpc('is_dmv_admin');
+  if(adminError)throw adminError;
+  if(!isAdmin){await db.auth.signOut();authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');throw new Error('This account is not authorized as an administrator yet. Add its user ID to public.admin_users in Supabase SQL Editor.');}
+  authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';await load();
+ }
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say(global,'Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(global,error.message,'error');return;}try{await enter();global.classList.add('hidden');}catch(err){say(global,err.message,'error');}});
+ $('refreshBtn').addEventListener('click',()=>load());
+ $('signOutBtn').addEventListener('click',async()=>{await db.auth.signOut();await enter();});
+ enter().catch(err=>say(global,err.message,'error'));
+})();
