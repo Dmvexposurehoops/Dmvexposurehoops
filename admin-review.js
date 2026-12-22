@@ -75,7 +75,7 @@
  }
  async function load(){
   say($('reviewStatus'),'Loading pending submissions…');
-  const {data,error}=await db.from('submissions').select('id,user_id,submission_type,title,message,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
   if(error){say($('reviewStatus'),'Unable to load submissions: '+error.message,'error');return;}
   render(data||[]);say($('reviewStatus'),(data||[]).length+' pending submission(s).','good');
  }
