@@ -11,7 +11,7 @@
  function setValue(id,value){$(id).value=value||'';}
  function fillEditForm(p){
   setValue('editName',p.name);setValue('editClassYear',p.class_year);setValue('editSchool',p.school);
-  setValue('editPosition',p.position);setValue('editHeight',p.height);setValue('editAauTeam',p.aau_team);
+  setValue('editPosition',p.position);setValue('editHeight',p.height);setValue('editWeight',p.weight);setValue('editAauTeam',p.aau_team);
   setValue('editBio',p.bio);setValue('editHighlight',p.highlight_url);setValue('editPhoto',p.photo_url);
  }
  async function loadOwnedProfile(userId){
@@ -67,7 +67,7 @@
   const name=$('editName').value.trim(),year=$('editClassYear').value.trim();
   if(!name){show('Player name is required.','error');return;}
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
-  const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Height',$('editHeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Highlight URL',$('editHighlight').value.trim()],['Photo URL',$('editPhoto').value.trim()]];
+  const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Highlight URL',$('editHighlight').value.trim()],['Photo URL',$('editPhoto').value.trim()]];
   const details=fields.map(([k,v])=>k+': '+v).join('\n');
   const button=$('saveProfileChanges');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
