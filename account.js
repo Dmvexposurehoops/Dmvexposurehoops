@@ -6,6 +6,21 @@
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){show('Account services are temporarily unavailable. Please try again later.','error');return;}
  const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
  const email=$('email'),password=$('password'),nextParam=new URLSearchParams(location.search).get('next');
+ const requestedService=new URLSearchParams(location.search).get('service');
+ const serviceMap={
+  'exposure-post':'Exposure Post — $5',
+  'player-writeup':'Player Writeup — $5',
+  'statline-post':'Statline Post — $5',
+  'player-graphic':'Player Graphic — $5',
+  'highlight-feature':'Highlight Feature — $5',
+  'photo-feature':'Photo Feature — $5',
+  'player-feature-bundle':'Player Feature Bundle — $7',
+  'complete-exposure-bundle':'Complete Exposure Bundle — $10',
+  'custom-order':'Custom Order — quote',
+  'premium-athlete':'Premium Athlete — $19.99/month inquiry'
+ };
+ if(requestedService&&serviceMap[requestedService]) $('exposureService').value=serviceMap[requestedService];
+
  let ownedProfile=null;
  function returnToNext(){if(nextParam&&nextParam.startsWith('/')&&!nextParam.startsWith('//')){location.href=nextParam;return true;}return false;}
  function setValue(id,value){$(id).value=value||'';}
