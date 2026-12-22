@@ -43,6 +43,27 @@ claimButton.addEventListener('click',async()=>{
   claimStatus.textContent='Claim request submitted. DMVExposureHoops will review it before ownership is changed.';claimButton.textContent='Claim Submitted';
  }catch(error){claimStatus.textContent=error.message||'Unable to submit your claim. Please try again.';claimButton.disabled=false;}
 });
+async function syncClaimedState(){
+ try{
+  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY)return;
+  const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
+  let query=client.from('profiles').select('owner_id,status').ilike('name',p.name).eq('status','approved').limit(2);
+  if(p.classYear)query=query.eq('class_year',p.classYear);
+  if(p.school)query=query.ilike('school',p.school);
+  const {data,error}=await query;
+  if(error||!data||!data.length)return;
+  if(data.length>1){claimStatus.hidden=false;claimStatus.textContent='This profile needs a quick ownership review. Please contact DMVExposureHoops.';claimButton.disabled=true;return;}
+  const profile=data[0];
+  if(!profile.owner_id)return;
+  const {data:{session}}=await client.auth.getSession();
+  claimButton.disabled=true;
+  claimButton.textContent=session&&session.user.id===profile.owner_id?'Profile Connected':'Profile Claimed';
+  claimCopy.querySelector('strong').textContent=session&&session.user.id===profile.owner_id?'Your player profile is connected':'This player profile has been claimed';
+  claimText.textContent=session&&session.user.id===profile.owner_id?'This profile is connected to your account.':'Ownership claims are reviewed by DMVExposureHoops.';
+  claimStatus.hidden=true;
+ }catch(e){}
+}
+syncClaimedState();
 if(!existing){const note=document.createElement('div');note.className='unclaimed-note';note.innerHTML='<strong>Unclaimed player profile</strong><br>This profile was created from a DMVExposureHoops ranking or watchlist entry. Player details have not been verified. Claiming and account management will be available after secure account setup.';root.append(note);}
 const tabs=document.createElement('div');tabs.className='profile-tabs';tabs.setAttribute('role','tablist');const panel=document.createElement('section');panel.className='profile-panel';panel.id='profile-panel';root.append(tabs,panel);
 const tabNames=['Overview','Mentions','Highlights'];
