@@ -1,26 +1,169 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="4-4uvbLUv2Ukk1Qg4CkHPWaE2bo4fS4LU7dAbg3bBtU" /><meta name="theme-color" content="#090a0c"><link rel="stylesheet" href="site.css"><meta name="description" content="DMVExposureHoops covers high school basketball across Washington, D.C., Maryland and Virginia with player profiles, scouting coverage, watchlists, rankings and articles."><title>DMVExposureHoops | DMV High School Basketball</title></head><body><header><a class="logo" href="index.html">DMV<span>Exposure</span>Hoops</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="players.html">Players</a><a href="watchlists.html">Watchlists</a><a href="rankings.html">Rankings</a><a href="articles.html">Articles</a><a href="exposure.html">Get Exposure</a></nav></header><main>
-<section class="hero"><span class="eyebrow">DMV basketball · Washington, D.C. · Maryland · Virginia</span><h1>Finding the best<br><span>players in the DMV.</span></h1><p>DMV high school basketball coverage featuring player profiles, scouting coverage, watchlists, rankings and stories from Washington, D.C., Maryland and Virginia.</p><div class="hero-buttons"><a class="button primary" href="players.html">Explore Players ↗</a><a class="button secondary" href="watchlists.html">View Watchlists</a></div></section>
-<section class="facts-section" aria-label="DMVExposureHoops facts"><div class="facts-grid">
-<div class="fact-card"><span class="eyebrow">Our coverage</span><h3>Washington, D.C. · Maryland · Virginia</h3><p>Focused on bringing recognition to basketball players throughout the DMV.</p></div>
-<div class="fact-card"><span class="eyebrow">Player features</span><h3>All classes</h3><p>Middle school, high school and college players can be featured through player posts.</p></div>
-<div class="fact-card"><span class="eyebrow">Watchlists</span><h3>Monthly releases</h3><p>Monthly watchlists highlight high school players across the DMV.</p></div>
-<div class="fact-card"><span class="eyebrow">Rankings</span><h3>DMV-only rankings</h3><p>Rankings are based on evaluation—not payment. State-specific D.C., Maryland and Virginia rankings are planned.</p></div>
-</div><div class="results-strip"><div><span class="eyebrow">Recruiting milestones</span><h3>College looks & offers</h3></div><p>We want to spotlight players' progress toward the next level, including college interest and offers when those milestones are confirmed.</p></div></section>
-<section id="featured-players"><h2 class="section-title">Player Profiles</h2><p class="section-subtitle">Get to know players making their mark across the DMV.</p><div id="homePlayerGrid" class="player-grid"></div><div class="hero-buttons"><a class="button secondary" href="players.html">View More Players ↗</a></div></section>
-<section id="featured-articles"><h2 class="section-title">Articles & Coverage</h2><p class="section-subtitle">Player features, scouting notes and updates from around the DMV.</p><div id="homeArticleGrid" class="article-grid"></div><p id="homeArticleEmpty" class="empty-state" hidden>No articles yet. Check back soon.</p><div class="hero-buttons"><a class="button secondary" href="articles.html">View More Articles ↗</a></div></section>
-<section class="cta" id="get-featured"><span class="eyebrow">For basketball players</span><h2>Get Featured</h2><p>Want your game, highlights or accomplishments in front of more people? DMVExposureHoops offers player posts, writeups, graphics, highlight coverage and more. All features are paid unless we announce a free opportunity. We occasionally offer discounts and free services.</p><p>Players of all classes can be featured. DM us on Instagram or visit the Get Exposure page for instructions and available options.</p><div class="hero-buttons"><a class="button primary" href="exposure.html">Get Featured ↗</a><a class="button secondary" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">Message on Instagram ↗</a></div></section>
-<section id="home-faq"><h2 class="section-title">Frequently Asked Questions</h2><p class="section-subtitle">Learn how player features, watchlists and rankings work.</p><div id="homeFaqList" class="faq-list"></div><div class="hero-buttons"><a class="button secondary" href="faq.html">View All FAQs ↗</a></div></section>
-<section class="instagram-strip"><span class="eyebrow">Stay connected</span><h2>Follow DMVExposureHoops</h2><p>See the latest player features, announcements, watchlists and basketball coverage.</p><a class="button primary" href="https://www.instagram.com/dmvexposurehoops?bqrl=MTVnYTloMGs5bDA4ag%3D%3D&utm_source=qr" target="_blank" rel="noopener">Follow on Instagram ↗</a></section>
-</main><footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="4-4uvbLUv2Ukk1Qg4CkHPWaE2bo4fS4LU7dAbg3bBtU">
+<meta name="theme-color" content="#090a0c">
+<meta name="description" content="Discover DMV high school basketball talent. Explore player profiles, rankings, watchlists, articles and exposure opportunities across DC, Maryland and Virginia.">
+<link rel="stylesheet" href="site.css">
+<title>DMVExposureHoops | Discover DMV Basketball</title>
+<style>
+.home-main{padding-top:26px!important}
+.home-hero{min-height:500px!important;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)!important;align-items:center!important;gap:30px!important;padding:clamp(28px,6vw,66px)!important;background:radial-gradient(ellipse at 78% 48%,rgba(255,116,23,.18),transparent 38%),linear-gradient(125deg,#17191d,#0b0c0e 70%)!important}
+.home-hero h1{font-size:clamp(3rem,7.2vw,5.8rem)!important;line-height:.94!important;max-width:680px!important}
+.home-hero-copy p{max-width:570px!important;font-size:clamp(1rem,1.7vw,1.12rem)!important}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#ff974e;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.hero-kicker:before{content:"";width:25px;height:2px;background:#ff7417}
+.hero-art{min-height:320px;position:relative;display:flex;align-items:center;justify-content:center}
+.court-ring{width:min(100%,350px);aspect-ratio:1;border:1px solid rgba(255,116,23,.5);border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,116,23,.14),rgba(255,116,23,.025) 55%,transparent 56%)}
+.court-ring:before,.court-ring:after{content:"";position:absolute;border:1px solid rgba(255,116,23,.22);border-radius:50%}
+.court-ring:before{inset:12%}.court-ring:after{inset:25%}
+.court-ball{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ffb36d,#ff7417 55%,#a83d00);box-shadow:0 18px 55px rgba(255,116,23,.2);position:relative}
+.court-ball:before{content:"";position:absolute;inset:0;border:2px solid rgba(35,15,3,.7);border-radius:50%;background:linear-gradient(90deg,transparent 48%,rgba(35,15,3,.75) 49%,rgba(35,15,3,.75) 51%,transparent 52%),linear-gradient(0deg,transparent 48%,rgba(35,15,3,.75) 49%,rgba(35,15,3,.75) 51%,transparent 52%)}
+.court-ball:after{content:"";position:absolute;inset:0 22%;border-left:2px solid rgba(35,15,3,.7);border-right:2px solid rgba(35,15,3,.7);border-radius:50%}
+.art-label{position:absolute;right:0;bottom:12%;padding:12px 15px;background:#17191d;border:1px solid rgba(255,116,23,.35);border-radius:12px;color:#f5f5f5;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.home-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+.home-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 17px;border-radius:10px;text-decoration:none;font-weight:850;font-size:14px}
+.home-primary{background:#ff7417;color:#17110c;border:1px solid #ff7417}
+.home-secondary{background:transparent;color:#f7f7f7;border:1px solid #555b63}
+.home-section{margin-top:54px}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:19px}
+.home-section-head h2{margin:0 0 6px!important}
+.home-section-head p{margin:0}
+.home-text-link{white-space:nowrap;color:#ff8a3a;font-weight:800;text-decoration:none}
+.home-text-link:hover{text-decoration:underline}
+.home-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.home-feature{padding:20px;border:1px solid #292d32;border-radius:15px;background:linear-gradient(145deg,#191c20,#121416);text-decoration:none;color:#f7f7f7;transition:transform .18s,border-color .18s}
+.home-feature:hover{transform:translateY(-3px);border-color:rgba(255,116,23,.55)}
+.home-feature .feature-icon{width:42px;height:42px;display:grid;place-items:center;margin-bottom:16px;border-radius:11px;background:rgba(255,116,23,.13);color:#ff8a3a;font-size:21px;font-weight:900}
+.home-feature h3{margin:0 0 8px!important}
+.home-feature p{margin:0;font-size:14px}
+.home-player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.home-player-card{overflow:hidden;display:block;border:1px solid #292d32;border-radius:15px;background:#15171a;text-decoration:none;color:#f7f7f7;transition:transform .18s,border-color .18s}
+.home-player-card:hover{transform:translateY(-3px);border-color:rgba(255,116,23,.55)}
+.home-player-top{min-height:135px;display:grid;place-items:center;position:relative;background:linear-gradient(125deg,rgba(255,116,23,.25),#202328)}
+.home-player-top img{width:82px;height:82px;object-fit:cover;border-radius:50%;border:3px solid #ff7417}
+.home-player-initial{width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:#ff7417;color:#16100b;font-size:24px;font-weight:950}
+.home-player-class{position:absolute;top:12px;left:12px;padding:5px 8px;border-radius:6px;background:rgba(9,10,12,.8);color:#ff974e;font-size:10px;font-weight:900;letter-spacing:.08em}
+.home-player-body{padding:16px}
+.home-player-body h3{margin:0 0 5px!important}
+.home-player-body p{margin:4px 0;font-size:13px}
+.home-player-position{color:#ff974e;font-size:12px;font-weight:800}
+.home-player-link{display:inline-block;margin-top:10px;color:#ff8a3a;font-size:12px;font-weight:850}
+.home-feed{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.home-feed-card{padding:21px;border:1px solid #292d32;border-radius:15px;background:linear-gradient(145deg,#191c20,#121416)}
+.home-feed-card .feed-type{color:#ff974e;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.home-feed-card h3{margin:10px 0!important}
+.home-feed-card p{margin:0;font-size:14px}
+.home-cta{margin-top:55px;padding:clamp(25px,5vw,45px);border:1px solid rgba(255,116,23,.28);border-radius:20px;background:linear-gradient(115deg,rgba(255,116,23,.14),#15171a 60%)}
+.home-cta h2{font-size:clamp(1.8rem,4vw,2.7rem)!important;margin:9px 0!important}
+.home-cta p{max-width:690px}
+.home-empty{padding:24px;border:1px dashed #444a52;border-radius:14px;color:#a8adb5;text-align:center}
+.home-proofline{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.home-proofline span{padding:7px 10px;border:1px solid #353a41;border-radius:7px;color:#b8bdc5;font-size:11px;font-weight:750}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr!important;min-height:0!important}.hero-art{min-height:230px}.court-ring{width:220px}.art-label{right:4%;bottom:2%}.home-feature-grid,.home-player-grid{grid-template-columns:1fr 1fr}.home-section-head{align-items:flex-start;flex-direction:column}.home-feed{grid-template-columns:1fr}}
+@media(max-width:480px){.home-feature-grid,.home-player-grid{grid-template-columns:1fr}.home-hero h1{font-size:clamp(2.8rem,14vw,4rem)!important}.home-actions a{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="home-main">
+<section class="hero home-hero">
+<div class="home-hero-copy">
+<span class="hero-kicker">Washington, D.C. · Maryland · Virginia</span>
+<h1>THE DMV'S NEXT<br><span>LEVEL STARTS HERE.</span></h1>
+<p>A home for DMV basketball. Discover players, follow the rankings, explore watchlists and share the moments that deserve recognition.</p>
+<div class="home-actions">
+<a class="home-primary" href="players.html">Explore Players ↗</a>
+<a class="home-secondary" href="exposure.html">Get Featured ↗</a>
+</div>
+<div class="home-proofline"><span>PLAYER PROFILES</span><span>DMV RANKINGS</span><span>WATCHLISTS</span><span>EXPOSURE</span></div>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="court-ring"><div class="court-ball"></div></div><div class="art-label">DMV Hoops · DC / MD / VA</div></div>
+</section>
+
+<section class="home-section">
+<div class="home-section-head"><div><span class="eyebrow">Explore the platform</span><h2>Everything DMV basketball, in one place.</h2><p>Follow the players and stories shaping the region.</p></div></div>
+<div class="home-feature-grid">
+<a class="home-feature" href="players.html"><div class="feature-icon">01</div><h3>Player Profiles</h3><p>Discover DMV players, their backgrounds, positions, schools and highlights.</p></a>
+<a class="home-feature" href="rankings.html"><div class="feature-icon">02</div><h3>Rankings</h3><p>Explore our DMV player rankings and follow talent across the region.</p></a>
+<a class="home-feature" href="watchlists.html"><div class="feature-icon">03</div><h3>Watchlists</h3><p>Keep track of players to know across different graduating classes.</p></a>
+</div>
+</section>
+
+<section class="home-section" id="featured-players">
+<div class="home-section-head"><div><span class="eyebrow">Know the names</span><h2>Players to watch</h2><p>Get familiar with players making an impact around the DMV.</p></div><a class="home-text-link" href="players.html">All player profiles ↗</a></div>
+<div id="homePlayerGrid" class="home-player-grid"><div class="home-empty">Loading player profiles…</div></div>
+</section>
+
+<section class="home-section">
+<div class="home-section-head"><div><span class="eyebrow">Get in the mix</span><h2>Put your game on the map.</h2><p>Share your basketball journey with the DMV community.</p></div></div>
+<div class="home-feature-grid">
+<a class="home-feature" href="exposure.html"><div class="feature-icon">↗</div><h3>Request Exposure</h3><p>Submit your highlights, stats or accomplishments for potential coverage.</p></a>
+<a class="home-feature" href="exposure.html"><div class="feature-icon">＋</div><h3>Player Submissions</h3><p>Send in player information and content for the DMVExposureHoops team to review.</p></a>
+<a class="home-feature" href="articles.html"><div class="feature-icon">✦</div><h3>Stories & Coverage</h3><p>Read player features, scouting notes and updates from around the region.</p></a>
+</div>
+</section>
+
+<section class="home-section" id="featured-articles">
+<div class="home-section-head"><div><span class="eyebrow">Around the region</span><h2>Latest coverage</h2><p>Player stories and basketball updates from the DMV.</p></div><a class="home-text-link" href="articles.html">All articles ↗</a></div>
+<div id="homeArticleGrid" class="home-feed"><div class="home-empty">Loading latest coverage…</div></div>
+</section>
+
+<section class="home-cta">
+<span class="eyebrow">Your next step starts here</span>
+<h2>Are you a DMV basketball player?</h2>
+<p>Get your name in front of the DMV basketball community. Explore the available exposure options and send in your information for review. Submissions are reviewed before anything is published, and exposure does not guarantee recruiting offers.</p>
+<div class="home-actions"><a class="home-primary" href="exposure.html">See Exposure Options ↗</a><a class="home-secondary" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div>
+</section>
+
+<section class="home-section">
+<div class="home-section-head"><div><span class="eyebrow">Need to know</span><h2>Frequently asked questions</h2><p>Learn how the platform works.</p></div><a class="home-text-link" href="faq.html">Visit FAQ ↗</a></div>
+<div class="faq-list">
+<details class="faq-item"><summary>What is DMVExposureHoops?</summary><p>A basketball media and exposure platform covering players, rankings, watchlists and stories across Washington, D.C., Maryland and Virginia.</p></details>
+<details class="faq-item"><summary>Who can be featured?</summary><p>Players from across the DMV can submit information for consideration. All submissions are reviewed before publication.</p></details>
+<details class="faq-item"><summary>Does a feature guarantee college recruitment?</summary><p>No. A feature can help share a player's information, but it does not guarantee recruiting interest, scholarships or offers.</p></details>
+<details class="faq-item"><summary>How do I submit my information?</summary><p>Visit the Get Exposure page to see the current submission process and available services.</p></details>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> DMVExposureHoops · Finding the best players in the DMV.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="Players.js?v=20261208-andrea-finalfix"></script><script src="Articles.js?v=20261207-dj-spears"></script>
+<script src="Players.js?v=20261222-home-refresh"></script>
+<script src="Articles.js?v=20261222-home-refresh"></script>
 <script>
-function shuffleCopy(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const playerGrid=document.getElementById('homePlayerGrid');
-shuffleCopy(players).slice(0,3).forEach(p=>{const a=document.createElement('a');a.className='player-card';a.href='player.html?name='+encodeURIComponent(p.name);a.style.textDecoration='none';a.style.color='inherit';const banner=document.createElement('div');banner.className='card-banner';const label=document.createElement('span');label.className='class-label';label.textContent='CLASS OF '+p.classYear;banner.append(label);if(p.image){const img=document.createElement('img');img.className='player-card-avatar';img.src=p.image;img.alt=p.name+' profile photo';banner.append(img)}else{const initials=document.createElement('span');initials.className='initials';initials.textContent=p.name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();banner.append(initials)}const body=document.createElement('div');body.className='card-content';const h=document.createElement('h3');h.textContent=p.name;const pos=document.createElement('div');pos.className='position';pos.textContent=p.position||'Basketball';const detail=document.createElement('p');detail.textContent=[p.height,p.school].filter(Boolean).join(' · ');const more=document.createElement('span');more.className='read-more';more.textContent='View Profile ↗';body.append(h,pos,detail,more);a.append(banner,body);playerGrid.append(a)});
-const articleGrid=document.getElementById('homeArticleGrid'),articleItems=shuffleCopy(articles||[]).slice(0,2);
-if(!articleItems.length){document.getElementById('homeArticleEmpty').hidden=false}else{articleItems.forEach(a=>{const card=document.createElement('a');card.className='article-card';card.href='article.html?id='+articles.indexOf(a);card.style.textDecoration='none';card.style.color='inherit';const h=document.createElement('h3');h.textContent=a.title;const p=document.createElement('p');p.textContent=(a.content||'').slice(0,180)+(a.content&&a.content.length>180?'…':'');const more=document.createElement('span');more.className='read-more';more.textContent='Read Feature ↗';card.append(h,p,more);articleGrid.append(card)})}
-const faqPreview=[['What is DMVExposureHoops?','A platform bringing exposure to basketball players across the DMV through media posts, rankings, watchlists, articles and more.'],['Who can get featured?','We currently feature basketball players. We plan to expand into more sports in the future.'],['Do you guarantee college offers?','No. We do not guarantee recruitment or offers. Our goal is to help players increase their visibility.']];
-const faqList=document.getElementById('homeFaqList');faqPreview.forEach(([q,a])=>{const d=document.createElement('details');d.className='faq-item';const s=document.createElement('summary');s.textContent=q;const p=document.createElement('p');p.textContent=a;d.append(s,p);faqList.append(d)});
+(function(){
+ const grid=document.getElementById('homePlayerGrid');
+ const list=Array.isArray(window.players)?window.players:[];
+ grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="home-empty">Player profiles are being updated. Visit the full player directory.</div>';return;}
+ list.slice(0,3).forEach(p=>{
+  const a=document.createElement('a');a.className='home-player-card';a.href='player.html?name='+encodeURIComponent(p.name);
+  const top=document.createElement('div');top.className='home-player-top';
+  const tag=document.createElement('span');tag.className='home-player-class';tag.textContent='CLASS OF '+(p.classYear||'—');top.append(tag);
+  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name+' profile photo';img.loading='lazy';top.append(img);}
+  else{const initials=document.createElement('span');initials.className='home-player-initial';initials.textContent=(p.name||'DMV').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();top.append(initials);}
+  const body=document.createElement('div');body.className='home-player-body';
+  const h=document.createElement('h3');h.textContent=p.name||'DMV Player';
+  const pos=document.createElement('div');pos.className='home-player-position';pos.textContent=p.position||'Basketball';
+  const details=document.createElement('p');details.textContent=[p.height,p.school].filter(Boolean).join(' · ');
+  const more=document.createElement('span');more.className='home-player-link';more.textContent='View player profile ↗';
+  body.append(h,pos,details,more);a.append(top,body);grid.append(a);
+ });
+ const articleGrid=document.getElementById('homeArticleGrid');
+ const items=Array.isArray(window.articles)?window.articles.slice(0,2):[];
+ articleGrid.innerHTML='';
+ if(!items.length){articleGrid.innerHTML='<div class="home-empty">More player stories and coverage coming soon.</div>';return;}
+ items.forEach(item=>{
+  const card=document.createElement('a');card.className='home-feed-card';card.href='article.html?id='+window.articles.indexOf(item);card.style.textDecoration='none';card.style.color='inherit';
+  const type=document.createElement('span');type.className='feed-type';type.textContent='DMVExposureHoops coverage';
+  const title=document.createElement('h3');title.textContent=item.title||'DMV Basketball Update';
+  const p=document.createElement('p');const raw=item.content||item.description||'';p.textContent=raw.slice(0,180)+(raw.length>180?'…':'');
+  card.append(type,title,p);articleGrid.append(card);
+ });
+})();
 </script>
-<script src="SearchIndex.js?v=20261207-malik-caldwell"></script><script src="site-search.js?v=20261206"></script><script src="site-shell.js?v=20261206"></script></body></html>
+<script src="SearchIndex.js?v=20261222-home-refresh"></script>
+<script src="site-search.js?v=20261222-home-refresh"></script>
+<script src="site-shell.js?v=20261222-home-refresh"></script>
+</body></html>
