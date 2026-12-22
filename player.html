@@ -9,6 +9,7 @@
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="Players.js?v=20261222-directory1"></script><script src="Articles.js?v=20261222-directory1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=1"></script>
 <script>
 (function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
@@ -76,6 +77,5 @@ if(selected==='Highlights'){const heading=document.createElement('h2');heading.t
 tabNames.forEach(name=>{const b=document.createElement('button');b.className='profile-tab';b.type='button';b.textContent=name;b.dataset.tab=name;b.setAttribute('role','tab');b.addEventListener('click',()=>showTab(name));tabs.append(b);});showTab('Overview');
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=1"></script>
 <script src="SearchIndex.js?v=20261222-directory1"></script><script src="site-search.js?v=20261206"></script><script src="site-shell.js?v=20261206"></script>
 </body></html>
