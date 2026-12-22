@@ -24,7 +24,19 @@
       if (a.school && b.school && normalize(a.school) !== normalize(b.school)) return false;
       return true;
     }
-    function mergeApprovedProfiles(rows) {
+    function normalizePosition(value) {
+    const raw = String(value || "").trim();
+    const key = raw.toLowerCase().replace(/\s+/g, " ");
+    const map = {
+      "pg":"PG","point guard":"PG","pg/sg":"PG",
+      "sg":"SG","shooting guard":"SG","combo guard":"SG","shooting guard/combo guard":"SG",
+      "sf":"SF","small forward":"SF","wing/forward":"SF","sg/sf":"SF",
+      "pf":"PF","power forward":"PF","power forward/center":"PF",
+      "c":"C","center":"C"
+    };
+    return map[key] || "";
+  }
+  function mergeApprovedProfiles(rows) {
       (rows || []).forEach(function (row) {
         if (!row || !row.name) return;
         const incoming = {
@@ -74,7 +86,8 @@
       const selectedPosition = positionFilter.value;
       const selectedState = stateFilter.value;
       const matches = records.filter(function (p) {
-        const values = [p.name, p.school, p.position, p.aauTeam, p.classYear, p.state, p.stateCode];
+        p.position = normalizePosition(p.position); p.secondary_position = normalizePosition(p.secondary_position);
+        const values = [p.name, p.school, p.position, p.secondary_position, p.aauTeam, p.classYear, p.state, p.stateCode];
         const searchable = values.map(function (v) { return v == null ? "" : String(v); }).join(" ").toLowerCase();
         return (!selectedClass || String(p.classYear || "") === selectedClass) &&
           (!selectedSchool || String(p.school || "") === selectedSchool) &&
@@ -115,7 +128,7 @@
         heading.textContent = p.name;
         const position = document.createElement("div");
         position.className = "position";
-        position.textContent = p.position || "Basketball";
+        position.textContent = [p.position, p.secondary_position].filter(Boolean).join(" · ") || "Basketball";
         const details = document.createElement("p");
         details.textContent = [p.height, p.school, p.aauTeam].filter(Boolean).join(" · ");
         const readMore = document.createElement("span");
@@ -138,7 +151,7 @@
     if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
       const client = window.supabase.createClient(window.DMV_SUPABASE_URL, window.DMV_SUPABASE_PUBLISHABLE_KEY);
       client.from("profiles")
-        .select("name,class_year,school,height,weight,position,aau_team,bio,photo_url,highlight_url")
+        .select("name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url")
         .eq("status", "approved")
         .order("name", { ascending: true })
         .then(function (result) {
