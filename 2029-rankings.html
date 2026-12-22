@@ -126,13 +126,13 @@ if(player[0].toLowerCase().includes(search) ||
 player[1].toLowerCase().includes(search)){
 
 container.innerHTML+=`
-<div class="ranking">
+<a class="ranking" href="player.html?name=${encodeURIComponent(player[0])}&classYear=2029&school=${encodeURIComponent(player[1])}" aria-label="View ${player[0]} player profile">
 <div class="number">${index+1}</div>
 <div class="info">
 <div class="name">${player[0]}</div>
 <div class="school">${player[1]}</div>
 </div>
-</div>
+</a>
 `;
 
 }
