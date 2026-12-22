@@ -43,11 +43,32 @@
   const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profileId,reviewed_at:new Date().toISOString()}).eq('id',s.id);
   if(submissionError)throw submissionError;
  }
+ async function approveProfileEdit(s){
+  if(!s.profile_id)throw new Error('This profile update is missing its linked profile. Please investigate before approving.');
+  const patch={
+   name:field(s.message,'Name'),
+   class_year:field(s.message,'Class')||null,
+   school:field(s.message,'School')||null,
+   position:field(s.message,'Position')||null,
+   height:field(s.message,'Height')||null,
+   aau_team:field(s.message,'AAU team')||null,
+   bio:field(s.message,'Bio')||null,
+   highlight_url:field(s.message,'Highlight URL')||null,
+   photo_url:field(s.message,'Photo URL')||null,
+   updated_at:new Date().toISOString()
+  };
+  if(!patch.name)throw new Error('The requested player name is missing.');
+  const {error}=await db.from('profiles').update(patch).eq('id',s.profile_id).eq('owner_id',s.user_id);
+  if(error)throw error;
+  const {error:submissionError}=await db.from('submissions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',s.id);
+  if(submissionError)throw submissionError;
+ }
  async function review(s,decision,approve,reject){
   if(!window.confirm((decision==='approved'?'Approve':'Reject')+' this request?'))return;
   approve.disabled=true;reject.disabled=true;
   try{
    if(decision==='approved'&&isClaim(s))await approveClaim(s);
+   else if(decision==='approved'&&s.submission_type==='profile_edit')await approveProfileEdit(s);
    else {const {error}=await db.from('submissions').update({status:decision,reviewed_at:new Date().toISOString()}).eq('id',s.id);if(error)throw error;}
    say($('reviewStatus'),'Request '+decision+'.','good');await load();
   }catch(err){say($('reviewStatus'),'Could not '+decision+' this request: '+err.message,'error');approve.disabled=false;reject.disabled=false;}
