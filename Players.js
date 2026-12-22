@@ -161,7 +161,7 @@ Do you want to be next? DM us “work” to get started!!`
   {
     name: "Morgan Nwosu",
     classYear: "2029",
-    height: "6'8\",
+    height: "6'8\"",
     weight: "215 lbs",
     position: "Power Forward/Center",
     school: "Forest Park High School",
