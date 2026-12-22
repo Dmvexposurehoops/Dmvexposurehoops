@@ -8,10 +8,38 @@
     const empty = document.getElementById("empty");
     if (!grid || !search || !filter || !count || !empty) return;
 
-    const source = Array.isArray(window.players) ? window.players : [];
-    const records = source.filter(function (p) {
+    const records = (Array.isArray(window.players) ? window.players : []).filter(function (p) {
       return p && typeof p.name === "string" && p.name.trim();
-    });
+    }).slice();
+
+    function normalize(value) {
+      return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+    function samePlayer(a, b) {
+      if (normalize(a.name) !== normalize(b.name)) return false;
+      if (a.classYear && b.classYear && String(a.classYear) !== String(b.classYear)) return false;
+      if (a.school && b.school && normalize(a.school) !== normalize(b.school)) return false;
+      return true;
+    }
+    function mergeApprovedProfiles(rows) {
+      (rows || []).forEach(function (row) {
+        if (!row || !row.name) return;
+        const incoming = {
+          name: row.name, classYear: row.class_year || "", school: row.school || "",
+          height: row.height || "", weight: row.weight || "", position: row.position || "",
+          aauTeam: row.aau_team || "", bio: row.bio || "",
+          image: row.photo_url || "", highlightLink: row.highlight_url || ""
+        };
+        const existing = records.find(function (p) { return samePlayer(p, incoming); });
+        if (existing) {
+          ["classYear","school","height","weight","position","aauTeam","bio","image","highlightLink"].forEach(function (key) {
+            if (incoming[key]) existing[key] = incoming[key];
+          });
+        } else {
+          records.push(incoming);
+        }
+      });
+    }
 
     function render() {
       const query = search.value.toLowerCase().trim();
@@ -24,38 +52,32 @@
 
       grid.replaceChildren();
       count.textContent = matches.length + " player" + (matches.length === 1 ? "" : "s");
-      empty.textContent = records.length
-        ? "No players match your search yet."
-        : "Player profiles are temporarily unavailable. Please refresh in a moment.";
+      empty.textContent = records.length ? "No players match your search yet." : "Player profiles are temporarily unavailable. Please refresh in a moment.";
       empty.style.display = matches.length ? "none" : "block";
 
       matches.forEach(function (p) {
         const card = document.createElement("article");
         card.className = "player-card";
-
         const link = document.createElement("a");
         link.className = "player-card-main";
-        link.href = "player.html?name=" + encodeURIComponent(p.name);
-
+        link.href = "player.html?name=" + encodeURIComponent(p.name) + "&classYear=" + encodeURIComponent(p.classYear || "") + "&school=" + encodeURIComponent(p.school || "");
         const banner = document.createElement("div");
         banner.className = "card-banner";
         const classLabel = document.createElement("span");
         classLabel.className = "class-label";
         classLabel.textContent = "CLASS OF " + (p.classYear || "TBD");
-
         if (typeof p.image === "string" && p.image.trim()) {
           const avatar = document.createElement("img");
           avatar.className = "player-card-avatar";
-          avatar.src = p.image + (p.image.includes("?") ? "&" : "?") + "v=20261222-directoryfix";
+          avatar.src = p.image;
           avatar.alt = p.name + " profile photo";
           banner.append(classLabel, avatar);
         } else {
           const initials = document.createElement("span");
           initials.className = "initials";
-          initials.textContent = p.name.split(/\s+/).map(function (part) { return part[0] || ""; }).slice(0, 2).join("").toUpperCase();
+          initials.textContent = p.name.split(/\\s+/).map(function (part) { return part[0] || ""; }).slice(0, 2).join("").toUpperCase();
           banner.append(classLabel, initials);
         }
-
         const body = document.createElement("div");
         body.className = "card-content";
         const heading = document.createElement("h3");
@@ -70,15 +92,10 @@
         readMore.textContent = "View player profile ↗";
         body.append(heading, position, details, readMore);
         link.append(banner, body);
-
         const claim = document.createElement("a");
         claim.className = "claim-profile-link";
         claim.textContent = "Claim Profile";
-        claim.href = "player.html?name=" + encodeURIComponent(p.name)
-          + "&classYear=" + encodeURIComponent(p.classYear || "")
-          + "&school=" + encodeURIComponent(p.school || "")
-          + "&claim=1";
-
+        claim.href = "player.html?name=" + encodeURIComponent(p.name) + "&classYear=" + encodeURIComponent(p.classYear || "") + "&school=" + encodeURIComponent(p.school || "") + "&claim=1";
         card.append(link, claim);
         grid.append(card);
       });
@@ -87,6 +104,23 @@
     search.addEventListener("input", render);
     filter.addEventListener("change", render);
     render();
+
+    if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
+      const client = window.supabase.createClient(window.DMV_SUPABASE_URL, window.DMV_SUPABASE_PUBLISHABLE_KEY);
+      client.from("profiles")
+        .select("name,class_year,school,height,weight,position,aau_team,bio,photo_url,highlight_url")
+        .eq("status", "approved")
+        .order("name", { ascending: true })
+        .then(function (result) {
+          if (result.error) {
+            console.warn("Approved player profiles could not be loaded:", result.error.message);
+            return;
+          }
+          mergeApprovedProfiles(result.data || []);
+          render();
+        })
+        .catch(function (error) { console.warn("Approved player profiles could not be loaded:", error); });
+    }
   }
 
   if (document.readyState === "loading") {
