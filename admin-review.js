@@ -25,7 +25,8 @@
  async function approveClaim(s){
   const name=field(s.message,'Player'),classYear=field(s.message,'Class'),school=field(s.message,'School');
   if(!name)throw new Error('The claim does not contain a player name. Please reject it or investigate manually.');
-  let query=db.from('profiles').select('id,owner_id').ilike('name',name).limit(2);
+  let query=db.from('profiles').select('id,owner_id').ilike('name',name).limit(10);
+  if(classYear)query=query.eq('class_year',classYear);
   if(school)query=query.ilike('school',school);
   const {data:matches,error:lookupError}=await query;
   if(lookupError)throw lookupError;
