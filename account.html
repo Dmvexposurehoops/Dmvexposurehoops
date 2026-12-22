@@ -25,7 +25,7 @@
 </div>
 <div id="memberPanel" hidden>
 <div class="account-status">Signed in as <strong id="memberEmail"></strong><div class="account-actions" style="margin-top:12px"><button type="button" class="secondary" id="signOutButton">Sign out</button></div></div>
-<div class="account-section">
+<div class="account-section" id="newProfileSection">
 <h2>Submit a player profile</h2>
 <form id="profileForm" class="account-form">
 <label>Player name<input id="playerName" maxlength="100" required></label>
@@ -79,6 +79,6 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="account.js?v=2"></script>
+<script src="account.js?v=3"></script>
 <script src="site-shell.js?v=20261222-account"></script>
 </body></html>
