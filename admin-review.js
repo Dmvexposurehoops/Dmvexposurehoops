@@ -69,6 +69,7 @@
    school:field(s.message,'School')||null,
    position:field(s.message,'Position')||null,
    height:field(s.message,'Height')||null,
+   weight:field(s.message,'Weight')||null,
    aau_team:field(s.message,'AAU team')||null,
    bio:field(s.message,'Bio')||null,
    highlight_url:field(s.message,'Highlight URL')||null,
