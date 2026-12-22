@@ -50,6 +50,7 @@
   const year=field(s.message,'Graduating class');
   const school=field(s.message,'School');
   const position=field(s.message,'Position');
+  const secondaryPosition=field(s.message,'Secondary Position');
   const height=field(s.message,'Height');
   const weight=field(s.message,'Weight');
   const bio=field(s.message,'Additional information');
@@ -57,7 +58,7 @@
   if(lookupError)throw lookupError;
   if(existing&&existing.length)throw new Error('This account already has a profile with that name. Submit a profile update instead.');
   const {data:profile,error}=await db.from('profiles').insert({
-   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,height:height||null,weight:weight||null,bio:bio||null,status:'approved'
+   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,secondary_position:secondaryPosition||null,height:height||null,weight:weight||null,bio:bio||null,status:'approved'
   }).select('id').single();
   if(error)throw error;
   const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profile.id,reviewed_at:new Date().toISOString()}).eq('id',s.id);
@@ -70,6 +71,7 @@
    class_year:field(s.message,'Class')||null,
    school:field(s.message,'School')||null,
    position:field(s.message,'Position')||null,
+   secondary_position:field(s.message,'Secondary Position')||null,
    height:field(s.message,'Height')||null,
    weight:field(s.message,'Weight')||null,
    aau_team:field(s.message,'AAU team')||null,
