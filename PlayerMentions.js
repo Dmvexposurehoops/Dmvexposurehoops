@@ -1312,6 +1312,11 @@ window.playerMentions = {
   "noahvasquez": [
     {
       "type": "watchlist",
+      "label": "Class of 2029 september watchlist",
+      "url": "2029-watchlist.html"
+    },
+    {
+      "type": "watchlist",
       "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
@@ -1338,6 +1343,11 @@ window.playerMentions = {
     }
   ],
   "kalebschrader": [
+    {
+      "type": "watchlist",
+      "label": "Class of 2029 september watchlist",
+      "url": "2029-watchlist.html"
+    },
     {
       "type": "watchlist",
       "label": "Class of 2029 october watchlist",
@@ -1373,6 +1383,11 @@ window.playerMentions = {
     }
   ],
   "josephmcgill": [
+    {
+      "type": "watchlist",
+      "label": "Class of 2029 september watchlist",
+      "url": "2029-watchlist.html"
+    },
     {
       "type": "watchlist",
       "label": "Class of 2029 october watchlist",
@@ -1415,6 +1430,11 @@ window.playerMentions = {
     }
   ],
   "johannrodriguez": [
+    {
+      "type": "watchlist",
+      "label": "Class of 2029 september watchlist",
+      "url": "2029-watchlist.html"
+    },
     {
       "type": "watchlist",
       "label": "Class of 2029 october watchlist",
@@ -1623,6 +1643,11 @@ window.playerMentions = {
     }
   ],
   "amarerodriguez": [
+    {
+      "type": "watchlist",
+      "label": "Class of 2030 september watchlist",
+      "url": "2030-watchlist.html"
+    },
     {
       "type": "watchlist",
       "label": "Class of 2030 october watchlist",
@@ -1912,6 +1937,11 @@ window.playerMentions = {
   "toryonfinister": [
     {
       "type": "watchlist",
+      "label": "Class of 2031 september watchlist",
+      "url": "2031-watchlist.html"
+    },
+    {
+      "type": "watchlist",
       "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
@@ -1954,11 +1984,21 @@ window.playerMentions = {
   "marquellwright": [
     {
       "type": "watchlist",
+      "label": "Class of 2031 september watchlist",
+      "url": "2031-watchlist.html"
+    },
+    {
+      "type": "watchlist",
       "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "kingsleychen": [
+    {
+      "type": "watchlist",
+      "label": "Class of 2031 september watchlist",
+      "url": "2031-watchlist.html"
+    },
     {
       "type": "watchlist",
       "label": "Class of 2031 october watchlist",
