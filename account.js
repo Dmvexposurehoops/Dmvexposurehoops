@@ -6,6 +6,8 @@
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){show('Account services are temporarily unavailable. Please try again later.','error');return;}
  const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
  const email=document.getElementById('email'),password=document.getElementById('password');
+ const nextParam=new URLSearchParams(location.search).get('next');
+ function returnToNext(){if(nextParam&&nextParam.startsWith('/')&&!nextParam.startsWith('//')){location.href=nextParam;return true;}return false;}
  async function refresh(){
   const {data:{session}}=await client.auth.getSession();
   if(!session){authPanel.hidden=false;memberPanel.hidden=true;return;}
@@ -22,13 +24,13 @@
  }
  document.getElementById('authForm').addEventListener('submit',async e=>{
   e.preventDefault();hide();const {error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
-  if(error){show(error.message,'error');return;}await refresh();
+  if(error){show(error.message,'error');return;}if(returnToNext())return;await refresh();
  });
  document.getElementById('signUpButton').addEventListener('click',async()=>{
   hide();if(!email.value.trim()||password.value.length<8){show('Enter a valid email and a password with at least 8 characters.','error');return;}
-  const {data,error}=await client.auth.signUp({email:email.value.trim(),password:password.value});
+  const {data,error}=await client.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:location.origin+location.pathname+(nextParam?'?next='+encodeURIComponent(nextParam):'')}});
   if(error){show(error.message,'error');return;}
-  if(data.session){show('Account created. You are signed in.','success');await refresh();}
+  if(data.session){if(returnToNext())return;show('Account created. You are signed in.','success');await refresh();}
   else show('Registration started. Check your email for a confirmation link, then return here to sign in.','success');
  });
  document.getElementById('signOutButton').addEventListener('click',async()=>{await client.auth.signOut();hide();await refresh();});
