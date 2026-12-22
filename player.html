@@ -9,7 +9,7 @@
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="Players.js?v=20261222-directory1"></script><script src="Articles.js?v=20261222-directory1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=4"></script>
 <script>
 (function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
@@ -49,7 +49,9 @@ async function syncClaimedState(){
   const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
   const {data:rows,error}=await client.from('profiles').select('id,owner_id,status,class_year,school,height,weight,position,aau_team,bio,photo_url,highlight_url').ilike('name',p.name).eq('status','approved').limit(10);
   if(error)throw error;
-  const matches=(rows||[]).filter(row=>(!p.classYear||String(row.class_year||'')===String(p.classYear))&&(!p.school||(row.school||'').toLowerCase()===p.school.toLowerCase()));
+  let matches=(rows||[]).filter(row=>!p.classYear||!row.class_year||String(row.class_year)===String(p.classYear));
+  if(matches.length>1&&p.school){const schoolMatches=matches.filter(row=>(row.school||'').trim().toLowerCase()===p.school.trim().toLowerCase());if(schoolMatches.length)matches=schoolMatches;}
+  if(!matches.length&&(rows||[]).length===1)matches=rows;
   if(!matches.length)return;
   if(matches.length>1){claimStatus.hidden=false;claimStatus.textContent='We found more than one matching profile. Please contact DMVExposureHoops to verify the correct account connection.';return;}
   const profile=matches[0];
