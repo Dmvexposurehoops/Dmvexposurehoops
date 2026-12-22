@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   height text,
   weight text,
   position text,
+  secondary_position text,
   aau_team text,
   bio text,
   photo_url text,
@@ -24,6 +25,7 @@ create table if not exists public.profiles (
 );
 
 alter table public.profiles add column if not exists weight text;
+alter table public.profiles add column if not exists secondary_position text;
 
 create unique index if not exists profiles_owner_name_unique
   on public.profiles (owner_id, lower(name)) where owner_id is not null;
