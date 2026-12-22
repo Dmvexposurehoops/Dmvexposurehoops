@@ -9,7 +9,7 @@
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="Players.js?v=20261222-directory1"></script><script src="Articles.js?v=20261222-directory1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=2"></script>
 <script>
 (function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
@@ -46,27 +46,27 @@ claimButton.addEventListener('click',async()=>{
 });
 async function syncClaimedState(){
  try{
-  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY)return;
   const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
-  let query=client.from('profiles').select('owner_id,status').ilike('name',p.name).eq('status','approved').limit(2);
-  if(p.classYear)query=query.eq('class_year',p.classYear);
-  if(p.school)query=query.ilike('school',p.school);
-  const {data,error}=await query;
-  if(error||!data||!data.length)return;
-  if(data.length>1){claimStatus.hidden=false;claimStatus.textContent='This profile needs a quick ownership review. Please contact DMVExposureHoops.';claimButton.disabled=true;return;}
-  const profile=data[0];
+  const {data:rows,error}=await client.from('profiles').select('id,owner_id,status,class_year,school').ilike('name',p.name).eq('status','approved').limit(10);
+  if(error)throw error;
+  const matches=(rows||[]).filter(row=>(!p.classYear||String(row.class_year||'')===String(p.classYear))&&(!p.school||(row.school||'').toLowerCase()===p.school.toLowerCase()));
+  if(!matches.length)return;
+  if(matches.length>1){claimStatus.hidden=false;claimStatus.textContent='We found more than one matching profile. Please contact DMVExposureHoops to verify the correct account connection.';return;}
+  const profile=matches[0];
   if(!profile.owner_id)return;
   const legacyNote=document.getElementById('unclaimed-profile-note');if(legacyNote)legacyNote.remove();
   const {data:{session}}=await client.auth.getSession();
   claimButton.disabled=true;
-  claimButton.textContent=session&&session.user.id===profile.owner_id?'Profile Connected':'Profile Claimed';
-  claimCopy.querySelector('strong').textContent=session&&session.user.id===profile.owner_id?'Your player profile is connected':'This player profile has been claimed';
-  claimText.textContent=session&&session.user.id===profile.owner_id?'This profile is connected to your account.':'Ownership claims are reviewed by DMVExposureHoops.';
+  const isOwner=!!(session&&session.user.id===profile.owner_id);
+  claimButton.textContent=isOwner?'Profile Connected':'Profile Claimed';
+  claimCopy.querySelector('strong').textContent=isOwner?'Your player profile is connected':'This player profile has been claimed';
+  claimText.textContent=isOwner?'Manage your profile and request changes from your account page.':'This player profile is connected to its verified account.';
+  if(isOwner){const accountLink=document.createElement('a');accountLink.href='account.html';accountLink.className='button';accountLink.textContent='Manage Profile';claimBox.append(accountLink);}
   claimStatus.hidden=true;
- }catch(e){}
+ }catch(e){claimStatus.hidden=false;claimStatus.textContent='Unable to verify profile ownership right now. Please refresh and try again.';}
 }
-syncClaimedState();
 if(!existing){const note=document.createElement('div');note.id='unclaimed-profile-note';note.className='unclaimed-note';note.innerHTML='<strong>Unclaimed player profile</strong><br>This profile was created from a DMVExposureHoops ranking or watchlist entry. Player details have not been verified. Claiming and account management will be available after secure account setup.';root.append(note);}
+syncClaimedState();
 const tabs=document.createElement('div');tabs.className='profile-tabs';tabs.setAttribute('role','tablist');const panel=document.createElement('section');panel.className='profile-panel';panel.id='profile-panel';root.append(tabs,panel);
 const tabNames=['Overview','Mentions','Highlights'];
 function showTab(selected){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===selected)));panel.innerHTML='';
