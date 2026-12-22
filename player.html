@@ -9,7 +9,7 @@
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="Players.js?v=20261222-directory1"></script><script src="Articles.js?v=20261222-directory1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=3"></script>
 <script>
 (function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
@@ -47,13 +47,19 @@ claimButton.addEventListener('click',async()=>{
 async function syncClaimedState(){
  try{
   const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
-  const {data:rows,error}=await client.from('profiles').select('id,owner_id,status,class_year,school').ilike('name',p.name).eq('status','approved').limit(10);
+  const {data:rows,error}=await client.from('profiles').select('id,owner_id,status,class_year,school,height,position,aau_team,bio,photo_url,highlight_url').ilike('name',p.name).eq('status','approved').limit(10);
   if(error)throw error;
   const matches=(rows||[]).filter(row=>(!p.classYear||String(row.class_year||'')===String(p.classYear))&&(!p.school||(row.school||'').toLowerCase()===p.school.toLowerCase()));
   if(!matches.length)return;
   if(matches.length>1){claimStatus.hidden=false;claimStatus.textContent='We found more than one matching profile. Please contact DMVExposureHoops to verify the correct account connection.';return;}
   const profile=matches[0];
   if(!profile.owner_id)return;
+  p.classYear=profile.class_year||p.classYear;p.school=profile.school||p.school;
+  p.height=profile.height||p.height;p.position=profile.position||p.position;p.aauTeam=profile.aau_team||p.aauTeam;
+  p.bio=profile.bio||p.bio;p.highlightLink=profile.highlight_url||p.highlightLink;p.image=profile.photo_url||p.image;
+  ey.textContent=p.classYear?'CLASS OF '+p.classYear+' · DMV BASKETBALL':'DMV BASKETBALL';
+  h.textContent=p.name;sub.textContent=[p.position,p.school,p.aauTeam].filter(Boolean).join(' · ')||'Player profile';
+  const avatar=copy.querySelector('.profile-avatar');if(avatar&&profile.photo_url)avatar.src=profile.photo_url;
   const legacyNote=document.getElementById('unclaimed-profile-note');if(legacyNote)legacyNote.remove();
   const {data:{session}}=await client.auth.getSession();
   claimButton.disabled=true;
