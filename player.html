@@ -57,6 +57,7 @@ async function syncClaimedState(){
   p.classYear=profile.class_year||p.classYear;p.school=profile.school||p.school;
   p.height=profile.height||p.height;p.position=profile.position||p.position;p.aauTeam=profile.aau_team||p.aauTeam;
   p.bio=profile.bio||p.bio;p.highlightLink=profile.highlight_url||p.highlightLink;p.image=profile.photo_url||p.image;
+  if(typeof showTab==='function')showTab('Overview');
   ey.textContent=p.classYear?'CLASS OF '+p.classYear+' · DMV BASKETBALL':'DMV BASKETBALL';
   h.textContent=p.name;sub.textContent=[p.position,p.school,p.aauTeam].filter(Boolean).join(' · ')||'Player profile';
   const avatar=copy.querySelector('.profile-avatar');if(avatar&&profile.photo_url)avatar.src=profile.photo_url;
