@@ -4,68 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0c">
-<meta name="description" content="Choose a DMVExposureHoops basketball exposure post or bundle and follow the payment and submission steps.">
+<meta name="description" content="Get basketball exposure with DMVExposureHoops. Explore individual features, bundles and the $19.99 Premium Athlete monthly membership.">
 <link rel="stylesheet" href="site.css">
 <title>Get Exposure | DMVExposureHoops</title>
 <style>
-.exposure-intro{max-width:760px}.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin:22px 0 38px}.price-card{background:#121416;border:1px solid #303238;border-top:3px solid #ff6a00;border-radius:12px;padding:21px;display:flex;flex-direction:column;min-height:210px}.price-card h3{margin:8px 0 7px}.price-card p{color:#b9bbc0;line-height:1.55;margin:0 0 16px}.price{font-size:25px;font-weight:850;margin-top:auto;color:#fff}.price small{font-size:12px;color:#9b9da3;font-weight:500}.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}.payment-option{background:#151719;border:1px solid #34373b;border-radius:12px;padding:20px}.payment-option h3{margin:0 0 8px}.payment-option p{color:#b9bbc0;line-height:1.55}.payment-option .button{display:inline-flex;margin-top:8px}.steps{counter-reset:step;display:grid;gap:12px;margin:20px 0}.step{background:#141619;border:1px solid #303238;border-radius:10px;padding:17px 18px;display:flex;gap:14px;align-items:flex-start}.step:before{counter-increment:step;content:counter(step);flex:0 0 30px;height:30px;display:grid;place-items:center;background:#ff6a00;color:#fff;font-weight:800;border-radius:50%}.step p{margin:4px 0 0;color:#b9bbc0;line-height:1.55}.fine-print{color:#9b9da3;font-size:13px;line-height:1.6;margin:20px 0}.bundle-label{display:inline-block;background:#292018;color:#ff9a52;border:1px solid #55331d;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.exposure-page{padding-top:28px!important}
+.exposure-hero{min-height:390px!important}
+.exposure-hero h1{max-width:780px}
+.exposure-hero .hero-buttons{margin-top:24px}
+.exposure-section{margin-top:52px}
+.exposure-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.exposure-heading h2{margin:7px 0 5px!important}
+.exposure-heading p{margin:0}
+.exposure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.exposure-card{display:flex;flex-direction:column;min-height:245px;padding:21px;border:1px solid #30343a;border-radius:16px;background:linear-gradient(145deg,#191c20,#111315)}
+.exposure-card .eyebrow{margin-bottom:10px}
+.exposure-card h3{margin:0 0 9px!important}
+.exposure-card p{margin:0 0 18px;font-size:14px;line-height:1.6}
+.exposure-price{margin-top:auto;display:flex;align-items:baseline;gap:6px;font-size:28px;font-weight:950;color:#fff;letter-spacing:-.04em}
+.exposure-price small{font-size:12px;color:#a8adb5;font-weight:650;letter-spacing:0}
+.exposure-note{margin-top:16px;padding:14px 16px;border:1px solid #343940;border-radius:12px;color:#b8bdc5;background:#121518;font-size:13px}
+.exposure-bundle{min-height:275px}
+.exposure-bundle ul,.premium-card ul{padding-left:19px;margin:8px 0 20px;color:#c0c5cc;font-size:14px;line-height:1.8}
+.exposure-bundle .exposure-price{font-size:30px}
+.premium-wrap{margin-top:55px;padding:1px;border-radius:22px;background:linear-gradient(135deg,rgba(255,116,23,.8),rgba(255,116,23,.12) 55%,#343940)}
+.premium-card{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;padding:clamp(24px,5vw,42px);border-radius:21px;background:radial-gradient(ellipse at 85% 10%,rgba(255,116,23,.14),transparent 38%),#121416}
+.premium-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;border:1px solid rgba(255,116,23,.35);color:#ff9a52;background:rgba(255,116,23,.09);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.premium-card h2{font-size:clamp(2rem,4vw,3rem)!important;margin:15px 0 8px!important}
+.premium-price{font-size:clamp(2.8rem,6vw,4.3rem);line-height:1;font-weight:950;letter-spacing:-.07em;color:#fff;margin:18px 0}
+.premium-price span{font-size:15px;letter-spacing:0;color:#a8adb5;font-weight:700}
+.premium-card .premium-perks{padding:20px;border:1px solid #343940;border-radius:14px;background:rgba(9,10,12,.45)}
+.premium-card .premium-perks h3{margin:0 0 8px!important}
+.premium-card .premium-perks li{margin:4px 0}
+.premium-disclaimer{font-size:12px!important;color:#969da6!important;margin:16px 0 0!important}
+.exposure-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exposure-step{padding:19px;border:1px solid #30343a;border-radius:14px;background:#141619}
+.exposure-step .step-number{display:grid;place-items:center;width:32px;height:32px;margin-bottom:13px;border-radius:9px;background:#ff7417;color:#17110c;font-weight:950}
+.exposure-step h3{margin:0 0 7px!important}
+.exposure-step p{margin:0;font-size:13px;line-height:1.6}
+.exposure-cta{margin-top:48px}
+@media(max-width:760px){.exposure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-card{grid-template-columns:1fr}.exposure-steps{grid-template-columns:1fr}}
+@media(max-width:500px){.exposure-grid{grid-template-columns:1fr}.exposure-heading{align-items:flex-start;flex-direction:column}.exposure-card{min-height:210px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">DMV<span>Exposure</span>Hoops</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="players.html">Players</a><a href="watchlists.html">Watchlists</a><a href="rankings.html">Rankings</a><a href="articles.html">Articles</a><a href="exposure.html">Get Exposure</a></nav></header>
-<main>
-<section class="hero exposure-intro"><span class="eyebrow">DMV basketball · Player exposure</span><h1>Get your game<br><span>on the radar.</span></h1><p>Choose an individual service or an exposure package that fits what you need. Then select a payment method and follow the steps below to submit your player information.</p><div class="hero-buttons"><a class="button primary" href="#post-options">View Options ↓</a><a class="button secondary" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">Instagram ↗</a></div></section>
+<main class="exposure-page">
+<section class="hero exposure-hero">
+<span class="eyebrow">DMV basketball · Player promotion</span>
+<h1>PUT YOUR GAME<br><span>IN THE SPOTLIGHT.</span></h1>
+<p>Choose the exposure service that fits your goals. From a single player feature to a monthly membership, DMVExposureHoops gives DMV athletes more ways to share their basketball journey.</p>
+<div class="hero-buttons"><a class="button" href="#services">Explore services ↓</a><a class="button secondary" href="#premium-athlete">Premium Athlete ↗</a></div>
+</section>
 
-<section id="post-options">
-<h2 class="section-title">Individual post options</h2>
-<p class="section-subtitle">Order individual services separately.</p>
-<div class="price-grid">
-<article class="price-card"><span class="eyebrow">Player feature</span><h3>Exposure Post</h3><p>A dedicated post introducing the player and their game to our audience.</p><div class="price">$10</div></article>
-<article class="price-card"><span class="eyebrow">Written coverage</span><h3>Player Writeup</h3><p>A written player feature highlighting their game, strengths and information.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Performance</span><h3>Statline Post</h3><p>A post featuring a player's game stats and performance.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Visual feature</span><h3>Player Graphic</h3><p>A custom player graphic for basketball exposure.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Video feature</span><h3>Highlight Reel</h3><p>A highlight-focused feature using the clips you provide.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Photo + video</span><h3>Photo + Highlights</h3><p>A combined photo and highlight feature.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Player information</span><h3>Player Profile</h3><p>A dedicated player profile with key details, school, position and highlight link.</p><div class="price">$5</div></article>
-<article class="price-card"><span class="eyebrow">Prospect tracking</span><h3>Watchlist Spot</h3><p>Consideration for a spot on the appropriate class watchlist.</p><div class="price">$2</div></article>
+<section class="exposure-section" id="services">
+<div class="exposure-heading"><div><span class="eyebrow">One-time orders</span><h2>Individual exposure services</h2><p>Choose a single feature to highlight your game.</p></div></div>
+<div class="exposure-grid">
+<article class="exposure-card"><span class="eyebrow">Player feature</span><h3>Exposure Post</h3><p>A dedicated social post introducing you and sharing your player information with our audience.</p><div class="exposure-price">$5</div></article>
+<article class="exposure-card"><span class="eyebrow">Written coverage</span><h3>Player Writeup</h3><p>A written feature covering your background, play style, strengths and basketball journey.</p><div class="exposure-price">$5</div></article>
+<article class="exposure-card"><span class="eyebrow">Game performance</span><h3>Statline Post</h3><p>A graphic or post highlighting a recent game performance and the stats you submit.</p><div class="exposure-price">$5</div></article>
+<article class="exposure-card"><span class="eyebrow">Visual feature</span><h3>Player Graphic</h3><p>A custom player graphic designed for a clean, shareable basketball feature.</p><div class="exposure-price">$5</div></article>
+<article class="exposure-card"><span class="eyebrow">Video coverage</span><h3>Highlight Feature</h3><p>A feature built around highlight footage or a video link you provide and have permission to share.</p><div class="exposure-price">$5</div></article>
+<article class="exposure-card"><span class="eyebrow">Player promotion</span><h3>Photo Feature</h3><p>A player-focused post using a photo and the key details you provide.</p><div class="exposure-price">$5</div></article>
 </div>
 </section>
 
-<section id="packages">
-<h2 class="section-title">Player exposure packages</h2>
-<p class="section-subtitle">Get multiple services together with one of our packages.</p>
-<div class="price-grid">
-<article class="price-card"><span class="bundle-label">Starter</span><h3>Starter Package</h3><p>Player Writeup<br>Watchlist Spot<br>Player Profile</p><div class="price">$10</div><p><strong>Get noticed.</strong></p></article>
-<article class="price-card"><span class="bundle-label">Featured</span><h3>Featured Package</h3><p>Everything in Starter<br>Graphic Post<br>Highlight Reel</p><div class="price">$20</div><p><strong>Take it further.</strong></p></article>
-<article class="price-card"><span class="bundle-label">Premium</span><h3>Premium Package</h3><p>Everything in Starter<br>Graphic Post<br>Highlight Reel<br>Statline</p><div class="price">$25</div><p><strong>Maximum exposure.</strong></p></article>
+<section class="exposure-section" id="packages">
+<div class="exposure-heading"><div><span class="eyebrow">Save with a bundle</span><h2>Exposure packages</h2><p>Combine services into one order.</p></div></div>
+<div class="exposure-grid">
+<article class="exposure-card exposure-bundle"><span class="eyebrow">Starter bundle</span><h3>Player Feature Bundle</h3><p>A simple introduction package to get your name and game out there.</p><ul><li>1 exposure post</li><li>1 player graphic</li></ul><div class="exposure-price">$7</div></article>
+<article class="exposure-card exposure-bundle"><span class="eyebrow">More coverage</span><h3>Complete Exposure Bundle</h3><p>A broader feature with written coverage and video included.</p><ul><li>1 exposure post</li><li>1 player writeup</li><li>1 highlight feature</li></ul><div class="exposure-price">$10</div></article>
+<article class="exposure-card exposure-bundle"><span class="eyebrow">Build your presence</span><h3>Custom Order</h3><p>Need a different combination? Message us with the services you want and we'll confirm the total before you order.</p><ul><li>Choose the features you need</li><li>Price confirmed before payment</li></ul><div class="exposure-price">Custom <small>quote</small></div></article>
 </div>
 </section>
 
-<section id="payment">
-<h2 class="section-title">Choose how to pay</h2>
-<p class="section-subtitle">After choosing an individual service or package above, pay the matching total using one of these methods. Use the exact amount and include the player's name and class in the payment note when the app allows it.</p>
-<div class="payment-grid">
-<article class="payment-option"><h3>Cash App</h3><p>Open the DMVExposureHoops Cash App payment page and send the total for your selected service.</p><a class="button primary" href="https://cash.app/$dmvjeremiahh" target="_blank" rel="noopener">Pay with Cash App ↗</a></article>
-<article class="payment-option"><h3>Venmo</h3><p>Open the DMVExposureHoops Venmo profile and send the total for your selected service.</p><a class="button primary" href="https://venmo.com/u/dmvjeremiahh" target="_blank" rel="noopener">Pay with Venmo ↗</a></article>
-<article class="payment-option"><h3>Apple Pay</h3><p>DM us on Instagram first. We'll coordinate the Apple Pay payment and confirm your order.</p><a class="button primary" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">DM “WORK” on Instagram ↗</a></article>
+<section class="premium-wrap" id="premium-athlete">
+<div class="premium-card">
+<div>
+<span class="premium-kicker">Monthly membership · Premium Athlete</span>
+<h2>Stay in the spotlight.</h2>
+<p>For athletes who want consistent coverage throughout the month, not just a one-time feature.</p>
+<div class="premium-price">$19.99 <span>/ month</span></div>
+<a class="button" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">Ask about Premium Athlete ↗</a>
+<p class="premium-disclaimer">Membership availability and start date will be confirmed before any payment. Recurring online checkout is not connected yet.</p>
+</div>
+<div class="premium-perks">
+<h3>Your membership includes</h3>
+<ul>
+<li>4 exposure posts per month</li>
+<li>1 detailed player writeup per month</li>
+<li>Premium Athlete badge on your player profile</li>
+<li>Priority review of your exposure submissions</li>
+<li>Consideration for a monthly athlete spotlight</li>
+</ul>
+<p class="premium-disclaimer">Premium membership provides promotional services and review priority only. It does not guarantee rankings, recruiting attention, scholarships, offers or a particular evaluation.</p>
+</div>
 </div>
 </section>
 
-<section>
-<h2 class="section-title">How to get your post</h2>
-<p class="section-subtitle">Follow these steps so we can match your payment to the right player and service.</p>
-<div class="steps">
-<div class="step"><div><strong>Choose your service.</strong><p>Select an individual service or the Starter, Featured or Premium package above and note the total price.</p></div></div>
-<div class="step"><div><strong>Send payment.</strong><p>Use Cash App or Venmo, or DM “WORK” on Instagram to arrange Apple Pay. Include the player's name, class year and selected service in the payment note if available.</p></div></div>
-<div class="step"><div><strong>DM us “WORK”.</strong><p>Message <a href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">@DMVExposureHoops</a> with “WORK”, the player's full name, graduating class, school, position, team (if applicable), the package purchased and a payment confirmation screenshot.</p></div></div>
-<div class="step"><div><strong>Send your content.</strong><p>Attach the photos, stats, highlight links or player information needed for the service you ordered. Only send content you have permission to share.</p></div></div>
-<div class="step"><div><strong>Order review and post.</strong><p>We'll review the details, confirm anything missing and coordinate the post with you.</p></div></div>
+<section class="exposure-section">
+<div class="exposure-heading"><div><span class="eyebrow">Simple process</span><h2>How to order</h2><p>We'll confirm your request and details before work begins.</p></div></div>
+<div class="exposure-steps">
+<article class="exposure-step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select an individual feature, bundle or Premium Athlete membership.</p></article>
+<article class="exposure-step"><div class="step-number">02</div><h3>Send your request</h3><p>DM us with the player's name, class, school, selected service and the content you want considered.</p></article>
+<article class="exposure-step"><div class="step-number">03</div><h3>Confirm and publish</h3><p>We'll confirm the price and details with you. Content is reviewed before publication.</p></article>
 </div>
-<div class="cta"><span class="eyebrow">Ready to get started?</span><h2>DM us “WORK”.</h2><p>Send your player details and the service you want to order.</p><a class="button primary" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-<p class="fine-print">Payment platform availability and age requirements apply. Use Cash App or Venmo only through an account that is eligible for your age and properly set up with any required parent or guardian sponsorship. Never share passwords, verification codes or full card details in a DM. A payment link opens the payment provider; it does not automatically submit your player information or guarantee a post until the order is confirmed.</p>
+<div class="exposure-note">Ordering and payment are currently coordinated by DM. The website does not take payment or automatically confirm an order yet. Never send passwords, verification codes or full payment-card details in a message.</div>
+</section>
+
+<section class="cta exposure-cta">
+<span class="eyebrow">Ready to get started?</span>
+<h2>Let's get your game seen.</h2>
+<p>Message DMVExposureHoops with “WORK” and tell us which service or package you're interested in.</p>
+<a class="button" href="https://www.instagram.com/dmvexposurehoops/" target="_blank" rel="noopener">DM “WORK” on Instagram ↗</a>
+</section>
 </main>
-<footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
+<footer>© <span id="year"></span> DMVExposureHoops · Finding the best players in the DMV.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="SearchIndex.js?v=20261206"></script>
-<script src="site-search.js?v=20261206"></script>
-<script src="site-shell.js?v=20261206"></script></body></html>
+<script src="SearchIndex.js?v=20261222-exposure-refresh"></script>
+<script src="site-search.js?v=20261222-exposure-refresh"></script>
+<script src="site-shell.js?v=20261222-exposure-refresh"></script>
+</body>
+</html>
