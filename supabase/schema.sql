@@ -23,6 +23,8 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+alter table public.profiles add column if not exists weight text;
+
 create unique index if not exists profiles_owner_name_unique
   on public.profiles (owner_id, lower(name)) where owner_id is not null;
 
