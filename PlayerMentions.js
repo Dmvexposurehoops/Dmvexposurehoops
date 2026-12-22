@@ -1172,434 +1172,434 @@ window.playerMentions = {
   "micahhogg": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "lennoxzelaya": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "brysonrobinson": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "carmelokalbachiv": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "masonbrown": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "breshunwilson": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "mjpatterson": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "miguelnovoa": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "aaroncarswell": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "caelquattlebaum": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "britanjohnson": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "jowelielcubero": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "christianlyle": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "israelakinnawonu": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "jairusshawtaylor": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "correyjohnson": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "kareevans": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "edenmayala": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "tristanhutchins": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "kiantowles": [
     {
       "type": "watchlist",
-      "label": "Class of 2028 monthly watchlist",
+      "label": "Class of 2028 september watchlist",
       "url": "2028-watchlist.html"
     }
   ],
   "noahvasquez": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "juliansoto": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "kalvinbyrd": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "heathcollins": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "kalebschrader": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "masonwilcox": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "zyqounroberts": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jacobrainey": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jeremiahharris": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "josephmcgill": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "truettcrosby": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jacenunley": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "tyleradams": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "cameronmoore": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "michaelealeyjr": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "johannrodriguez": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "aydenburress": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "mansoormohammed": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "bryceurena": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "johnnymerlo": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 september watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "braylonsamples": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "lukaprostran": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jyterioushoytt": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "roddybarnes": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "malikwalker": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "dylanjacobs": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "emiliocruz": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "lucaskrok": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "tristainmorgan": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "pedromena": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "amirhill": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "briankaminski": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jordanrussell": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "markmartin": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "masongregory": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "djibrylsangare": [
     {
       "type": "watchlist",
-      "label": "Class of 2029 monthly watchlist",
+      "label": "Class of 2029 october watchlist",
       "url": "2029-watchlist.html"
     }
   ],
   "jacobtorres": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "tamirorr": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "liamgonzalez": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "henrymerritt": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "masongonzalez": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "djspears": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     },
     {
@@ -1611,490 +1611,490 @@ window.playerMentions = {
   "ishamellmccany": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "kaylebwilson": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "amarerodriguez": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "rickyanderson": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "peytonscott": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "dandreafreeman": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "andreasmiranda": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "marquisejoseph": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "robertwalker": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "cjansari": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "christopherbou": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "edwinmoraleschan": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "dylanhall": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "allenadeoye": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 september watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "xavierguerra": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "ryleighwimbush": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "jayvienrowe": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "hasaanstevens": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "adrianpena": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "haydenlangerud": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "tyrellpinkney": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "jeremiahwureh": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "kyanbissell": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "mickealbelcher": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "rodneybrimlett": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "israelmoore": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "zachtaylor": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "abdielhernandez": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "ifeanyisimonduru": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "uriahsmitherman": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "masonsavoy": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "israelsmith": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "karterhill": [
     {
       "type": "watchlist",
-      "label": "Class of 2030 monthly watchlist",
+      "label": "Class of 2030 october watchlist",
       "url": "2030-watchlist.html"
     }
   ],
   "titanjamison": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "henryjohnson": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "samuelbundu": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "nategbagi": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "raymondstewart": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jordanlee": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "ejpotts": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "yeudielmatos": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "keeganhepner": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "andrereese": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "toryonfinister": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "tysonbizzelle": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "daveionfields": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jeremycaceres": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "graesonporter": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "navarrechampnelson": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "marquellwright": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "kingsleychen": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jordanpesseh": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "dylanmorris": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 september watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "dantediaz": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "roycejohnson": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "coltonsmith": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "ibrahimacamara": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "tannerroach": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "adenzaks": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jeremypena": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "takaydentruss": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "keithtapscott": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "tyronboyd": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "brodyblocker": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jadensanders": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "kyrenbenguche": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jadyngravely": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "nickdelise": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "mohammedmanju": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ],
   "jaydenchen": [
     {
       "type": "watchlist",
-      "label": "Class of 2031 monthly watchlist",
+      "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
   ]
