@@ -55,6 +55,7 @@ async function syncClaimedState(){
   if(data.length>1){claimStatus.hidden=false;claimStatus.textContent='This profile needs a quick ownership review. Please contact DMVExposureHoops.';claimButton.disabled=true;return;}
   const profile=data[0];
   if(!profile.owner_id)return;
+  const legacyNote=document.getElementById('unclaimed-profile-note');if(legacyNote)legacyNote.remove();
   const {data:{session}}=await client.auth.getSession();
   claimButton.disabled=true;
   claimButton.textContent=session&&session.user.id===profile.owner_id?'Profile Connected':'Profile Claimed';
@@ -64,7 +65,7 @@ async function syncClaimedState(){
  }catch(e){}
 }
 syncClaimedState();
-if(!existing){const note=document.createElement('div');note.className='unclaimed-note';note.innerHTML='<strong>Unclaimed player profile</strong><br>This profile was created from a DMVExposureHoops ranking or watchlist entry. Player details have not been verified. Claiming and account management will be available after secure account setup.';root.append(note);}
+if(!existing){const note=document.createElement('div');note.id='unclaimed-profile-note';note.className='unclaimed-note';note.innerHTML='<strong>Unclaimed player profile</strong><br>This profile was created from a DMVExposureHoops ranking or watchlist entry. Player details have not been verified. Claiming and account management will be available after secure account setup.';root.append(note);}
 const tabs=document.createElement('div');tabs.className='profile-tabs';tabs.setAttribute('role','tablist');const panel=document.createElement('section');panel.className='profile-panel';panel.id='profile-panel';root.append(tabs,panel);
 const tabNames=['Overview','Mentions','Highlights'];
 function showTab(selected){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===selected)));panel.innerHTML='';
