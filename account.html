@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0c">
+<meta name="description" content="Create a DMVExposureHoops account to submit and manage player profile requests.">
+<link rel="stylesheet" href="site.css"><title>Player Account | DMVExposureHoops</title>
+<style>
+.account-wrap{max-width:760px;margin:30px auto}.account-card{padding:clamp(20px,4vw,34px);border:1px solid #30343a;border-radius:16px;background:#15171a}.account-card h1{margin-top:0}.account-form{display:grid;gap:13px}.account-form label{display:grid;gap:7px;color:#c6cbd2;font-size:13px;font-weight:750}.account-form input,.account-form textarea,.account-form select{width:100%;box-sizing:border-box}.account-form textarea{min-height:110px;resize:vertical}.account-actions{display:flex;flex-wrap:wrap;gap:10px}.account-actions button{min-height:44px;padding:11px 16px;border-radius:9px;border:1px solid #ff7417;background:#ff7417;color:#17110c;font:800 14px inherit;cursor:pointer}.account-actions button.secondary{background:transparent;color:#f5f5f5;border-color:#50555d}.account-message{padding:12px 14px;border:1px solid #444;border-radius:9px;margin:14px 0;color:#ddd;white-space:pre-wrap}.account-message[hidden]{display:none}.account-message.success{border-color:#27734f;color:#a8e7c6}.account-message.error{border-color:#914747;color:#ffc1c1}.account-status{padding:15px;border:1px solid #353a41;border-radius:10px;margin:16px 0}.account-status strong{color:#ff974e}.account-section{margin-top:20px;padding-top:18px;border-top:1px solid #30343a}.account-section[hidden]{display:none}.small-note{font-size:13px;color:#a8adb5;line-height:1.55}.account-form button:disabled{opacity:.55;cursor:not-allowed}
+</style>
+</head>
+<body>
+<main class="account-wrap">
+<section class="account-card">
+<span class="eyebrow">DMVExposureHoops member area</span>
+<h1>Player account</h1>
+<p class="small-note">Create an account to submit a new player profile or request a profile update. Submissions are reviewed before publication. A feature or profile does not guarantee recruiting interest, offers or scholarships.</p>
+<div id="accountMessage" class="account-message" role="status" hidden></div>
+<div id="authPanel">
+<form id="authForm" class="account-form">
+<label>Email address<input id="email" type="email" autocomplete="email" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<div class="account-actions"><button type="submit" id="signInButton">Sign in</button><button type="button" class="secondary" id="signUpButton">Create account</button></div>
+</form>
+<p class="small-note">Use an email address you can access. If email confirmation is enabled, check your inbox to finish registration. Never share your password with DMVExposureHoops or anyone else.</p>
+</div>
+<div id="memberPanel" hidden>
+<div class="account-status">Signed in as <strong id="memberEmail"></strong><div class="account-actions" style="margin-top:12px"><button type="button" class="secondary" id="signOutButton">Sign out</button></div></div>
+<div class="account-section">
+<h2>Submit a player profile</h2>
+<form id="profileForm" class="account-form">
+<label>Player name<input id="playerName" maxlength="100" required></label>
+<label>Graduating class<input id="classYear" inputmode="numeric" placeholder="Example: 2029" maxlength="4"></label>
+<label>School<input id="school" maxlength="120"></label>
+<label>Position<input id="position" maxlength="50" placeholder="Example: SG"></label>
+<label>Height<input id="height" maxlength="20" placeholder="Example: 6'4&quot;"></label>
+<label>Additional information<textarea id="bio" maxlength="1500" placeholder="Share relevant basketball information for review. Do not include private contact details."></textarea></label>
+<div class="account-actions"><button type="submit" id="submitProfileButton">Send profile for review</button></div>
+</form>
+<p class="small-note">Only public basketball information should be submitted. A parent or guardian should help younger players manage their account and submissions.</p>
+</div>
+<div class="account-section">
+<h2>Your submissions</h2>
+<div id="submissionList" class="small-note">Loading your submissions…</div>
+</div>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> DMVExposureHoops · Finding the best players in the DMV.</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=1"></script>
+<script src="account.js?v=1"></script>
+<script src="site-shell.js?v=20261222-account"></script>
+</body></html>
