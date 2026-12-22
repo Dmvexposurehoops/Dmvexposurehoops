@@ -31,7 +31,16 @@
 <label>Player name<input id="playerName" maxlength="100" required></label>
 <label>Graduating class<input id="classYear" inputmode="numeric" placeholder="Example: 2029" maxlength="4"></label>
 <label>School<input id="school" maxlength="120"></label>
-<label>Position<input id="position" maxlength="50" placeholder="Example: SG"></label>
+<label>Primary Position
+<select id="position" required>
+<option value="">Choose primary position</option>
+<option value="PG" selected>PG</option><option value="SG">SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option>
+</select></label>
+<label>Secondary Position
+<select id="secondaryPosition">
+<option value="">None</option>
+<option value="PG">PG</option><option value="SG" selected>SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option>
+</select></label>
 <label>Height<input id="height" maxlength="20" placeholder="Example: 6'4&quot;"></label>
 <label>Weight<input id="weight" maxlength="20" placeholder="Example: 175 lbs"></label>
 <label>Additional information<textarea id="bio" maxlength="1500" placeholder="Share relevant basketball information for review. Do not include private contact details."></textarea></label>
@@ -46,7 +55,10 @@
 <label>Player name<input id="editName" maxlength="100" required></label>
 <label>Graduating class<input id="editClassYear" inputmode="numeric" maxlength="4"></label>
 <label>School<input id="editSchool" maxlength="120"></label>
-<label>Position<input id="editPosition" maxlength="50"></label>
+<label>Primary Position
+<select id="editPosition"><option value="">Choose primary position</option><option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option></select></label>
+<label>Secondary Position
+<select id="editSecondaryPosition"><option value="">None</option><option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option></select></label>
 <label>Height<input id="editHeight" maxlength="20"></label>
 <label>Weight<input id="editWeight" maxlength="20" placeholder="Example: 175 lbs"></label>
 <label>AAU team<input id="editAauTeam" maxlength="120"></label>
@@ -81,6 +93,6 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="account.js?v=5"></script>
+<script src="account.js?v=20261222-positions"></script>
 <script src="site-shell.js?v=20261222-account"></script>
 </body></html>
