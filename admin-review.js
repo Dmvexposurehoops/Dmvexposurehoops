@@ -43,6 +43,24 @@
   const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profileId,reviewed_at:new Date().toISOString()}).eq('id',s.id);
   if(submissionError)throw submissionError;
  }
+ async function approveNewProfile(s){
+  const name=field(s.message,'Player name');
+  if(!name)throw new Error('The new profile request is missing a player name.');
+  const year=field(s.message,'Graduating class');
+  const school=field(s.message,'School');
+  const position=field(s.message,'Position');
+  const height=field(s.message,'Height');
+  const bio=field(s.message,'Additional information');
+  const {data:existing,error:lookupError}=await db.from('profiles').select('id').eq('owner_id',s.user_id).ilike('name',name).limit(1);
+  if(lookupError)throw lookupError;
+  if(existing&&existing.length)throw new Error('This account already has a profile with that name. Submit a profile update instead.');
+  const {data:profile,error}=await db.from('profiles').insert({
+   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,height:height||null,bio:bio||null,status:'approved'
+  }).select('id').single();
+  if(error)throw error;
+  const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profile.id,reviewed_at:new Date().toISOString()}).eq('id',s.id);
+  if(submissionError)throw submissionError;
+ }
  async function approveProfileEdit(s){
   if(!s.profile_id)throw new Error('This profile update is missing its linked profile. Please investigate before approving.');
   const patch={
@@ -69,6 +87,7 @@
   try{
    if(decision==='approved'&&isClaim(s))await approveClaim(s);
    else if(decision==='approved'&&s.submission_type==='profile_edit')await approveProfileEdit(s);
+   else if(decision==='approved'&&s.submission_type==='new_profile')await approveNewProfile(s);
    else {const {error}=await db.from('submissions').update({status:decision,reviewed_at:new Date().toISOString()}).eq('id',s.id);if(error)throw error;}
    say($('reviewStatus'),'Request '+decision+'.','good');await load();
   }catch(err){say($('reviewStatus'),'Could not '+decision+' this request: '+err.message,'error');approve.disabled=false;reject.disabled=false;}
