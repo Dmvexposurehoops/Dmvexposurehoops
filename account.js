@@ -55,7 +55,7 @@
   e.preventDefault();hide();const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');await refresh();return;}
   const name=$('playerName').value.trim(),year=$('classYear').value.trim();
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class, such as 2029.','error');return;}
-  const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Height: '+$('height').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
+  const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Height: '+$('height').value.trim(),'Weight: '+$('weight').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
   const button=$('submitProfileButton');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details});
   button.disabled=false;if(error){show('Your request could not be submitted: '+error.message,'error');return;}
