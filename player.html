@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0c"><link rel="stylesheet" href="site.css"><title>Player Profile | DMVExposureHoops</title>
 <style>
-.profile-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}.profile-tab{background:#171717;border:1px solid #393939;color:#eee;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700}.profile-tab[aria-selected="true"]{border-color:#ff6a00;color:#ff8a33;background:#21170f}.profile-panel{background:#121212;border:1px solid #292929;border-radius:12px;padding:22px;margin-bottom:18px}.profile-hero{padding:28px}.profile-avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #ff6a00}.profile-hero-copy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.unclaimed-note{border:1px solid #87501f;background:#21170f;padding:14px;border-radius:9px;color:#f3c18f;margin:18px 0}.mention-list{display:grid;gap:10px}.mention-item{display:block;padding:14px;border:1px solid #333;border-radius:8px;color:inherit;text-decoration:none}.mention-item:hover{border-color:#ff6a00}.muted{color:#aaa}
+.profile-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}.profile-tab{background:#171717;border:1px solid #393939;color:#eee;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700}.profile-tab[aria-selected="true"]{border-color:#ff6a00;color:#ff8a33;background:#21170f}.profile-panel{background:#121212;border:1px solid #292929;border-radius:12px;padding:22px;margin-bottom:18px}.profile-hero{padding:28px}.profile-avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #ff6a00}.profile-hero-copy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.unclaimed-note{border:1px solid #87501f;background:#21170f;padding:14px;border-radius:9px;color:#f3c18f;margin:18px 0}.claim-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0;padding:18px;border:1px solid #3b3b3b;border-radius:12px;background:#151515}.claim-box p{margin:5px 0 0;color:#aaa;font-size:14px}.claim-button{border:0;border-radius:8px;background:#ff7417;color:#17110c;padding:12px 18px;font-weight:800;cursor:pointer}.claim-button:disabled{opacity:.6;cursor:not-allowed}.claim-status{margin-top:10px;font-size:14px;color:#f3c18f}.mention-list{display:grid;gap:10px}.mention-item{display:block;padding:14px;border:1px solid #333;border-radius:8px;color:inherit;text-decoration:none}.mention-item:hover{border-color:#ff6a00}.muted{color:#aaa}
 </style></head>
 <body>
 <header><a class="logo" href="index.html">DMV<span>Exposure</span>Hoops</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="players.html">Players</a><a href="watchlists.html">Watchlists</a><a href="rankings.html">Rankings</a><a href="articles.html">Articles</a><a href="exposure.html">Get Exposure</a></nav></header>
@@ -21,6 +21,28 @@ const copy=document.createElement('div');copy.className='profile-hero-copy';
 if(p.image){const img=document.createElement('img');img.className='profile-avatar';img.src=p.image;img.alt=p.name+' profile photo';copy.append(img);}
 const details=document.createElement('div');const ey=document.createElement('span');ey.className='eyebrow';ey.textContent=p.classYear?'CLASS OF '+p.classYear+' · DMV BASKETBALL':'DMV BASKETBALL';
 const h=document.createElement('h1');h.textContent=p.name;const sub=document.createElement('p');sub.textContent=[p.position,p.school,p.aauTeam].filter(Boolean).join(' · ')||'Player profile';details.append(ey,h,sub);copy.append(details);hero.append(copy);root.append(hero);
+const claimBox=document.createElement('section');claimBox.className='claim-box';
+const claimCopy=document.createElement('div');const claimTitle=document.createElement('strong');claimTitle.textContent='Is this your player profile?';const claimText=document.createElement('p');claimText.textContent='Sign in to request ownership. All claims are reviewed before a profile is connected to an account.';claimCopy.append(claimTitle,claimText);
+const claimButton=document.createElement('button');claimButton.type='button';claimButton.className='claim-button';claimButton.textContent='Claim Profile';
+const claimStatus=document.createElement('div');claimStatus.className='claim-status';claimStatus.setAttribute('role','status');claimStatus.hidden=true;
+claimBox.append(claimCopy,claimButton);root.append(claimBox,claimStatus);
+claimButton.addEventListener('click',async()=>{
+ claimButton.disabled=true;claimStatus.hidden=false;claimStatus.textContent='Checking your sign-in…';
+ try{
+  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY)throw new Error('Account services are temporarily unavailable. Please try again later.');
+  const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
+  const {data:{session}}=await client.auth.getSession();
+  if(!session){const returnTo=location.pathname+location.search;location.href='account.html?next='+encodeURIComponent(returnTo);return;}
+  const claimTitleText='Profile claim: '+p.name;
+  const claimMessage=['Requested profile claim','Player: '+p.name,'Class: '+(p.classYear||''),'School: '+(p.school||''),'Profile URL: '+location.href,'Claimant account email: '+(session.user.email||'not available')].join('\n');
+  const {data:prior,error:checkError}=await client.from('submissions').select('id,status').eq('user_id',session.user.id).eq('title',claimTitleText).limit(1);
+  if(checkError)throw checkError;
+  if(prior&&prior.length){claimStatus.textContent='You already submitted a claim for this profile. Status: '+prior[0].status+'.';claimButton.textContent='Claim Submitted';return;}
+  const {error}=await client.from('submissions').insert({user_id:session.user.id,submission_type:'other',title:claimTitleText,message:claimMessage});
+  if(error)throw error;
+  claimStatus.textContent='Claim request submitted. DMVExposureHoops will review it before ownership is changed.';claimButton.textContent='Claim Submitted';
+ }catch(error){claimStatus.textContent=error.message||'Unable to submit your claim. Please try again.';claimButton.disabled=false;}
+});
 if(!existing){const note=document.createElement('div');note.className='unclaimed-note';note.innerHTML='<strong>Unclaimed player profile</strong><br>This profile was created from a DMVExposureHoops ranking or watchlist entry. Player details have not been verified. Claiming and account management will be available after secure account setup.';root.append(note);}
 const tabs=document.createElement('div');tabs.className='profile-tabs';tabs.setAttribute('role','tablist');const panel=document.createElement('section');panel.className='profile-panel';panel.id='profile-panel';root.append(tabs,panel);
 const tabNames=['Overview','Mentions','Highlights'];
@@ -32,5 +54,6 @@ if(selected==='Highlights'){const heading=document.createElement('h2');heading.t
 tabNames.forEach(name=>{const b=document.createElement('button');b.className='profile-tab';b.type='button';b.textContent=name;b.dataset.tab=name;b.setAttribute('role','tab');b.addEventListener('click',()=>showTab(name));tabs.append(b);});showTab('Overview');
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=1"></script>
 <script src="SearchIndex.js?v=20261222-directory1"></script><script src="site-search.js?v=20261206"></script><script src="site-shell.js?v=20261206"></script>
 </body></html>
