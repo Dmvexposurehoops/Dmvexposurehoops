@@ -11,6 +11,7 @@ create table if not exists public.profiles (
   class_year text,
   school text,
   height text,
+  weight text,
   position text,
   aau_team text,
   bio text,
