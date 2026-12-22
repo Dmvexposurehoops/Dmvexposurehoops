@@ -38,6 +38,36 @@
 </form>
 <p class="small-note">Only public basketball information should be submitted. A parent or guardian should help younger players manage their account and submissions.</p>
 </div>
+<div class="account-section" id="linkedProfileSection">
+<h2>Your claimed player profile</h2>
+<div id="linkedProfile" class="small-note">Checking for a claimed profile…</div>
+<form id="editProfileForm" class="account-form" hidden>
+<label>Player name<input id="editName" maxlength="100" required></label>
+<label>Graduating class<input id="editClassYear" inputmode="numeric" maxlength="4"></label>
+<label>School<input id="editSchool" maxlength="120"></label>
+<label>Position<input id="editPosition" maxlength="50"></label>
+<label>Height<input id="editHeight" maxlength="20"></label>
+<label>AAU team<input id="editAauTeam" maxlength="120"></label>
+<label>Player bio<textarea id="editBio" maxlength="1500"></textarea></label>
+<label>Highlight video URL<input id="editHighlight" type="url" maxlength="500" placeholder="https://..."></label>
+<label>Profile photo URL<input id="editPhoto" type="url" maxlength="500" placeholder="https://..."></label>
+<div class="account-actions"><button type="submit" id="saveProfileChanges">Request profile changes</button></div>
+<p class="small-note">Changes are sent to DMVExposureHoops for review. Your public profile will not change until approved.</p>
+</form>
+</div>
+<div class="account-section">
+<h2>Request exposure</h2>
+<form id="exposureForm" class="account-form">
+<label>Service
+<select id="exposureService" required>
+<option value="">Choose a service</option>
+<option>Exposure Post — $5</option><option>Player Writeup — $5</option><option>Statline Post — $5</option><option>Player Graphic — $5</option><option>Highlight Feature — $5</option><option>Photo Feature — $5</option><option>Player Feature Bundle — $7</option><option>Complete Exposure Bundle — $10</option><option>Custom Order — quote</option><option>Premium Athlete — $19.99/month inquiry</option>
+</select></label>
+<label>Request details<textarea id="exposureDetails" maxlength="1800" placeholder="Tell us what you want included. Do not add private contact information." required></textarea></label>
+<div class="account-actions"><button type="submit" id="submitExposure">Submit exposure request</button></div>
+<p class="small-note">Submitting a request does not take payment or guarantee publication. We'll review the details and confirm availability and price before any payment.</p>
+</form>
+</div>
 <div class="account-section">
 <h2>Your submissions</h2>
 <div id="submissionList" class="small-note">Loading your submissions…</div>
@@ -49,6 +79,6 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="account.js?v=1"></script>
+<script src="account.js?v=2"></script>
 <script src="site-shell.js?v=20261222-account"></script>
 </body></html>
