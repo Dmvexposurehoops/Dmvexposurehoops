@@ -137,6 +137,7 @@ create policy "Admins manage mentions" on public.mentions
 -- Row Level Security policies above still control which rows each user can access.
 grant usage on schema public to anon, authenticated;
 grant select on public.profiles to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
 grant select on public.mentions to anon, authenticated;
 grant select, insert, update on public.submissions to authenticated;
 grant select, insert, update on public.profile_claims to authenticated;
