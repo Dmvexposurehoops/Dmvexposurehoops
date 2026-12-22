@@ -11,11 +11,12 @@
 <script src="Players.js?v=20261222-allplayers1"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=4"></script>
 <script>
-(function(){
+(async function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
 const existing=(window.players||[]).find(x=>x.name.toLowerCase()===requestedName.toLowerCase());
 if(!requestedName){root.innerHTML='<div class="empty-state">No player was selected. <a href="players.html">Browse all players</a>.</div>';return;}
-const p=existing||{name:requestedName,classYear:params.get('classYear')||'',school:params.get('school')||'',height:params.get('height')||'',weight:'',position:'',aauTeam:'',bio:'This player appears in DMVExposureHoops coverage. Profile details have not yet been submitted or verified.'};
+let p=existing||{name:requestedName,classYear:params.get('classYear')||'',school:params.get('school')||'',height:params.get('height')||'',weight:'',position:'',aauTeam:'',bio:'This player appears in DMVExposureHoops coverage. Profile details have not yet been submitted or verified.'};
+try{if(window.supabase&&window.DMV_SUPABASE_URL&&window.DMV_SUPABASE_PUBLISHABLE_KEY){const lookupClient=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);const {data:dbRows,error:dbError}=await lookupClient.from('profiles').select('name,class_year,school,height,weight,position,aau_team,bio,photo_url,highlight_url').ilike('name',requestedName).eq('status','approved').limit(10);if(!dbError&&dbRows&&dbRows.length){let candidates=dbRows.filter(row=>(!p.classYear||!row.class_year||String(row.class_year)===String(p.classYear))&&(!p.school||!row.school||row.school.trim().toLowerCase()===p.school.trim().toLowerCase()));if(candidates.length===1){const row=candidates[0];p={...p,name:row.name||p.name,classYear:row.class_year||p.classYear,school:row.school||p.school,height:row.height||p.height,weight:row.weight||p.weight,position:row.position||p.position,aauTeam:row.aau_team||p.aauTeam,bio:row.bio||p.bio,image:row.photo_url||p.image,highlightLink:row.highlight_url||p.highlightLink};}}}}catch(lookupError){console.warn('Approved player profile details could not be loaded:',lookupError);}
 document.title=p.name+' | DMVExposureHoops';
 const hero=document.createElement('section');hero.className='hero profile-hero';
 const copy=document.createElement('div');copy.className='profile-hero-copy';
