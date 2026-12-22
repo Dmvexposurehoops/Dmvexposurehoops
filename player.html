@@ -8,7 +8,7 @@
 <main><a class="back-button" href="players.html">← All Players</a><div id="profile"></div></main>
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="Players.js?v=20261222-directory1"></script><script src="Articles.js?v=20261222-directory1"></script>
+<script src="Players.js?v=20261222-allplayers1"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=4"></script>
 <script>
 (function(){
@@ -80,7 +80,19 @@ const tabs=document.createElement('div');tabs.className='profile-tabs';tabs.setA
 const tabNames=['Overview','Mentions','Highlights'];
 function showTab(selected){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===selected)));panel.innerHTML='';
 if(selected==='Overview'){const heading=document.createElement('h2');heading.textContent='Player Overview';const bio=document.createElement('p');bio.style.whiteSpace='pre-line';bio.textContent=p.bio||'Player information coming soon.';panel.append(heading,bio);const grid=document.createElement('div');grid.className='grid';[['Class',p.classYear],['School',p.school],['Height',p.height],['Weight',p.weight],['Position',p.position],['AAU Team',p.aauTeam]].forEach(([k,v])=>{if(v){const card=document.createElement('div');card.className='card';const label=document.createElement('span');label.className='eyebrow';label.textContent=k;const value=document.createElement('h3');value.textContent=v;card.append(label,value);grid.append(card);}});panel.append(grid);}
-if(selected==='Mentions'){const heading=document.createElement('h2');heading.textContent='Mentions';panel.append(heading);const matches=(window.articles||[]).filter(a=>(a.title+' '+a.content).toLowerCase().includes(p.name.toLowerCase()));const list=document.createElement('div');list.className='mention-list';matches.forEach((a)=>{const link=document.createElement('a');link.className='mention-item';link.href='article.html?id='+(window.articles||[]).indexOf(a);link.textContent=a.title+' · Article';list.append(link);});const source=params.get('source');if(source){const item=document.createElement('div');item.className='mention-item';item.textContent=(source==='ranking'?'Ranking':'Watchlist')+(p.classYear?' · Class of '+p.classYear:'')+' · Listed by DMVExposureHoops';list.append(item);}if(!list.children.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No published mentions found yet.';list.append(empty);}panel.append(list);}
+if(selected==='Mentions'){
+ const heading=document.createElement('h2');heading.textContent='Mentions';panel.append(heading);
+ const key=(p.name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const mentions=(window.playerMentions&&window.playerMentions[key])||[];
+ const list=document.createElement('div');list.className='mention-list';
+ mentions.forEach(mention=>{
+  const link=document.createElement('a');link.className='mention-item';link.href=mention.url;
+  link.textContent=mention.label+' · '+(mention.type==='ranking'?'Ranking':mention.type==='watchlist'?'Watchlist':'Article');
+  list.append(link);
+ });
+ if(!list.children.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No published mentions found yet.';list.append(empty);}
+ panel.append(list);
+}
 if(selected==='Highlights'){const heading=document.createElement('h2');heading.textContent='Highlights';panel.append(heading);if(p.highlightLink){const link=document.createElement('a');link.className='button primary';link.href=p.highlightLink;link.target='_blank';link.rel='noopener';link.textContent='Watch Highlights ↗';panel.append(link);}else{const empty=document.createElement('p');empty.className='muted';empty.textContent='No highlights have been added to this profile yet.';panel.append(empty);}}
 }
 tabNames.forEach(name=>{const b=document.createElement('button');b.className='profile-tab';b.type='button';b.textContent=name;b.dataset.tab=name;b.setAttribute('role','tab');b.addEventListener('click',()=>showTab(name));tabs.append(b);});showTab('Overview');
