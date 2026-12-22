@@ -21,6 +21,7 @@
   if(error){box.textContent='Unable to load your claimed profile: '+error.message;return;}
   if(!data||!data.length){box.textContent='No claimed player profile is connected to this account yet. You can submit a new profile above or claim an existing profile from its player page.';return;}
   ownedProfile=data[0];
+  const newProfileSection=$('newProfileSection');if(newProfileSection)newProfileSection.hidden=true;
   box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Approved';
   fillEditForm(ownedProfile);form.hidden=false;
  }
