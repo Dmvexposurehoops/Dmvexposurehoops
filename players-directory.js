@@ -4,9 +4,12 @@
     const grid = document.getElementById("playerGrid");
     const search = document.getElementById("search");
     const filter = document.getElementById("classFilter");
+    const schoolFilter = document.getElementById("schoolFilter");
+    const positionFilter = document.getElementById("positionFilter");
+    const stateFilter = document.getElementById("stateFilter");
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
-    if (!grid || !search || !filter || !count || !empty) return;
+    if (!grid || !search || !filter || !schoolFilter || !positionFilter || !stateFilter || !count || !empty) return;
 
     const records = (Array.isArray(window.players) ? window.players : []).filter(function (p) {
       return p && typeof p.name === "string" && p.name.trim();
@@ -43,11 +46,11 @@
 
     function render() {
       const query = search.value.toLowerCase().trim();
-      const selectedClass = filter.value;
+      const selectedClass = filter.value;\n      const selectedSchool = schoolFilter.value;\n      const selectedPosition = positionFilter.value;\n      const selectedState = stateFilter.value;
       const matches = records.filter(function (p) {
         const values = [p.name, p.school, p.position, p.aauTeam, p.classYear];
         const searchable = values.map(function (v) { return v == null ? "" : String(v); }).join(" ").toLowerCase();
-        return (!selectedClass || String(p.classYear || "") === selectedClass) && searchable.includes(query);
+        return (!selectedClass || String(p.classYear || "") === selectedClass) && (!selectedSchool || String(p.school || "") === selectedSchool) && (!selectedPosition || String(p.position || "") === selectedPosition) && (!selectedState || String(p.state || p.stateCode || "") === selectedState) && searchable.includes(query);
       });
 
       grid.replaceChildren();
