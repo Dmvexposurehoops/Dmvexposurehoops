@@ -36,7 +36,7 @@ claimButton.addEventListener('click',async()=>{
   if(!session){const returnTo=location.pathname+location.search;location.href='account.html?next='+encodeURIComponent(returnTo);return;}
   const claimTitleText='Profile claim: '+p.name;
   const claimMessage=['Requested profile claim','Player: '+p.name,'Class: '+(p.classYear||''),'School: '+(p.school||''),'Profile URL: '+location.href,'Claimant account email: '+(session.user.email||'not available')].join('\n');
-  const {data:prior,error:checkError}=await client.from('submissions').select('id,status').eq('user_id',session.user.id).eq('title',claimTitleText).limit(1);
+  const {data:prior,error:checkError}=await client.from('submissions').select('id,status').eq('user_id',session.user.id).eq('title',claimTitleText).in('status',['pending','approved']).limit(1);
   if(checkError)throw checkError;
   if(prior&&prior.length){claimStatus.textContent='You already submitted a claim for this profile. Status: '+prior[0].status+'.';claimButton.textContent='Claim Submitted';return;}
   const {error}=await client.from('submissions').insert({user_id:session.user.id,submission_type:'other',title:claimTitleText,message:claimMessage});
