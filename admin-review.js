@@ -50,12 +50,13 @@
   const school=field(s.message,'School');
   const position=field(s.message,'Position');
   const height=field(s.message,'Height');
+  const weight=field(s.message,'Weight');
   const bio=field(s.message,'Additional information');
   const {data:existing,error:lookupError}=await db.from('profiles').select('id').eq('owner_id',s.user_id).ilike('name',name).limit(1);
   if(lookupError)throw lookupError;
   if(existing&&existing.length)throw new Error('This account already has a profile with that name. Submit a profile update instead.');
   const {data:profile,error}=await db.from('profiles').insert({
-   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,height:height||null,bio:bio||null,status:'approved'
+   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,height:height||null,weight:weight||null,bio:bio||null,status:'approved'
   }).select('id').single();
   if(error)throw error;
   const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profile.id,reviewed_at:new Date().toISOString()}).eq('id',s.id);
