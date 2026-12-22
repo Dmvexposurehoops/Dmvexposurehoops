@@ -8,7 +8,7 @@
 <main><a class="back-button" href="players.html">← All Players</a><div id="profile"></div></main>
 <footer>© <span id="year"></span> DMVExposureHoops · DMV basketball coverage.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script src="Players.js?v=20261222-allplayers1"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers1"></script>
+<script src="Players.js?v=20261222-allplayers1"></script><script src="Articles.js?v=20261222-allplayers1"></script><script src="PlayerMentions.js?v=20261222-allplayers2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=4"></script>
 <script>
 (function(){
@@ -82,7 +82,7 @@ function showTab(selected){tabs.querySelectorAll('button').forEach(b=>b.setAttri
 if(selected==='Overview'){const heading=document.createElement('h2');heading.textContent='Player Overview';const bio=document.createElement('p');bio.style.whiteSpace='pre-line';bio.textContent=p.bio||'Player information coming soon.';panel.append(heading,bio);const grid=document.createElement('div');grid.className='grid';[['Class',p.classYear],['School',p.school],['Height',p.height],['Weight',p.weight],['Position',p.position],['AAU Team',p.aauTeam]].forEach(([k,v])=>{if(v){const card=document.createElement('div');card.className='card';const label=document.createElement('span');label.className='eyebrow';label.textContent=k;const value=document.createElement('h3');value.textContent=v;card.append(label,value);grid.append(card);}});panel.append(grid);}
 if(selected==='Mentions'){
  const heading=document.createElement('h2');heading.textContent='Mentions';panel.append(heading);
- const key=(p.name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const key=(p.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const mentions=(window.playerMentions&&window.playerMentions[key])||[];
  const list=document.createElement('div');list.className='mention-list';
  mentions.forEach(mention=>{
