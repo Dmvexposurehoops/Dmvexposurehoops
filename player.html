@@ -13,6 +13,15 @@
 <script>
 (async function(){
 const params=new URLSearchParams(location.search),requestedName=(params.get('name')||'').trim(),root=document.getElementById('profile');
+function normalizePlayerPositions(primary, secondary){
+ const map={"pg":"PG","point guard":"PG","sg":"SG","shooting guard":"SG","combo guard":"SG","sf":"SF","small forward":"SF","wing":"SF","forward":"SF","wing/forward":"SF","pf":"PF","power forward":"PF","c":"C","center":"C"};
+ const key=String(primary||"").trim().toLowerCase().replace(/\\s+/g," ");
+ let first=map[key]||"",second=map[String(secondary||"").trim().toLowerCase().replace(/\\s+/g," ")]||"";
+ const pairs={"pg/sg":["PG","SG"],"sg/pg":["SG","PG"],"sg/sf":["SG","SF"],"sf/sg":["SF","SG"],"power forward/center":["PF","C"],"pf/c":["PF","C"],"center/power forward":["C","PF"],"c/pf":["C","PF"]};
+ if(pairs[key]){first=first||pairs[key][0];second=second||pairs[key][1];}
+ if(second===first)second="";
+ return {primary:first,secondary:second};
+}
 const playerList=Array.isArray(window.players)?window.players:[];
 const existing=playerList.find(x=>String(x&&x.name||'').trim().toLowerCase()===requestedName.toLowerCase());
 if(!requestedName){root.innerHTML='<div class="empty-state">No player was selected. <a href="players.html">Browse all players</a>.</div>';return;}
@@ -58,11 +67,11 @@ async function syncClaimedState(){
   const profile=matches[0];
   if(!profile.owner_id)return;
   p.classYear=profile.class_year||p.classYear;p.school=profile.school||p.school;
-  p.height=profile.height||p.height;p.weight=profile.weight||p.weight;p.position=profile.position||p.position;p.secondaryPosition=profile.secondary_position||p.secondaryPosition;p.aauTeam=profile.aau_team||p.aauTeam;
+  p.height=profile.height||p.height;p.weight=profile.weight||p.weight;const normalizedPositions=normalizePlayerPositions(profile.position||p.position,profile.secondary_position||p.secondaryPosition);p.position=normalizedPositions.primary;p.secondaryPosition=normalizedPositions.secondary;p.aauTeam=profile.aau_team||p.aauTeam;
   p.bio=profile.bio||p.bio;p.highlightLink=profile.highlight_url||p.highlightLink;p.image=profile.photo_url||p.image;
   if(typeof showTab==='function')showTab('Overview');
   ey.textContent=p.classYear?'CLASS OF '+p.classYear+' · DMV BASKETBALL':'DMV BASKETBALL';
-  h.textContent=p.name;sub.textContent=[p.position,p.school,p.aauTeam].filter(Boolean).join(' · ')||'Player profile';
+  h.textContent=p.name;sub.textContent=[[p.position,p.secondaryPosition].filter(Boolean).join(' / '),p.school,p.aauTeam].filter(Boolean).join(' · ')||'Player profile';
   const avatar=copy.querySelector('.profile-avatar');if(avatar&&profile.photo_url)avatar.src=profile.photo_url;
   const legacyNote=document.getElementById('unclaimed-profile-note');if(legacyNote)legacyNote.remove();
   const {data:{session}}=await client.auth.getSession();
