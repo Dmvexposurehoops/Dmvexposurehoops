@@ -24,30 +24,44 @@
       if (a.school && b.school && normalize(a.school) !== normalize(b.school)) return false;
       return true;
     }
-    function normalizePosition(value) {
-    const raw = String(value || "").trim();
-    const key = raw.toLowerCase().replace(/\s+/g, " ");
-    const map = {
-      "pg":"PG","point guard":"PG","pg/sg":"PG",
-      "sg":"SG","shooting guard":"SG","combo guard":"SG","shooting guard/combo guard":"SG",
-      "sf":"SF","small forward":"SF","wing/forward":"SF","sg/sf":"SF",
-      "pf":"PF","power forward":"PF","power forward/center":"PF",
-      "c":"C","center":"C"
-    };
-    return map[key] || "";
-  }
+    function positionParts(primary, secondary) {
+      const allowed = ["PG", "SG", "SF", "PF", "C"];
+      function one(value) {
+        const key = String(value || "").trim().toLowerCase().replace(/\\s+/g, " ");
+        const map = {
+          "pg":"PG","point guard":"PG",
+          "sg":"SG","shooting guard":"SG","combo guard":"SG","shooting guard/combo guard":"SG",
+          "sf":"SF","small forward":"SF","wing":"SF","forward":"SF","wing/forward":"SF",
+          "pf":"PF","power forward":"PF",
+          "c":"C","center":"C"
+        };
+        return map[key] || "";
+      }
+      let first = one(primary), second = one(secondary);
+      const key = String(primary || "").trim().toLowerCase().replace(/\\s+/g, " ");
+      const pairs = {
+        "pg/sg":["PG","SG"], "sg/pg":["SG","PG"],
+        "sg/sf":["SG","SF"], "sf/sg":["SF","SG"],
+        "power forward/center":["PF","C"], "pf/c":["PF","C"],
+        "center/power forward":["C","PF"], "c/pf":["C","PF"]
+      };
+      if (pairs[key]) { first = first || pairs[key][0]; second = second || pairs[key][1]; }
+      if (!allowed.includes(first)) first = "";
+      if (!allowed.includes(second) || second === first) second = "";
+      return { primary: first, secondary: second };
+    }
   function mergeApprovedProfiles(rows) {
       (rows || []).forEach(function (row) {
         if (!row || !row.name) return;
         const incoming = {
           name: row.name, classYear: row.class_year || "", school: row.school || "",
-          height: row.height || "", weight: row.weight || "", position: row.position || "",
+          height: row.height || "", weight: row.weight || "", position: row.position || "", secondary_position: row.secondary_position || "",
           aauTeam: row.aau_team || "", bio: row.bio || "",
           image: row.photo_url || "", highlightLink: row.highlight_url || ""
         };
         const existing = records.find(function (p) { return samePlayer(p, incoming); });
         if (existing) {
-          ["classYear","school","height","weight","position","aauTeam","bio","image","highlightLink"].forEach(function (key) {
+          ["classYear","school","height","weight","position","secondary_position","aauTeam","bio","image","highlightLink"].forEach(function (key) {
             if (incoming[key]) existing[key] = incoming[key];
           });
         } else {
@@ -74,7 +88,7 @@
     function refreshFilters() {
       populateFilter(classFilter, "classes", records.map(function (p) { return p.classYear; }));
       populateFilter(schoolFilter, "schools", records.map(function (p) { return p.school; }));
-      populateFilter(positionFilter, "positions", records.map(function (p) { return p.position; }));
+      populateFilter(positionFilter, "positions", records.flatMap(function (p) { const pos = positionParts(p.position, p.secondary_position || p.secondaryPosition); return [pos.primary, pos.secondary]; }));
       populateFilter(stateFilter, "states", records.map(function (p) { return p.state || p.stateCode; }));
       stateFilter.disabled = stateFilter.options.length <= 1;
       if (stateFilter.disabled) stateFilter.title = "State information is not currently available in player profiles.";
@@ -86,12 +100,12 @@
       const selectedPosition = positionFilter.value;
       const selectedState = stateFilter.value;
       const matches = records.filter(function (p) {
-        p.position = normalizePosition(p.position); p.secondary_position = normalizePosition(p.secondary_position);
+        const positions = positionParts(p.position, p.secondary_position || p.secondaryPosition); p.position = positions.primary; p.secondary_position = positions.secondary;
         const values = [p.name, p.school, p.position, p.secondary_position, p.aauTeam, p.classYear, p.state, p.stateCode];
         const searchable = values.map(function (v) { return v == null ? "" : String(v); }).join(" ").toLowerCase();
         return (!selectedClass || String(p.classYear || "") === selectedClass) &&
           (!selectedSchool || String(p.school || "") === selectedSchool) &&
-          (!selectedPosition || String(p.position || "") === selectedPosition) &&
+          (!selectedPosition || p.position === selectedPosition || p.secondary_position === selectedPosition) &&
           (!selectedState || String(p.state || p.stateCode || "") === selectedState) &&
           searchable.includes(query);
       });
