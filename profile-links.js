@@ -5,11 +5,11 @@
     document.querySelectorAll('.ranking .name, #players .player h3').forEach(node=>{
       if(node.querySelector('a'))return;
       const raw=node.textContent.trim();
-      const name=raw.replace(/^\\s*\\d+[.)]?\\s*/,'').trim();
+      const name=raw.replace(/^\s*\\d+[.)]?\s*/,'').trim();
       if(!name)return;
       const card=node.closest('.ranking,.player');
       const school=card&&card.querySelector('.school')?card.querySelector('.school').textContent.trim():'';
-      const height=card&&card.querySelector('.height')?card.querySelector('.height').textContent.replace(/^Height:\\s*/i,'').trim():'';
+      const height=card&&card.querySelector('.height')?card.querySelector('.height').textContent.replace(/^Height:\s*/i,'').trim():'';
       const link=document.createElement('a');
       link.href='player.html?name='+encodeURIComponent(name)+'&classYear='+encodeURIComponent(year)+'&school='+encodeURIComponent(school)+'&height='+encodeURIComponent(height)+'&source='+(node.closest('.ranking')?'ranking':'watchlist');
       link.textContent=raw;link.style.color='inherit';link.style.textDecoration='none';link.className='player-profile-link';
