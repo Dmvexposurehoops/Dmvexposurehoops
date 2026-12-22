@@ -3,20 +3,20 @@
   function startDirectory() {
     const grid = document.getElementById("playerGrid");
     const search = document.getElementById("search");
-    const filter = document.getElementById("classFilter");
+    const classFilter = document.getElementById("classFilter");
     const schoolFilter = document.getElementById("schoolFilter");
     const positionFilter = document.getElementById("positionFilter");
     const stateFilter = document.getElementById("stateFilter");
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
-    if (!grid || !search || !filter || !schoolFilter || !positionFilter || !stateFilter || !count || !empty) return;
+    if (!grid || !search || !classFilter || !schoolFilter || !positionFilter || !stateFilter || !count || !empty) return;
 
     const records = (Array.isArray(window.players) ? window.players : []).filter(function (p) {
       return p && typeof p.name === "string" && p.name.trim();
     }).slice();
 
     function normalize(value) {
-      return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     }
     function samePlayer(a, b) {
       if (normalize(a.name) !== normalize(b.name)) return false;
@@ -43,21 +43,49 @@
         }
       });
     }
-
+    function populateFilter(select, label, values) {
+      const current = select.value;
+      const unique = Array.from(new Set(values.map(function (v) { return String(v || "").trim(); }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b); });
+      select.replaceChildren();
+      const all = document.createElement("option");
+      all.value = "";
+      all.textContent = "All " + label;
+      select.append(all);
+      unique.forEach(function (value) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.append(option);
+      });
+      if (unique.includes(current)) select.value = current;
+    }
+    function refreshFilters() {
+      populateFilter(classFilter, "classes", records.map(function (p) { return p.classYear; }));
+      populateFilter(schoolFilter, "schools", records.map(function (p) { return p.school; }));
+      populateFilter(positionFilter, "positions", records.map(function (p) { return p.position; }));
+      populateFilter(stateFilter, "states", records.map(function (p) { return p.state || p.stateCode; }));
+      stateFilter.disabled = stateFilter.options.length <= 1;
+      if (stateFilter.disabled) stateFilter.title = "State information is not currently available in player profiles.";
+    }
     function render() {
       const query = search.value.toLowerCase().trim();
-      const selectedClass = filter.value;\n      const selectedSchool = schoolFilter.value;\n      const selectedPosition = positionFilter.value;\n      const selectedState = stateFilter.value;
+      const selectedClass = classFilter.value;
+      const selectedSchool = schoolFilter.value;
+      const selectedPosition = positionFilter.value;
+      const selectedState = stateFilter.value;
       const matches = records.filter(function (p) {
-        const values = [p.name, p.school, p.position, p.aauTeam, p.classYear];
+        const values = [p.name, p.school, p.position, p.aauTeam, p.classYear, p.state, p.stateCode];
         const searchable = values.map(function (v) { return v == null ? "" : String(v); }).join(" ").toLowerCase();
-        return (!selectedClass || String(p.classYear || "") === selectedClass) && (!selectedSchool || String(p.school || "") === selectedSchool) && (!selectedPosition || String(p.position || "") === selectedPosition) && (!selectedState || String(p.state || p.stateCode || "") === selectedState) && searchable.includes(query);
+        return (!selectedClass || String(p.classYear || "") === selectedClass) &&
+          (!selectedSchool || String(p.school || "") === selectedSchool) &&
+          (!selectedPosition || String(p.position || "") === selectedPosition) &&
+          (!selectedState || String(p.state || p.stateCode || "") === selectedState) &&
+          searchable.includes(query);
       });
-
       grid.replaceChildren();
       count.textContent = matches.length + " player" + (matches.length === 1 ? "" : "s");
       empty.textContent = records.length ? "No players match your search yet." : "Player profiles are temporarily unavailable. Please refresh in a moment.";
       empty.style.display = matches.length ? "none" : "block";
-
       matches.forEach(function (p) {
         const card = document.createElement("article");
         card.className = "player-card";
@@ -78,7 +106,7 @@
         } else {
           const initials = document.createElement("span");
           initials.className = "initials";
-          initials.textContent = p.name.split(/\\s+/).map(function (part) { return part[0] || ""; }).slice(0, 2).join("").toUpperCase();
+          initials.textContent = p.name.split(/\s+/).map(function (part) { return part[0] || ""; }).slice(0, 2).join("").toUpperCase();
           banner.append(classLabel, initials);
         }
         const body = document.createElement("div");
@@ -103,11 +131,10 @@
         grid.append(card);
       });
     }
-
-    search.addEventListener("input", render);
-    filter.addEventListener("change", render);
+    [search].forEach(function (el) { el.addEventListener("input", render); });
+    [classFilter, schoolFilter, positionFilter, stateFilter].forEach(function (el) { el.addEventListener("change", render); });
+    refreshFilters();
     render();
-
     if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
       const client = window.supabase.createClient(window.DMV_SUPABASE_URL, window.DMV_SUPABASE_PUBLISHABLE_KEY);
       client.from("profiles")
@@ -120,12 +147,12 @@
             return;
           }
           mergeApprovedProfiles(result.data || []);
+          refreshFilters();
           render();
         })
         .catch(function (error) { console.warn("Approved player profiles could not be loaded:", error); });
     }
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startDirectory, { once: true });
   } else {
