@@ -6,7 +6,8 @@
     ["Watchlists","watchlists.html"],
     ["Rankings","rankings.html"],
     ["Frequently Asked Questions","faq.html"],
-    ["Get Exposure","exposure.html"]
+    ["Get Exposure","exposure.html"],
+    ["Player Account","account.html"]
   ];
   const style = document.createElement("style");
   style.textContent = `
