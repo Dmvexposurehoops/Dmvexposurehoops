@@ -208,7 +208,9 @@
      }
     }else{
      pushApplicationServerKey=null;
-     if(!backgroundPushEnabled)say(notificationStatus,'First-time setup: generate and save your VAPID key using the link above, then refresh this page.','error');
+     const detail=keyError?.message||(keyData&&keyData.error)||'The push server did not return a public key.';
+     console.error('Admin push public-key request failed:',keyError||keyData);
+     if(!backgroundPushEnabled)say(notificationStatus,'Could not load push keys from Supabase: '+detail+'. Check that VAPID_KEY_PAIR is saved in Function Secrets, then try again.','error');
     }
    }catch(e){console.warn('Background push preparation failed',e);}
   }
