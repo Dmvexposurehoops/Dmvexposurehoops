@@ -61,12 +61,12 @@
 <section class="hero exposure-hero">
 <span class="eyebrow">DMV basketball · Player promotion</span>
 <h1>PUT YOUR GAME<br><span>IN THE SPOTLIGHT.</span></h1>
-<p>Choose the one-time exposure service or package that fits your goals. DMVExposureHoops gives DMV athletes more ways to share their basketball journey.</p>
+<p>Choose an individual service, bundle deal, or monthly watchlist placement. DMVExposureHoops gives DMV athletes more ways to share their basketball journey.</p>
 <div class="hero-buttons"><a class="button" href="#services">Explore services ↓</a><a class="button secondary" href="#packages">View packages ↗</a></div>
 </section>
 
 <section class="exposure-section" id="services">
-<div class="exposure-heading"><div><span class="eyebrow">One-time orders</span><h2>Individual exposure services</h2><p>Choose a single feature to highlight your game.</p></div></div>
+<div class="exposure-heading"><div><span class="eyebrow">One-time orders</span><h2>Individual exposure services</h2><p>Choose a single feature or add a monthly watchlist placement.</p></div></div>
 <div class="exposure-grid">
 <article class="exposure-card"><span class="eyebrow">Player feature</span><h3>Exposure Post</h3><p>A dedicated social post introducing you and sharing your player information with our audience.</p><div class="exposure-price">$5</div><button class="exposure-order-link add-to-cart" type="button" data-service="exposure-post" onclick="window.dmvAddToCart('exposure-post')">Add to Cart ↗</button></article>
 <article class="exposure-card"><span class="eyebrow">Written coverage</span><h3>Player Writeup</h3><p>A written feature covering your background, play style, strengths and basketball journey.</p><div class="exposure-price">$5</div><button class="exposure-order-link add-to-cart" type="button" data-service="player-writeup" onclick="window.dmvAddToCart('player-writeup')">Add to Cart ↗</button></article>
@@ -74,10 +74,11 @@
 <article class="exposure-card"><span class="eyebrow">Visual feature</span><h3>Player Graphic</h3><p>A custom player graphic designed for a clean, shareable basketball feature.</p><div class="exposure-price">$5</div><button class="exposure-order-link add-to-cart" type="button" data-service="player-graphic" onclick="window.dmvAddToCart('player-graphic')">Add to Cart ↗</button></article>
 
 
-<article class="exposure-card"><span class="eyebrow">Highlight feature</span><h3>Highlight Feature</h3><p>A dedicated feature sharing your basketball highlights with our audience.</p><div class="exposure-price">$5</div><button class="exposure-order-link add-to-cart" type="button" data-service="highlight-feature" onclick="window.dmvAddToCart('highlight-feature')">Add to Cart ↗</button></article>
-<article class="exposure-card"><span class="eyebrow">Individual post</span><h3>Writeup + Highlights</h3><p>A player writeup post paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="writeup-highlights" onclick="window.dmvAddToCart('writeup-highlights')">Add to Cart ↗</button></article>
-<article class="exposure-card"><span class="eyebrow">Individual post</span><h3>Graphic + Writeup + Highlights</h3><p>A complete individual player post combining a custom graphic, written feature and highlight footage.</p><div class="exposure-price">$10</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-writeup-highlights" onclick="window.dmvAddToCart('graphic-writeup-highlights')">Add to Cart ↗</button></article>
-<article class="exposure-card"><span class="eyebrow">Individual post</span><h3>Graphic + Highlights</h3><p>A custom player graphic post paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-highlights" onclick="window.dmvAddToCart('graphic-highlights')">Add to Cart ↗</button></article>
+<article class="exposure-card"><span class="eyebrow">Highlight feature</span><h3>Highlight Feature</h3><p>A dedicated feature sharing your basketball highlights with our audience.</p><div class="exposure-price">$5</div><button class="exposure-order-link add-to-cart" type="button" data-service="highlight-feature">Add to Cart ↗</button></article>
+<article class="exposure-card"><span class="eyebrow">Monthly player feature</span><h3>Monthly Watchlist</h3><p>Get considered for a selected monthly DMVExposureHoops class-year watchlist. Added after admin approval.</p><div class="exposure-price">$2</div><button class="exposure-order-link add-to-cart" type="button" data-service="watchlist-month">Add to Cart ↗</button></article>
+
+
+
 
 </div>
 </section>
@@ -85,8 +86,9 @@
 <section class="exposure-section" id="packages">
 <div class="exposure-heading"><div><span class="eyebrow">Multi-service packages</span><h2>Exposure packages</h2><p>Choose a complete package with multiple player features.</p></div></div>
 <div class="exposure-grid">
-
-
+<article class="exposure-card exposure-bundle"><span class="eyebrow">Bundle deal</span><h3>Writeup + Highlights</h3><p>Player writeup paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="writeup-highlights">Add to Cart ↗</button></article>
+<article class="exposure-card exposure-bundle"><span class="eyebrow">Bundle deal</span><h3>Graphic + Highlights</h3><p>A custom player graphic paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-highlights">Add to Cart ↗</button></article>
+<article class="exposure-card exposure-bundle"><span class="eyebrow">Best value</span><h3>Complete Exposure Bundle</h3><p>Player graphic, detailed writeup and highlight feature combined in one package.</p><div class="exposure-price">$10</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-writeup-highlights">Add to Cart ↗</button></article>
 </div>
 </section>
 
@@ -134,7 +136,8 @@ const catalog={
 'highlight-feature':{name:'Highlight Feature',price:5,type:'one-time'},
 'writeup-highlights':{name:'Writeup + Highlights',price:7,type:'one-time'},
 'graphic-highlights':{name:'Graphic + Highlights',price:7,type:'one-time'},
-'graphic-writeup-highlights':{name:'Graphic + Writeup + Highlights',price:10,type:'one-time'}
+'graphic-writeup-highlights':{name:'Complete Exposure Bundle',price:10,type:'one-time'},
+'watchlist-month':{name:'Monthly Watchlist',price:2,type:'one-time'}
 };
 const cart=new Map(),money=n=>'$'+Number(n).toFixed(2);
 const launcher=document.getElementById('cart-launcher'),backdrop=document.getElementById('cart-backdrop'),panel=document.getElementById('cart-panel');
@@ -159,7 +162,7 @@ function render(){
   actions.append(minus,qty,plus,remove);row.append(info,actions);area.append(row);
  });
  const total=items.reduce((sum,[,v])=>sum+v.price*v.qty,0);
- summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Continue to order details</button><p>Send payment using the method selected in your order. Your post will be made after payment is received.</p>';
+ summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Continue to order details</button><p>Send payment using the method selected in your order. Your request will be reviewed before publishing.</p>';
  summary.querySelector('.checkout-button').addEventListener('click',()=>{
   sessionStorage.setItem('dmvExposureCart',JSON.stringify(items.map(([id,v])=>({id,qty:v.qty}))));
   window.location.href='submit-order.html';
