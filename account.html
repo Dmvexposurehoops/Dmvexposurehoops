@@ -70,7 +70,8 @@
 <label>Player bio<textarea id="editBio" maxlength="1500"></textarea></label>
 <label>Upload a new profile photo <span class="small-note">(optional · JPG, PNG or WebP · max 5 MB)</span><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label>Upload a new highlight video <span class="small-note">(optional · MP4 recommended · MP4, WebM or MOV · max 50 MB)</span><input id="editVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
-<p class="small-note">Your photo and highlight video will appear directly on your player profile. Leave either upload blank to keep the current media.</p>
+<p class="small-note">Your photo and highlight video will appear directly on your player profile. Leave either upload blank to keep the current media. Video uploads can be up to 50 MB; MP4 is recommended.</p>
+<div id="editMediaStatus" class="small-note" role="status" aria-live="polite"></div>
 <label>Instagram profile URL<input id="editInstagramUrl" type="url" maxlength="500" placeholder="https://instagram.com/..."></label>
 <label>TikTok profile URL<input id="editTiktokUrl" type="url" maxlength="500" placeholder="https://tiktok.com/@..."></label>
 <label>YouTube / highlights URL<input id="editYoutubeUrl" type="url" maxlength="500" placeholder="https://youtube.com/..."></label>
@@ -84,6 +85,7 @@
 </main>
 <footer>© <span id="year"></span> DMVExposureHoops · Finding the best players in the DMV.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
 <script src="account.js?v=20261223-direct-media"></script>
