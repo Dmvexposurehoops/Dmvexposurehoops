@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0c"><title>Secure Push Key Setup | DMVExposureHoops</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a0c;color:#f5f5f5;font:15px/1.55 Arial,sans-serif}main{max-width:760px;margin:34px auto;padding:0 16px 60px}.brand{font-size:22px;font-weight:900}.brand span{color:#ff7417}h1{font-size:clamp(26px,5vw,36px);margin:28px 0 8px}.muted{color:#a8adb5}.panel{background:#151719;border:1px solid #33383d;border-radius:13px;padding:18px;margin:16px 0}.step{display:flex;gap:12px;margin:16px 0}.number{flex:0 0 28px;height:28px;border-radius:50%;background:#ff7417;color:#17110c;display:grid;place-items:center;font-weight:900}button{border:0;border-radius:8px;padding:12px 16px;background:#ff7417;color:#17110c;font-weight:800;cursor:pointer}button.secondary{background:#292d31;color:#eee;border:1px solid #444}textarea{width:100%;min-height:190px;padding:12px;border:1px solid #454b52;border-radius:8px;background:#0d0f11;color:#fff;font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.status{padding:12px;border-radius:8px;background:#202326;margin:12px 0;white-space:pre-wrap}.warn{color:#ffd5a8;border:1px solid #8a552d}a{color:#ff9a50}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}
+</style></head><body><main>
+<div class="brand">DMV<span>Exposure</span>Hoops / Push setup</div>
+<h1>Generate your private push key</h1>
+<p class="muted">This creates the server identity used to send background notifications to your iPhone. The keys are generated on this device in your browser.</p>
+<section class="panel">
+ <div class="step"><div class="number">1</div><div><strong>Generate a key pair</strong><p class="muted">Tap the button once. Keep the generated JSON private.</p><button id="generate" type="button">Generate secure keys</button></div></div>
+ <div id="result" class="hidden">
+  <div class="status warn"><strong>Private key warning:</strong> The JSON below contains your private signing key. Only paste it into Supabase Function Secrets. Do not send it in messages, screenshots, or public posts.</div>
+  <textarea id="keys" readonly spellcheck="false" aria-label="Generated VAPID key pair"></textarea>
+  <div class="actions"><button id="copy" type="button">Copy key pair</button><button id="regenerate" class="secondary" type="button">Generate a new pair</button></div>
+  <div id="copyStatus" class="status" aria-live="polite"></div>
+ </div>
+</section>
+<section class="panel">
+ <strong>2. Save it securely in Supabase</strong>
+ <p class="muted">Open your project's Function Secrets page. Add one secret with this exact name:</p>
+ <p><code>VAPID_KEY_PAIR</code></p>
+ <p class="muted">Paste the entire JSON copied above into the secret's value, then save. Never paste the private key into this chat.</p>
+ <p><a href="https://supabase.com/dashboard/project/ebbrnobtykevkmuoijfq/functions/secrets" target="_blank" rel="noopener">Open Supabase Function Secrets</a></p>
+</section>
+<p class="muted"><a href="admin-review.html">Return to Admin Review</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function generate(){
+ $('generate').disabled=true;$('regenerate').disabled=true;$('copyStatus').textContent='Generating keys on this device…';
+ try{
+  const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const publicKey=await crypto.subtle.exportKey('jwk',pair.publicKey);
+  const privateKey=await crypto.subtle.exportKey('jwk',pair.privateKey);
+  $('keys').value=JSON.stringify({publicKey,privateKey},null,2);
+  $('result').classList.remove('hidden');$('copyStatus').textContent='Keys generated. Copy the JSON and save it only in Supabase Function Secrets.';
+ }catch(error){$('copyStatus').textContent='Could not generate keys in this browser: '+error.message;}
+ finally{$('generate').disabled=false;$('regenerate').disabled=false;}
+}
+$('generate').addEventListener('click',generate);
+$('regenerate').addEventListener('click',generate);
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('keys').value);$('copyStatus').textContent='Copied. Paste it into the VAPID_KEY_PAIR secret in Supabase.';}
+ catch(error){$('copyStatus').textContent='Clipboard access was blocked. Select the JSON and copy it manually.';}
+});
+</script></body></html>
