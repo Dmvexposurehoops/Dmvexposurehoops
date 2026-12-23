@@ -14,6 +14,10 @@
    const heading=document.createElement('h2');heading.textContent=s.title||s.submission_type.replaceAll('_',' ');
    const meta=document.createElement('div');meta.className='meta';meta.textContent=(isClaim(s)?'PROFILE CLAIM':'SUBMISSION')+' · '+new Date(s.created_at).toLocaleString()+' · Account '+s.user_id;
    const body=document.createElement('pre');body.textContent=s.message||'No details provided.';
+   const uploadedPhoto=field(s.message,'Uploaded photo URL')||field(s.message,'Player photo URL');
+   const uploadedVideo=field(s.message,'Uploaded video URL');
+   if(uploadedPhoto&&uploadedPhoto.startsWith('https://')){const preview=document.createElement('img');preview.src=uploadedPhoto;preview.alt='Submitted player photo';preview.loading='lazy';preview.style.cssText='display:block;max-width:220px;max-height:220px;object-fit:cover;border-radius:10px;margin:12px 0';card.append(preview);}
+   if(uploadedVideo&&uploadedVideo.startsWith('https://')){const preview=document.createElement('video');preview.src=uploadedVideo;preview.controls=true;preview.preload='metadata';preview.playsInline=true;preview.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:10px;margin:12px 0';card.append(preview);}
    if(s.attachment_url&&s.attachment_url.startsWith('storage://player-media/')){const mediaPath=s.attachment_url.slice('storage://player-media/'.length);const media=document.createElement('p');media.className='meta';media.textContent='Private player video: preparing secure preview…';card.append(media);db.storage.from('player-media').createSignedUrl(mediaPath,900).then(({data,error})=>{if(error)throw error;const link=document.createElement('a');link.href=data.signedUrl;link.target='_blank';link.rel='noopener';link.textContent='Open private video preview';media.replaceChildren(link);}).catch(()=>{media.textContent='Private video preview unavailable. Check the storage setup and admin permissions.';});}
    const actions=document.createElement('div');actions.className='actions';
    const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
