@@ -85,7 +85,7 @@
   const name=$('editName').value.trim(),year=$('editClassYear').value.trim();
   const photoFile=$('editPhotoFile').files[0],videoFile=$('editVideoFile').files[0];
   if(!name){show('Player name is required.','error');return;}
-  if(year&&!/^20\\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
+  if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
   if(photoFile&&(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024)){show('Choose a JPG, PNG or WebP photo no larger than 5 MB.','error');return;}
   if(videoFile&&(!['video/mp4','video/webm','video/quicktime'].includes(videoFile.type)||videoFile.size>50*1024*1024)){show('Choose an MP4, WebM or MOV video no larger than 50 MB. MP4 is recommended.','error');return;}
   const button=$('saveProfileChanges');button.disabled=true;
