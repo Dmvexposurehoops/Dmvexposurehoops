@@ -197,7 +197,7 @@
   const monthly=items.reduce((s,[,v])=>s+(v.type==='recurring'?v.price:0),0);
   summary.innerHTML='<div class="cart-total-row"><span>One-time subtotal</span><strong>'+money(oneTime)+'</strong></div><div class="cart-total-row"><span>Monthly recurring</span><strong>'+money(monthly)+'/month</strong></div><div class="cart-total-row" style="border-top:1px solid #343940;padding-top:12px"><span>Due at first checkout*</span><strong>'+money(oneTime+monthly)+'</strong></div><button class="cart-checkout" type="button" disabled>Checkout setup in progress</button><p class="cart-status">*The first monthly membership payment is included in the initial checkout. Future renewals are charged monthly. Secure checkout is not enabled yet; this cart will not take payments.</p>';
  }
- document.querySelectorAll('.exposure-order-link').forEach(link=>{
+ document.querySelectorAll('.exposure-order-link, a[href*="service=premium-athlete"]').forEach(link=>{
   const id=new URL(link.href,location.href).searchParams.get('service');
   if(!catalog[id])return;
   const item=catalog[id],button=document.createElement('button');
