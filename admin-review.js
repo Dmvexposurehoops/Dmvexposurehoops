@@ -4,6 +4,42 @@
  const say=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')};
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){say(global,'Admin review is not configured.','error');return;}
  const db=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
+ let notificationTimer=null,knownPendingIds=null,notificationRegistration=null;
+ const notificationStatus=$('notificationStatus'),enableNotificationsBtn=$('enableNotificationsBtn');
+ const notificationTypes=new Set(['new_profile','profile_edit','exposure_request','article','highlight']);
+ async function enableNotifications(){
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){
+   say(notificationStatus,'This browser does not support web notifications. Try opening the admin review page in Safari or Chrome.','error');return;
+  }
+  try{
+   const permission=await Notification.requestPermission();
+   if(permission!=='granted'){say(notificationStatus,'Notifications were not allowed. You can enable them in this browser’s site settings.','error');return;}
+   notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');
+   await navigator.serviceWorker.ready;
+   say(notificationStatus,'Notifications enabled on this device. Keep this admin review page open to receive alerts for new requests.','good');
+   enableNotificationsBtn.textContent='Notifications enabled';enableNotificationsBtn.disabled=true;
+   if(knownPendingIds===null)await seedPendingBaseline();
+  }catch(err){say(notificationStatus,'Could not enable notifications: '+err.message,'error');}
+ }
+ async function seedPendingBaseline(){
+  const {data,error}=await db.from('submissions').select('id').eq('status','pending').limit(500);
+  if(error)throw error;knownPendingIds=new Set((data||[]).map(x=>x.id));
+ }
+ async function checkForNewRequests(){
+  if(!notificationRegistration||Notification.permission!=='granted')return;
+  const {data,error}=await db.from('submissions').select('id,title,submission_type,created_at').eq('status','pending').in('submission_type',Array.from(notificationTypes)).order('created_at',{ascending:false}).limit(100);
+  if(error)return;
+  if(knownPendingIds===null){knownPendingIds=new Set((data||[]).map(x=>x.id));return;}
+  for(const item of (data||[]).slice().reverse()){
+   if(knownPendingIds.has(item.id))continue;
+   knownPendingIds.add(item.id);
+   const kind=item.submission_type==='new_profile'?'New player profile':item.submission_type==='profile_edit'?'Profile change request':item.submission_type==='exposure_request'?'New exposure/post request':item.submission_type==='article'?'New article submission':'New highlight submission';
+   try{
+    await notificationRegistration.showNotification('DMVExposureHoops · '+kind,{body:item.title||'A new request is waiting for review.',tag:'dmv-request-'+item.id,data:{url:new URL('admin-review.html',location.href).href},icon:'',renotify:false});
+   }catch(e){console.warn('Notification could not be displayed',e);}
+  }
+ }
+ enableNotificationsBtn.addEventListener('click',enableNotifications);
  function isClaim(s){return s.submission_type==='other'&&(s.title||'').startsWith('Profile claim: ');}
  function field(message,label){const line=(message||'').split('\n').find(x=>x.startsWith(label+':'));return line?line.slice(label.length+1).trim():'';}
  function render(rows){
@@ -117,6 +153,7 @@
   const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,attachment_url,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
   if(error){say($('reviewStatus'),'Unable to load submissions: '+error.message,'error');return;}
   render(data||[]);say($('reviewStatus'),(data||[]).length+' pending submission(s).','good');
+  if(notificationRegistration&&knownPendingIds===null)await seedPendingBaseline();
  }
  async function enter(){
   const {data:{session},error}=await db.auth.getSession();if(error)throw error;
@@ -125,9 +162,10 @@
   if(adminError)throw adminError;
   if(!isAdmin){await db.auth.signOut();authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');throw new Error('This account is not authorized as an administrator yet. Add its user ID to public.admin_users in Supabase SQL Editor.');}
   authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';await load();
+  if(notificationTimer)clearInterval(notificationTimer);notificationTimer=setInterval(checkForNewRequests,20000);
  }
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say(global,'Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(global,error.message,'error');return;}try{await enter();global.classList.add('hidden');}catch(err){say(global,err.message,'error');}});
  $('refreshBtn').addEventListener('click',()=>load());
- $('signOutBtn').addEventListener('click',async()=>{await db.auth.signOut();await enter();});
+ $('signOutBtn').addEventListener('click',async()=>{if(notificationTimer)clearInterval(notificationTimer);notificationTimer=null;await db.auth.signOut();await enter();});
  enter().catch(err=>say(global,err.message,'error'));
 })();
