@@ -17,7 +17,7 @@
       return p && typeof p.name === "string" && p.name.trim();
     }).slice();
 
-    function normalize(value) {
+    function shuffleRecords() {\n      for (let i = records.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [records[i], records[j]] = [records[j], records[i]];\n      }\n    }\n    shuffleRecords();\n\n    function normalize(value) {
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     }
     function samePlayer(a, b) {
