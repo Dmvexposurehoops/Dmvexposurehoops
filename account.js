@@ -21,8 +21,18 @@
   box.textContent='Checking for a claimed profile…';form.hidden=true;ownedProfile=null;
   if(newProfileSection){newProfileSection.hidden=false;newProfileSection.style.removeProperty('display');}
   const {data,error}=await client.from('profiles').select('id,name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,status').eq('owner_id',userId).order('created_at',{ascending:false}).limit(1);
-  if(error){box.textContent='Unable to load your claimed profile: '+error.message;return;}
-  if(!data||!data.length){box.textContent='No claimed player profile is connected to this account yet. You can submit a new profile above or claim an existing profile from its player page.';return;}
+  if(error){box.textContent='Unable to load your player profile: '+error.message;return;}
+  if(!data||!data.length){
+   const {data:pending,error:pendingError}=await client.from('submissions').select('id,title,created_at').eq('user_id',userId).eq('submission_type','new_profile').eq('status','pending').order('created_at',{ascending:false}).limit(1);
+   if(pendingError){box.textContent='No approved profile is linked yet. Your submission status could not be checked: '+pendingError.message;return;}
+   if(pending&&pending.length){
+    if(newProfileSection){newProfileSection.hidden=true;newProfileSection.style.setProperty('display','none','important');}
+    box.textContent='Your player profile has been submitted and is awaiting review. Once it is approved, the profile editing form will appear here automatically. If it is rejected, you can submit it again.';
+    return;
+   }
+   box.textContent='No player profile is connected to this account yet. Submit a new profile above or claim an existing profile from its player page.';
+   return;
+  }
   ownedProfile=data[0];
   if(newProfileSection){newProfileSection.hidden=true;newProfileSection.style.setProperty('display','none','important');}
   box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Approved';
@@ -55,7 +65,11 @@
   const button=$('submitProfileButton');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details});
   button.disabled=false;if(error){show('Your request could not be submitted: '+error.message,'error');return;}
-  e.target.reset();show('Your player profile request has been submitted for review.','success');
+  e.target.reset();
+  const section=$('newProfileSection');
+  if(section){section.hidden=true;section.style.setProperty('display','none','important');}
+  $('linkedProfile').textContent='Your player profile has been submitted and is awaiting review. Once it is approved, the profile editing form will appear here automatically.';
+  show('Your player profile request has been submitted for review.','success');
  });
  $('editProfileForm').addEventListener('submit',async e=>{
   e.preventDefault();hide();if(!ownedProfile){show('No claimed profile is connected to this account.','error');return;}
