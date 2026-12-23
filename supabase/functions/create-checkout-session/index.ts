@@ -1,8 +1,5 @@
 import Stripe from "npm:stripe@17.7.0";
 
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", {
-  httpClient: Stripe.createFetchHttpClient(),
-});
 
 const SITE_ORIGIN = "https://dmvexposurehoops.github.io";
 const SITE_PATH = "/Dmvexposurehoops";
@@ -42,6 +39,7 @@ Deno.serve(async (req) => {
   if (!secret) return json({ error: "Checkout is not configured yet." }, 503);
 
   try {
+    const stripe = new Stripe(secret, { httpClient: Stripe.createFetchHttpClient() });
     const body = await req.json();
     if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 10) {
       return json({ error: "Your cart is empty or invalid." }, 400);
