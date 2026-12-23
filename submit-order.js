@@ -17,7 +17,9 @@ const year=$('classYear').value.trim();if(!/^20\d{2}$/.test(year)){show('Enter a
 if($('secondaryPosition').value===$('position').value&&$('secondaryPosition').value){show('Choose a different secondary position or select None.','error');return;}
 const button=$('submitOrder');button.disabled=true;button.textContent='Submitting…';
 let attachmentUrl='',photoUrl='';
-const photoFile=$('photo').files[0],videoFile=$('video').files[0];
+const photoFile=$('photo').files[0],videoFiles=['video','video2','video3','video4','video5'].map(id=>$(id).files[0]).filter(Boolean);
+if(videoFiles.length>0&&videoFiles.length<3){show('Please upload at least 3 highlight clips, or leave all clip fields empty.','error');button.disabled=false;button.textContent='Submit order request';return;}
+if(videoFiles.length>5){show('You can upload a maximum of 5 highlight clips.','error');button.disabled=false;button.textContent='Submit order request';return;}
 async function uploadPrivateMedia(file,kind,maxBytes,allowedTypes){
  if(!file)return '';
  if(file.size>maxBytes)throw new Error(kind+' must be '+(maxBytes/1024/1024)+' MB or smaller.');
@@ -30,7 +32,7 @@ async function uploadPrivateMedia(file,kind,maxBytes,allowedTypes){
 }
 try{
  photoUrl=await uploadPrivateMedia(photoFile,'Photo',10*1024*1024,['image/jpeg','image/png','image/webp']);
- attachmentUrl=await uploadPrivateMedia(videoFile,'Video',100*1024*1024,['video/mp4','video/quicktime','video/webm']);
+ const uploadedClips=[];for(let i=0;i<videoFiles.length;i++){const clipUrl=await uploadPrivateMedia(videoFiles[i],'Clip-'+(i+1),100*1024*1024,['video/mp4','video/quicktime','video/webm']);uploadedClips.push(clipUrl);}attachmentUrl=uploadedClips[0]||'';
  const total=valid.reduce((n,x)=>n+x.price*x.qty,0);
  const lines=['Order items: '+valid.map(x=>x.name+' x '+x.qty+' ($'+(x.price*x.qty).toFixed(2)+')').join('; '),'Order total: $'+total.toFixed(2),'Player name: '+$('playerName').value.trim(),'Graduating class: '+year,'School: '+$('school').value.trim(),'Primary Position: '+$('position').value,'Secondary Position: '+$('secondaryPosition').value,'State: '+$('state').value,'Height: '+$('height').value.trim(),'AAU team: '+$('aau').value.trim(),'Instagram: '+$('instagram').value.trim(),'Preferred payment method: '+$('paymentMethod').value,'Contact email: '+$('contactEmail').value.trim(),'Instructions: '+$('instructions').value.trim(),'Uploaded photo URL: '+(photoUrl||'None'),'Video attachment: '+(attachmentUrl||'None')].join('\n');
  const {error}=await db.from('submissions').insert({user_id:user.id,submission_type:'exposure_request',title:'Exposure order — '+$('playerName').value.trim(),message:lines,attachment_url:attachmentUrl||null});
