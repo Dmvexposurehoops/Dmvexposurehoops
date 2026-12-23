@@ -1,9 +1,6 @@
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", {
-  httpClient: Stripe.createFetchHttpClient(),
-});
 const cryptoProvider = Stripe.createSubtleCryptoProvider();
 
 Deno.serve(async (req) => {
@@ -19,6 +16,7 @@ Deno.serve(async (req) => {
     return new Response("Webhook is not configured.", { status: 503 });
   }
 
+  const stripe = new Stripe(stripeSecret, { httpClient: Stripe.createFetchHttpClient() });
   const signature = req.headers.get("stripe-signature");
   if (!signature) return new Response("Missing Stripe signature.", { status: 400 });
 
