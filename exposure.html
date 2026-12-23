@@ -93,19 +93,19 @@
 
 
 <section class="exposure-section">
-<div class="exposure-heading"><div><span class="eyebrow">Simple process</span><h2>How to order</h2><p>Submit your player details and order request. Payment is arranged after review.</p></div></div>
+<div class="exposure-heading"><div><span class="eyebrow">Simple process</span><h2>How to order</h2><p>Submit your player details, send payment, and we will create your post after payment is received.</p></div></div>
 <div class="exposure-steps">
 <article class="exposure-step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select an individual feature or one-time exposure package.</p></article>
-<article class="exposure-step"><div class="step-number">02</div><h3>Add to your cart</h3><p>Complete the player details, social links, preferred payment method and optional highlight upload in the order form.</p></article>
-<article class="exposure-step"><div class="step-number">03</div><h3>Confirm and publish</h3><p>An admin reviews your request, confirms payment with the parent or guardian, and then schedules the approved feature.</p></article>
+<article class="exposure-step"><div class="step-number">02</div><h3>Add to your cart</h3><p>Complete your player details, Instagram, preferred payment method and optional highlight upload in the order form.</p></article>
+<article class="exposure-step"><div class="step-number">03</div><h3>Confirm and publish</h3><p>Send payment using your selected method. We create your feature after payment is received.</p></article>
 </div>
-<div class="exposure-note"><strong>What to include:</strong> player name, graduation year, school, requested service, and any photo or highlight link you have permission to share. For athletes under 18, a parent or guardian should be involved in purchase and content-submission decisions.<br><br>Payment instructions will be provided after your order request is reviewed. For athletes under 18, a parent or guardian should be involved in purchase and content-submission decisions. Never send passwords, verification codes or full payment-card details in a message.</div>
+<div class="exposure-note"><strong>What to include:</strong> player name, graduation year, school, requested service, and any photo or highlight link you have permission to share. For athletes under 18, a parent or guardian should be involved in purchase and content-submission decisions.<br><br>Send payment after submitting your order. For athletes under 18, a parent or guardian should be involved in purchase and content-submission decisions. Never send passwords, verification codes or full payment-card details in a message.</div>
 </section>
 
 <section class="cta exposure-cta">
 <span class="eyebrow">Ready to get started?</span>
 <h2>Let's get your game seen.</h2>
-<p>Choose your services, submit the order form, and wait for review before sending payment.</p>
+<p>Choose your services, submit the order form, and send payment. We will make your post after payment is received.</p>
 <a class="button" href="#services">Choose a service ↗</a>
 </section>
 </main>
@@ -159,7 +159,7 @@ function render(){
   actions.append(minus,qty,plus,remove);row.append(info,actions);area.append(row);
  });
  const total=items.reduce((sum,[,v])=>sum+v.price*v.qty,0);
- summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Continue to order details</button><p>No payment is collected on this page. Payment instructions will be provided after the order is reviewed.</p>';
+ summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Continue to order details</button><p>Send payment using the method selected in your order. Your post will be made after payment is received.</p>';
  summary.querySelector('.checkout-button').addEventListener('click',()=>{
   sessionStorage.setItem('dmvExposureCart',JSON.stringify(items.map(([id,v])=>({id,qty:v.qty}))));
   window.location.href='submit-order.html';
