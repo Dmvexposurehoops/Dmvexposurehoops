@@ -4,7 +4,7 @@
  const say=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')};
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){say(global,'Admin review is not configured.','error');return;}
  const db=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
- let notificationTimer=null,knownPendingIds=null,notificationRegistration=null;
+ let notificationTimer=null,knownPendingIds=null,notificationRegistration=null,submissionChannel=null;
  const notificationStatus=$('notificationStatus'),enableNotificationsBtn=$('enableNotificationsBtn');
  const notificationTypes=new Set(['new_profile','profile_edit','exposure_request','article','highlight']);
  async function enableNotifications(){
@@ -25,19 +25,29 @@
   const {data,error}=await db.from('submissions').select('id').eq('status','pending').limit(500);
   if(error)throw error;knownPendingIds=new Set((data||[]).map(x=>x.id));
  }
+ function sendRequestNotification(item){
+  if(!notificationRegistration||Notification.permission!=='granted'||!item||!item.id||!notificationTypes.has(item.submission_type)||item.status!=='pending')return;
+  if(knownPendingIds===null)knownPendingIds=new Set();
+  if(knownPendingIds.has(item.id))return;
+  knownPendingIds.add(item.id);
+  const kind=item.submission_type==='new_profile'?'New player profile':item.submission_type==='profile_edit'?'Profile change request':item.submission_type==='exposure_request'?'New exposure/post request':item.submission_type==='article'?'New article submission':'New highlight submission';
+  notificationRegistration.showNotification('DMVExposureHoops · '+kind,{body:item.title||'A new request is waiting for review.',tag:'dmv-request-'+item.id,data:{url:new URL('admin-review.html',location.href).href},renotify:false}).catch(e=>console.warn('Notification could not be displayed',e));
+ }
+ function startSubmissionRealtime(){
+  if(submissionChannel)db.removeChannel(submissionChannel);
+  submissionChannel=db.channel('admin-review-live-submissions')
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'submissions'},payload=>sendRequestNotification(payload.new))
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'submissions'},payload=>{
+    if(payload.new&&payload.new.status==='pending'&&payload.old&&payload.old.status!=='pending')sendRequestNotification(payload.new);
+   })
+   .subscribe(status=>{if(status==='SUBSCRIBED')checkForNewRequests();});
+ }
  async function checkForNewRequests(){
   if(!notificationRegistration||Notification.permission!=='granted')return;
   const {data,error}=await db.from('submissions').select('id,title,submission_type,created_at').eq('status','pending').in('submission_type',Array.from(notificationTypes)).order('created_at',{ascending:false}).limit(100);
   if(error)return;
   if(knownPendingIds===null){knownPendingIds=new Set((data||[]).map(x=>x.id));return;}
-  for(const item of (data||[]).slice().reverse()){
-   if(knownPendingIds.has(item.id))continue;
-   knownPendingIds.add(item.id);
-   const kind=item.submission_type==='new_profile'?'New player profile':item.submission_type==='profile_edit'?'Profile change request':item.submission_type==='exposure_request'?'New exposure/post request':item.submission_type==='article'?'New article submission':'New highlight submission';
-   try{
-    await notificationRegistration.showNotification('DMVExposureHoops · '+kind,{body:item.title||'A new request is waiting for review.',tag:'dmv-request-'+item.id,data:{url:new URL('admin-review.html',location.href).href},icon:'',renotify:false});
-   }catch(e){console.warn('Notification could not be displayed',e);}
-  }
+  for(const item of (data||[]).slice().reverse())sendRequestNotification(item);
  }
  enableNotificationsBtn.addEventListener('click',enableNotifications);
  function isClaim(s){return s.submission_type==='other'&&(s.title||'').startsWith('Profile claim: ');}
@@ -164,10 +174,12 @@
   authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';
   if(!notificationRegistration&&'Notification' in window&&Notification.permission==='granted'&&'serviceWorker' in navigator){try{notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');await navigator.serviceWorker.ready;}catch(e){console.warn('Notification service worker unavailable',e);}}
   await load();
-  if(notificationTimer)clearInterval(notificationTimer);notificationTimer=setInterval(checkForNewRequests,20000);
+  if(notificationRegistration){startSubmissionRealtime();checkForNewRequests();}
+  if(notificationTimer)clearInterval(notificationTimer);notificationTimer=setInterval(checkForNewRequests,5000);
  }
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say(global,'Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(global,error.message,'error');return;}try{await enter();global.classList.add('hidden');}catch(err){say(global,err.message,'error');}});
  $('refreshBtn').addEventListener('click',()=>load());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&notificationRegistration)checkForNewRequests();});
  $('signOutBtn').addEventListener('click',async()=>{if(notificationTimer)clearInterval(notificationTimer);notificationTimer=null;await db.auth.signOut();await enter();});
  enter().catch(err=>say(global,err.message,'error'));
 })();
