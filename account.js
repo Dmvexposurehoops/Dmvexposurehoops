@@ -101,9 +101,26 @@
    if(videoFile){
     const ext=videoFile.type==='video/webm'?'webm':videoFile.type==='video/quicktime'?'mov':'mp4';
     const path=user.id+'/'+ownedProfile.id+'/'+crypto.randomUUID()+'.'+ext;
-    const {error}=await client.storage.from('player-profile-videos').upload(path,videoFile,{contentType:videoFile.type,upsert:false});
-    if(error)throw new Error('Video upload failed: '+error.message);
-    videoUrl=client.storage.from('player-profile-videos').getPublicUrl(path).data.publicUrl;
+    if(!window.tus||!window.tus.Upload)throw new Error('Resumable video upload is unavailable. Reload the page and try again.');
+    const {data:{session}}=await client.auth.getSession();
+    if(!session)throw new Error('Your sign-in session expired. Please sign in again.');
+    const storageBase=window.DMV_SUPABASE_URL.replace('.supabase.co','.storage.supabase.co');
+    const status=$('editMediaStatus');
+    videoUrl=await new Promise((resolve,reject)=>{
+     const upload=new window.tus.Upload(videoFile,{
+      endpoint:storageBase+'/storage/v1/upload/resumable',
+      retryDelays:[0,3000,5000,10000,20000],
+      headers:{authorization:'Bearer '+session.access_token,apikey:window.DMV_SUPABASE_PUBLISHABLE_KEY},
+      uploadDataDuringCreation:true,
+      removeFingerprintOnSuccess:true,
+      chunkSize:6*1024*1024,
+      metadata:{bucketName:'player-profile-videos',objectName:path,contentType:videoFile.type,cacheControl:'3600'},
+      onError:error=>reject(error),
+      onProgress:(uploaded,total)=>{status.textContent='Uploading highlight video: '+Math.round(uploaded/total*100)+'%';},
+      onSuccess:()=>resolve(client.storage.from('player-profile-videos').getPublicUrl(path).data.publicUrl)
+     });
+     upload.findPreviousUploads().then(previous=>{if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start();}).catch(reject);
+    });
    }
    const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Instagram URL',$('editInstagramUrl').value.trim()],['TikTok URL',$('editTiktokUrl').value.trim()],['YouTube URL',$('editYoutubeUrl').value.trim()],['X URL',$('editXUrl').value.trim()]];
    if(photoUrl)fields.push(['Uploaded photo URL',photoUrl]);
@@ -112,7 +129,7 @@
    const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
    if(error)throw new Error('Your profile update could not be submitted: '+error.message);
    $('editPhotoFile').value='';$('editVideoFile').value='';
-   show('Your profile changes and uploaded media were sent for review. Your public profile will update after approval.','success');
+   $('editMediaStatus').textContent='Media uploads complete. Your profile changes were sent for review.';show('Your profile changes and uploaded media were sent for review. Your public profile will update after approval.','success');
   }catch(error){show(error.message||'Unable to submit your profile changes. Please try again.','error');}
   finally{button.disabled=false;}
  });
