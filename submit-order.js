@@ -16,20 +16,23 @@ const {data:{user}}=await db.auth.getUser();if(!user){show('Please sign in again
 const year=$('classYear').value.trim();if(!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class, such as 2029.','error');return;}
 if($('secondaryPosition').value===$('position').value&&$('secondaryPosition').value){show('Choose a different secondary position or select None.','error');return;}
 const button=$('submitOrder');button.disabled=true;button.textContent='Submitting…';
-let attachmentUrl='';
-const file=$('video').files[0];
+let attachmentUrl='',photoUrl='';
+const photoFile=$('photo').files[0],videoFile=$('video').files[0];
+async function uploadPrivateMedia(file,kind,maxBytes,allowedTypes){
+ if(!file)return '';
+ if(file.size>maxBytes)throw new Error(kind+' must be '+(maxBytes/1024/1024)+' MB or smaller.');
+ if(!allowedTypes.includes(file.type))throw new Error('Upload a supported '+kind.toLowerCase()+' file type.');
+ const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)||'bin';
+ const path=user.id+'/'+Date.now()+'-'+kind.toLowerCase()+'-'+crypto.randomUUID()+'.'+ext;
+ const {error}=await db.storage.from('player-media').upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw new Error(kind+' upload unavailable: '+error.message);
+ return 'storage://player-media/'+path;
+}
 try{
- if(file){
-  if(file.size>100*1024*1024)throw new Error('The video must be 100 MB or smaller.');
-  if(!['video/mp4','video/quicktime','video/webm'].includes(file.type))throw new Error('Upload an MP4, MOV, or WebM video.');
-  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)||'mp4';
-  const path=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;
-  const {error:uploadError}=await db.storage.from('player-media').upload(path,file,{upsert:false,contentType:file.type});
-  if(uploadError)throw new Error('Video upload unavailable: '+uploadError.message+'. The project owner may need to apply the player-media storage setup in supabase/player-media-setup.sql.');
-  attachmentUrl='storage://player-media/'+path;
- }
+ photoUrl=await uploadPrivateMedia(photoFile,'Photo',10*1024*1024,['image/jpeg','image/png','image/webp']);
+ attachmentUrl=await uploadPrivateMedia(videoFile,'Video',100*1024*1024,['video/mp4','video/quicktime','video/webm']);
  const total=valid.reduce((n,x)=>n+x.price*x.qty,0);
- const lines=['Order items: '+valid.map(x=>x.name+' x '+x.qty+' ($'+(x.price*x.qty).toFixed(2)+')').join('; '),'Order total: $'+total.toFixed(2),'Player name: '+$('playerName').value.trim(),'Graduating class: '+year,'School: '+$('school').value.trim(),'Primary Position: '+$('position').value,'Secondary Position: '+$('secondaryPosition').value,'State: '+$('state').value,'Height: '+$('height').value.trim(),'AAU team: '+$('aau').value.trim(),'Instagram: '+$('instagram').value.trim(),'Preferred payment method: '+$('paymentMethod').value,'Contact email: '+$('contactEmail').value.trim(),'Instructions: '+$('instructions').value.trim(),'Video attachment: '+(attachmentUrl||'None')].join('\n');
+ const lines=['Order items: '+valid.map(x=>x.name+' x '+x.qty+' ($'+(x.price*x.qty).toFixed(2)+')').join('; '),'Order total: $'+total.toFixed(2),'Player name: '+$('playerName').value.trim(),'Graduating class: '+year,'School: '+$('school').value.trim(),'Primary Position: '+$('position').value,'Secondary Position: '+$('secondaryPosition').value,'State: '+$('state').value,'Height: '+$('height').value.trim(),'AAU team: '+$('aau').value.trim(),'Instagram: '+$('instagram').value.trim(),'Preferred payment method: '+$('paymentMethod').value,'Contact email: '+$('contactEmail').value.trim(),'Instructions: '+$('instructions').value.trim(),'Uploaded photo URL: '+(photoUrl||'None'),'Video attachment: '+(attachmentUrl||'None')].join('\n');
  const {error}=await db.from('submissions').insert({user_id:user.id,submission_type:'exposure_request',title:'Exposure order — '+$('playerName').value.trim(),message:lines,attachment_url:attachmentUrl||null});
  if(error)throw error;
  sessionStorage.removeItem('dmvExposureCart');form.reset();show('Your order details were submitted. Send payment using your selected method. Your post will be created after payment is received.','good');summary.textContent='Order received. Your selected services have been cleared from the cart.';
