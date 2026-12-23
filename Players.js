@@ -174,10 +174,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "J’Lon Lyons",
     "classYear": "2027",
-    "height": "",
+    "height": "6'3"",
     "weight": "",
-    "position": "",
+    "position": "PG",
     "school": "Grace Brethren Christian",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because J’Lon Lyons appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -185,10 +186,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Brandon Woodard",
     "classYear": "2027",
-    "height": "",
+    "height": "6'8"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "Bishop McNamara",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Brandon Woodard appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -196,10 +198,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Terence Jones III",
     "classYear": "2027",
-    "height": "",
+    "height": "5'11"",
     "weight": "",
-    "position": "",
+    "position": "PG",
     "school": "St. Frances Academy",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Terence Jones III appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -207,10 +210,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Ian Condon",
     "classYear": "2027",
-    "height": "",
+    "height": "6'7"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "Sidwell Friends School",
+    "state": "District of Columbia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Ian Condon appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -251,10 +255,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jymin Veney",
     "classYear": "2027",
-    "height": "",
+    "height": "6'3"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "St. John’s College High School",
+    "state": "District of Columbia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jymin Veney appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -262,10 +267,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jared Jeffers",
     "classYear": "2027",
-    "height": "",
+    "height": "6'9"",
     "weight": "",
-    "position": "",
+    "position": "C",
     "school": "DeMatha Catholic",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jared Jeffers appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -284,10 +290,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Kirby Duran",
     "classYear": "2027",
-    "height": "",
+    "height": "6'1"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "Bishop McNamara",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Kirby Duran appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -295,10 +302,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Daniel Abass",
     "classYear": "2027",
-    "height": "",
+    "height": "6'7"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "DeMatha Catholic",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Daniel Abass appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -339,10 +347,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jordan Taylor",
     "classYear": "2027",
-    "height": "",
+    "height": "6'5"",
     "weight": "",
-    "position": "",
+    "position": "SF",
     "school": "St. John’s College High School",
+    "state": "District of Columbia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jordan Taylor appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -724,10 +733,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Isaiah Carter",
     "classYear": "2028",
-    "height": "",
+    "height": "6'7"",
     "weight": "",
-    "position": "",
+    "position": "SF",
     "school": "The St. James (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Isaiah Carter appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -735,10 +745,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Chacho Womack",
     "classYear": "2028",
-    "height": "",
+    "height": "6'4"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "Petersburg High School (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Chacho Womack appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -746,10 +757,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Damien Robinson",
     "classYear": "2028",
-    "height": "",
+    "height": "6'2"",
     "weight": "",
-    "position": "",
+    "position": "PG",
     "school": "St. Paul VI Catholic (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Damien Robinson appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -757,10 +769,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Nash Avery",
     "classYear": "2028",
-    "height": "",
+    "height": "6'8"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "Archbishop Spalding (MD)",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Nash Avery appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -768,10 +781,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Ephriam Moore",
     "classYear": "2028",
-    "height": "",
+    "height": "6'9"",
     "weight": "",
-    "position": "",
+    "position": "C",
     "school": "Oak Hill Academy (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Ephriam Moore appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -779,10 +793,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jaleel Smith",
     "classYear": "2028",
-    "height": "",
+    "height": "6'1"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "Oak Hill Academy (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jaleel Smith appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1274,10 +1289,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Alex Alexander",
     "classYear": "2029",
-    "height": "",
+    "height": "6'10"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "Gillion Academy (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Alex Alexander appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1285,10 +1301,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "King Bacot",
     "classYear": "2029",
-    "height": "",
+    "height": "6'3"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "Petersburg High School (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because King Bacot appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1296,10 +1313,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Damari Smith",
     "classYear": "2029",
-    "height": "",
+    "height": "6'0"",
     "weight": "",
-    "position": "",
+    "position": "PG",
     "school": "St. Christopher’s School (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Damari Smith appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1406,10 +1424,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Harlem Nuñez",
     "classYear": "2029",
-    "height": "",
+    "height": "6'8"",
     "weight": "",
-    "position": "",
+    "position": "SF",
     "school": "The St. James (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Harlem Nuñez appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1417,10 +1436,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Brayden Ragland",
     "classYear": "2029",
-    "height": "",
+    "height": "6'6"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "Highland School (VA)",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Brayden Ragland appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1813,10 +1833,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jayden Nunez",
     "classYear": "2030",
-    "height": "",
+    "height": "6'7"",
     "weight": "",
-    "position": "",
+    "position": "PF",
     "school": "DeMatha Catholic",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jayden Nunez appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1824,10 +1845,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Titus Coleman",
     "classYear": "2030",
-    "height": "",
+    "height": "6'5"",
     "weight": "",
-    "position": "",
+    "position": "SF",
     "school": "Bishop Ireton",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Titus Coleman appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1835,10 +1857,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "DJ Walker",
     "classYear": "2030",
-    "height": "",
+    "height": "6'3"",
     "weight": "",
-    "position": "",
+    "position": "SF",
     "school": "McDonogh",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because DJ Walker appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1846,10 +1869,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Chase Oliver",
     "classYear": "2030",
-    "height": "",
+    "height": "6'2"",
     "weight": "",
-    "position": "",
+    "position": "PG",
     "school": "St. Frances Academy",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Chase Oliver appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1857,10 +1881,11 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "KJ Worsley",
     "classYear": "2030",
-    "height": "",
+    "height": "6'1"",
     "weight": "",
-    "position": "",
+    "position": "SG",
     "school": "Archbishop Spalding",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because KJ Worsley appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
