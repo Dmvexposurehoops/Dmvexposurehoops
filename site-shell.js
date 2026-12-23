@@ -68,6 +68,27 @@
     :root[data-de-theme="light"] .profile-avatar,:root[data-de-theme="light"] .player-card-avatar{border-color:#f47721!important}
     :root[data-de-theme="light"] .site-search-results{background:#fff!important;border-color:#f2a36b!important}
     :root[data-de-theme="light"] .site-search-result{color:#252525!important}
+
+    :root[data-de-theme="light"] .guide-btn,
+    :root[data-de-theme="light"] .guide-button,
+    :root[data-de-theme="light"] .site-guide-button,
+    :root[data-de-theme="light"] #guide-btn,
+    :root[data-de-theme="light"] #guide-button,
+    :root[data-de-theme="light"] #site-guide,
+    :root[data-de-theme="light"] [data-guide],
+    :root[data-de-theme="light"] [aria-label*="guide" i],
+    :root[data-de-theme="light"] [title*="guide" i]{
+      background:#f47721!important;background-color:#f47721!important;background-image:none!important;color:#fff!important;border:1px solid #f47721!important; -webkit-text-stroke:0!important;text-shadow:none!important
+    }
+    :root[data-de-theme="light"] .guide-btn *,
+    :root[data-de-theme="light"] .guide-button *,
+    :root[data-de-theme="light"] .site-guide-button *,
+    :root[data-de-theme="light"] #guide-btn *,
+    :root[data-de-theme="light"] #guide-button *,
+    :root[data-de-theme="light"] #site-guide *,
+    :root[data-de-theme="light"] [data-guide] *,
+    :root[data-de-theme="light"] [aria-label*="guide" i] *,
+    :root[data-de-theme="light"] [title*="guide" i]{color:#fff!important}
   `;
   document.head.appendChild(style);
   const oldHeader = document.querySelector("body > header");
