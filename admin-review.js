@@ -71,6 +71,8 @@
  }
  async function approveProfileEdit(s){
   if(!s.profile_id)throw new Error('This profile update is missing its linked profile. Please investigate before approving.');
+  const {data:current,error:currentError}=await db.from('profiles').select('photo_url,highlight_url').eq('id',s.profile_id).eq('owner_id',s.user_id).single();
+  if(currentError)throw currentError;
   const patch={
    name:field(s.message,'Name'),
    class_year:field(s.message,'Class')||null,
@@ -81,8 +83,8 @@
    weight:field(s.message,'Weight')||null,
    aau_team:field(s.message,'AAU team')||null,
    bio:field(s.message,'Bio')||null,
-   highlight_url:field(s.message,'Highlight URL')||null,
-   photo_url:field(s.message,'Photo URL')||null,
+   highlight_url:field(s.message,'Uploaded video URL')||field(s.message,'Highlight URL')||current.highlight_url,
+   photo_url:field(s.message,'Uploaded photo URL')||field(s.message,'Photo URL')||current.photo_url,
    instagram_url:field(s.message,'Instagram URL')||null,
    tiktok_url:field(s.message,'TikTok URL')||null,
    youtube_url:field(s.message,'YouTube URL')||null,
