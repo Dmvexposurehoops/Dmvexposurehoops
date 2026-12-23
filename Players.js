@@ -443,6 +443,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "Clinton Grace Christian",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Isaiah Carpenter appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -718,6 +719,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "St. Christopher’s School",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Brady Burnette appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1485,6 +1487,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "Landon School (MD)",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Yusuf Zaid appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -1508,6 +1511,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "Bishop McNamara (MD)",
+    "state": "Maryland",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Toby Echebi appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -2035,6 +2039,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "S3 Academy",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Baye Dame Keita appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
@@ -2058,6 +2063,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "weight": "",
     "position": "",
     "school": "St. Christopher's",
+    "state": "Virginia",
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Elex Churchwell appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
