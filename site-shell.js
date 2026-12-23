@@ -40,6 +40,34 @@
     .de-menu-panel a:hover,.de-theme-toggle:hover{background:rgba(255,116,23,.14)!important;color:var(--de-orange,#ff7417)!important}
     .de-menu-divider{height:1px!important;background:var(--de-line,#343941)!important;margin:6px 4px!important}
     @media(max-width:600px){.de-site-header{min-height:72px!important;padding:11px 12px!important;flex-wrap:nowrap!important;gap:12px!important}.de-brand{flex:0 0 auto!important;font-size:clamp(15px,3.8vw,18px)!important;letter-spacing:-.06em!important}.site-global-search{flex:1 1 100px!important;width:clamp(90px,28vw,150px)!important;max-width:150px!important;min-width:0!important;margin:0 auto!important}.site-global-search input{min-height:38px!important;padding:7px 8px!important;font-size:11px!important}.de-menu-wrap{flex:0 0 42px!important;margin-left:0!important}.de-menu-button{width:42px!important;height:42px!important}}
+  
+    /* Complete light palette: white surfaces, orange accents, no dark panels. */
+    :root[data-de-theme="light"]{--de-bg:#ffffff;--de-panel:#ffffff;--de-panel-2:#ffffff;--de-line:#f2a36b;--de-text:#242424;--de-muted:#555;--de-orange:#f47721;--de-orange-soft:#ff9a50;color-scheme:light}
+    :root[data-de-theme="light"] body,:root[data-de-theme="light"] body:before{background:#fff!important;background-image:none!important;color:#252525!important}
+    :root[data-de-theme="light"] body *{background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+    :root[data-de-theme="light"] header.de-site-header{background:#fff!important;border-bottom:2px solid #f47721!important}
+    :root[data-de-theme="light"] .de-brand,:root[data-de-theme="light"] .de-menu-button{color:#222!important}
+    :root[data-de-theme="light"] .de-brand span{color:#f47721!important}
+    :root[data-de-theme="light"] .de-menu-panel{background:#fff!important;border:1px solid #f47721!important}
+    :root[data-de-theme="light"] .de-menu-panel a,:root[data-de-theme="light"] .de-theme-toggle{color:#242424!important}
+    :root[data-de-theme="light"] .de-menu-panel a:hover,:root[data-de-theme="light"] .de-theme-toggle:hover{background:#fff1e6!important}
+    :root[data-de-theme="light"] h1,:root[data-de-theme="light"] h2,:root[data-de-theme="light"] h3,:root[data-de-theme="light"] h4,:root[data-de-theme="light"] strong,:root[data-de-theme="light"] b,:root[data-de-theme="light"] .name,:root[data-de-theme="light"] .player-name{color:#252525!important;-webkit-text-stroke:.35px #111;text-shadow:0 0 .35px #111}
+    :root[data-de-theme="light"] p,:root[data-de-theme="light"] li,:root[data-de-theme="light"] label,:root[data-de-theme="light"] span,:root[data-de-theme="light"] .school,:root[data-de-theme="light"] .subtitle{color:#555}
+    :root[data-de-theme="light"] a,:root[data-de-theme="light"] .eyebrow,:root[data-de-theme="light"] .accent,:root[data-de-theme="light"] .number,:root[data-de-theme="light"] .rank,:root[data-de-theme="light"] .class-label,:root[data-de-theme="light"] .position{color:#e96812!important}
+    :root[data-de-theme="light"] .hero,:root[data-de-theme="light"] .home-hero,:root[data-de-theme="light"] .cta,:root[data-de-theme="light"] .home-cta,:root[data-de-theme="light"] .home-feature,:root[data-de-theme="light"] .home-player-card,:root[data-de-theme="light"] .home-feed-card,:root[data-de-theme="light"] .fact-card,:root[data-de-theme="light"] .faq-item,:root[data-de-theme="light"] .card,:root[data-de-theme="light"] .service,:root[data-de-theme="light"] .player-card,:root[data-de-theme="light"] .article-card,:root[data-de-theme="light"] .ranking,:root[data-de-theme="light"] .player,:root[data-de-theme="light"] .watchlist,:root[data-de-theme="light"] .frame-wrap,:root[data-de-theme="light"] .instagram-strip,:root[data-de-theme="light"] .modal-content{background:#fff!important;background-image:none!important;border:1px solid #f2a36b!important;color:#252525!important}
+    :root[data-de-theme="light"] .hero h1,:root[data-de-theme="light"] .home-hero h1,:root[data-de-theme="light"] .home-feature h3,:root[data-de-theme="light"] .home-player-body h3{color:#252525!important}
+    :root[data-de-theme="light"] .hero p,:root[data-de-theme="light"] .home-hero-copy p{color:#555!important}
+    :root[data-de-theme="light"] .hero-buttons a,:root[data-de-theme="light"] .button,:root[data-de-theme="light"] .btn,:root[data-de-theme="light"] .button-link,:root[data-de-theme="light"] .home-actions a,:root[data-de-theme="light"] button[type="submit"]{background:#f47721!important;background-image:none!important;color:#fff!important;border:1px solid #f47721!important}
+    :root[data-de-theme="light"] .hero-buttons .secondary,:root[data-de-theme="light"] .home-secondary,:root[data-de-theme="light"] .button.secondary{background:#fff!important;color:#e96812!important;border:1px solid #f47721!important}
+    :root[data-de-theme="light"] input,:root[data-de-theme="light"] select,:root[data-de-theme="light"] textarea,:root[data-de-theme="light"] .search{background:#fff!important;color:#252525!important;border:1px solid #e5a06d!important}
+    :root[data-de-theme="light"] footer{background:#fff!important;color:#555!important;border-top:2px solid #f2a36b!important}
+    :root[data-de-theme="light"] .home-player-top,:root[data-de-theme="light"] .card-banner,:root[data-de-theme="light"] .art-label{background:#fff!important;color:#e96812!important;border:1px solid #f2a36b!important}
+    :root[data-de-theme="light"] .home-player-initial,:root[data-de-theme="light"] .initials{background:#f47721!important;color:#fff!important;-webkit-text-stroke:0!important}
+    :root[data-de-theme="light"] .court-ring{background:#fff!important;border-color:#f47721!important}
+    :root[data-de-theme="light"] .court-ball{background:#f47721!important}
+    :root[data-de-theme="light"] .profile-avatar,:root[data-de-theme="light"] .player-card-avatar{border-color:#f47721!important}
+    :root[data-de-theme="light"] .site-search-results{background:#fff!important;border-color:#f2a36b!important}
+    :root[data-de-theme="light"] .site-search-result{color:#252525!important}
   `;
   document.head.appendChild(style);
   const oldHeader = document.querySelector("body > header");
