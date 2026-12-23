@@ -9,6 +9,8 @@
     const stateFilter = document.getElementById("stateFilter");
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
+    const compareBar=document.getElementById("compareBar"),compareCount=document.getElementById("compareCount"),compareButton=document.getElementById("compareButton"),clearCompare=document.getElementById("clearCompare"),compareResult=document.getElementById("compareResult");
+    const selected=new Set();
     if (!grid || !search || !classFilter || !schoolFilter || !positionFilter || !stateFilter || !count || !empty) return;
 
     const records = (Array.isArray(window.players) ? window.players : []).filter(function (p) {
@@ -154,14 +156,23 @@
         claim.className = "claim-profile-link";
         claim.textContent = "Claim Profile";
         claim.href = "player.html?name=" + encodeURIComponent(p.name) + "&classYear=" + encodeURIComponent(p.classYear || "") + "&school=" + encodeURIComponent(p.school || "") + "&claim=1";
-        card.append(link, claim);
+        const pick=document.createElement("label");pick.className="compare-pick";
+        const check=document.createElement("input");check.type="checkbox";check.checked=selected.has(p.name);
+        check.addEventListener("change",function(){if(check.checked){if(selected.size>=3){check.checked=false;window.alert("Compare up to three players at a time.");return;}selected.add(p.name);}else selected.delete(p.name);updateCompare();});
+        pick.append(check,document.createTextNode("Compare"));
+        card.append(link, claim, pick);
         grid.append(card);
       });
     }
     [search].forEach(function (el) { el.addEventListener("input", render); });
     [classFilter, schoolFilter, positionFilter, stateFilter].forEach(function (el) { el.addEventListener("change", render); });
+    function updateCompare(){if(!compareBar)return;compareBar.hidden=selected.size===0;compareCount.textContent=selected.size+" selected";compareResult.hidden=true;compareResult.replaceChildren();}
+    function showComparison(){const chosen=records.filter(p=>selected.has(p.name));if(!chosen.length)return;compareResult.hidden=false;compareResult.replaceChildren();const title=document.createElement("h3");title.textContent="Player comparison";const table=document.createElement("table");const fields=[["Class","classYear"],["School","school"],["Height","height"],["Position","position"],["Secondary position","secondaryPosition"],["AAU team","aauTeam"]];const head=document.createElement("tr");head.append(document.createElement("th"));chosen.forEach(p=>{const th=document.createElement("th");th.textContent=p.name;head.append(th);});table.append(head);fields.forEach(([label,key])=>{const row=document.createElement("tr"),th=document.createElement("th");th.textContent=label;row.append(th);chosen.forEach(p=>{const td=document.createElement("td");td.textContent=p[key]||p[key==="secondaryPosition"?"secondary_position":key]||"—";row.append(td);});table.append(row);});compareResult.append(title,table);compareResult.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    if(compareButton)compareButton.addEventListener("click",showComparison);
+    if(clearCompare)clearCompare.addEventListener("click",function(){selected.clear();updateCompare();render();});
     refreshFilters();
     render();
+    updateCompare();
     if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
       const client = window.supabase.createClient(window.DMV_SUPABASE_URL, window.DMV_SUPABASE_PUBLISHABLE_KEY);
       client.from("profiles")
