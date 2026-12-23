@@ -170,7 +170,7 @@ Do you want to be next? DM us “work” to get started!!`
     bio: `Morgan Nwosu is a 6'8", 215-pound Class of 2029 big man at Forest Park High School in Woodbridge, Virginia. He brings a strong presence around the basket, with the ability to finish inside and convert opportunities in the paint.
 
 Nwosu also makes an impact on the defensive end as a good shot blocker, using his size and timing to challenge opponents around the rim. On the glass, he contributes as a rebounder and helps his team compete for possessions on both ends of the floor.`
-  },,
+  },
   {
     "name": "J’Lon Lyons",
     "classYear": "2027",
