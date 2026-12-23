@@ -75,6 +75,7 @@
   const video=s.attachment_url||field(s.message,'Video attachment');
   if(photo&&photo.startsWith('storage://player-media/'))entries.push({label:'Player photo',path:photo.slice('storage://player-media/'.length),kind:'image'});
   if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight clip 1',path:video.slice('storage://player-media/'.length),kind:'video'});
+  const submittedHighlight=field(s.message,'Uploaded video URL');if(submittedHighlight&&submittedHighlight.startsWith('https://'))entries.push({label:'New profile highlight',url:submittedHighlight,kind:'video'});
   for(let i=1;i<=5;i++){const clip=field(s.message,'Video clip '+i+' URL');if(clip&&clip.startsWith('storage://player-media/')){const path=clip.slice('storage://player-media/'.length);if(!entries.some(x=>x.path===path))entries.push({label:'Highlight clip '+i,path,kind:'video'});}}
   for(const entry of entries){
    const wrap=document.createElement('div');wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #343940;border-radius:10px';
@@ -159,8 +160,12 @@
  }
  async function approveProfileEdit(s){
   if(!s.profile_id)throw new Error('This profile update is missing its linked profile. Please investigate before approving.');
-  const {data:current,error:currentError}=await db.from('profiles').select('photo_url,highlight_url').eq('id',s.profile_id).eq('owner_id',s.user_id).single();
+  const {data:current,error:currentError}=await db.from('profiles').select('photo_url,highlight_url,highlight_urls').eq('id',s.profile_id).eq('owner_id',s.user_id).single();
   if(currentError)throw currentError;
+  const submittedHighlight=field(s.message,'Uploaded video URL')||field(s.message,'Highlight URL');
+  const previousHighlights=Array.isArray(current.highlight_urls)?current.highlight_urls.filter(x=>typeof x==='string'&&x.trim()):[];
+  if(!previousHighlights.length&&current.highlight_url)previousHighlights.push(current.highlight_url);
+  const allHighlights=submittedHighlight&&!previousHighlights.includes(submittedHighlight)?[...previousHighlights,submittedHighlight]:previousHighlights;
   const patch={
    name:field(s.message,'Name'),
    class_year:field(s.message,'Class')||null,
@@ -171,7 +176,8 @@
    weight:field(s.message,'Weight')||null,
    aau_team:field(s.message,'AAU team')||null,
    bio:field(s.message,'Bio')||null,
-   highlight_url:field(s.message,'Uploaded video URL')||field(s.message,'Highlight URL')||current.highlight_url,
+   highlight_urls:allHighlights,
+   highlight_url:current.highlight_url||allHighlights[0]||null,
    photo_url:field(s.message,'Uploaded photo URL')||field(s.message,'Photo URL')||current.photo_url,
    instagram_url:field(s.message,'Instagram URL')||null,
    tiktok_url:field(s.message,'TikTok URL')||null,
