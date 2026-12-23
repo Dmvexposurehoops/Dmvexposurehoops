@@ -17,7 +17,15 @@
       return p && typeof p.name === "string" && p.name.trim();
     }).slice();
 
-    function shuffleRecords() {\n      for (let i = records.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [records[i], records[j]] = [records[j], records[i]];\n      }\n    }\n    shuffleRecords();\n\n    function normalize(value) {
+    function shuffleRecords() {
+      for (let i = records.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [records[i], records[j]] = [records[j], records[i]];
+      }
+    }
+    shuffleRecords();
+
+    function normalize(value) {
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     }
     function samePlayer(a, b) {
@@ -178,7 +186,6 @@
       client.from("profiles")
         .select("name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url")
         .eq("status", "approved")
-        .order("name", { ascending: true })
         .then(function (result) {
           if (result.error) {
             console.warn("Approved player profiles could not be loaded:", result.error.message);
