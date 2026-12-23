@@ -17,13 +17,14 @@
   setValue('editBio',p.bio);setValue('editHighlight',p.highlight_url);setValue('editPhoto',p.photo_url);setValue('editInstagramUrl',p.instagram_url);setValue('editTiktokUrl',p.tiktok_url);setValue('editYoutubeUrl',p.youtube_url);setValue('editXUrl',p.x_url);
  }
  async function loadOwnedProfile(userId){
-  const box=$('linkedProfile'),form=$('editProfileForm');
+  const box=$('linkedProfile'),form=$('editProfileForm'),newProfileSection=$('newProfileSection');
   box.textContent='Checking for a claimed profile…';form.hidden=true;ownedProfile=null;
+  if(newProfileSection)newProfileSection.hidden=false;
   const {data,error}=await client.from('profiles').select('id,name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,status').eq('owner_id',userId).eq('status','approved').order('created_at',{ascending:false}).limit(1);
   if(error){box.textContent='Unable to load your claimed profile: '+error.message;return;}
   if(!data||!data.length){box.textContent='No claimed player profile is connected to this account yet. You can submit a new profile above or claim an existing profile from its player page.';return;}
   ownedProfile=data[0];
-  const newProfileSection=$('newProfileSection');if(newProfileSection)newProfileSection.hidden=true;
+  if(newProfileSection)newProfileSection.hidden=true;
   box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Approved';
   fillEditForm(ownedProfile);form.hidden=false;
  }
