@@ -18,7 +18,7 @@
    await navigator.serviceWorker.ready;
    say(notificationStatus,'Notifications enabled on this device. Keep this admin review page open to receive alerts for new requests.','good');
    enableNotificationsBtn.textContent='Notifications enabled';enableNotificationsBtn.disabled=true;
-   if(knownPendingIds===null)await seedPendingBaseline();
+   if(knownPendingIds===null){const {data:{session}}=await db.auth.getSession();if(session)await seedPendingBaseline();}
   }catch(err){say(notificationStatus,'Could not enable notifications: '+err.message,'error');}
  }
  async function seedPendingBaseline(){
@@ -161,7 +161,9 @@
   const {data:isAdmin,error:adminError}=await db.rpc('is_dmv_admin');
   if(adminError)throw adminError;
   if(!isAdmin){await db.auth.signOut();authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');throw new Error('This account is not authorized as an administrator yet. Add its user ID to public.admin_users in Supabase SQL Editor.');}
-  authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';await load();
+  authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';
+  if(!notificationRegistration&&'Notification' in window&&Notification.permission==='granted'&&'serviceWorker' in navigator){try{notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');await navigator.serviceWorker.ready;}catch(e){console.warn('Notification service worker unavailable',e);}}
+  await load();
   if(notificationTimer)clearInterval(notificationTimer);notificationTimer=setInterval(checkForNewRequests,20000);
  }
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say(global,'Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(global,error.message,'error');return;}try{await enter();global.classList.add('hidden');}catch(err){say(global,err.message,'error');}});
