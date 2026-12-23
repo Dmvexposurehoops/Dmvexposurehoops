@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0c">
-<meta name="description" content="Create a DMVExposureHoops account to submit and manage player profile requests.">
+<meta name="description" content="Create and manage your DMVExposureHoops player account.">
 <link rel="stylesheet" href="site.css"><title>Player Account | DMVExposureHoops</title>
 <style>
 .account-wrap{max-width:760px;margin:30px auto}.account-card{padding:clamp(20px,4vw,34px);border:1px solid #30343a;border-radius:16px;background:#15171a}.account-card h1{margin-top:0}.account-form{display:grid;gap:13px}.account-form label{display:grid;gap:7px;color:#c6cbd2;font-size:13px;font-weight:750}.account-form input,.account-form textarea,.account-form select{width:100%;box-sizing:border-box}.account-form textarea{min-height:110px;resize:vertical}.account-actions{display:flex;flex-wrap:wrap;gap:10px}.account-actions button{min-height:44px;padding:11px 16px;border-radius:9px;border:1px solid #ff7417;background:#ff7417;color:#17110c;font:800 14px inherit;cursor:pointer}.account-actions button.secondary{background:transparent;color:#f5f5f5;border-color:#50555d}.account-message{padding:12px 14px;border:1px solid #444;border-radius:9px;margin:14px 0;color:#ddd;white-space:pre-wrap}.account-message[hidden]{display:none}.account-message.success{border-color:#27734f;color:#a8e7c6}.account-message.error{border-color:#914747;color:#ffc1c1}.account-status{padding:15px;border:1px solid #353a41;border-radius:10px;margin:16px 0}.account-status strong{color:#ff974e}.account-section{margin-top:20px;padding-top:18px;border-top:1px solid #30343a}.account-section[hidden]{display:none}.small-note{font-size:13px;color:#a8adb5;line-height:1.55}.account-form button:disabled{opacity:.55;cursor:not-allowed}
@@ -13,7 +13,7 @@
 <section class="account-card">
 <span class="eyebrow">DMVExposureHoops member area</span>
 <h1>Player account</h1>
-<p class="small-note">Create an account to submit a new player profile or request a profile update. Submissions are reviewed before publication. A feature or profile does not guarantee recruiting interest, offers or scholarships.</p>
+<p class="small-note">Sign in to manage your player profile or submit a player profile for review. Submissions are reviewed before publication. A feature or profile does not guarantee recruiting interest, offers or scholarships.</p>
 <div id="accountMessage" class="account-message" role="status" hidden></div>
 <div id="authPanel">
 <form id="authForm" class="account-form">
@@ -67,23 +67,6 @@
 <div class="account-actions"><button type="submit" id="saveProfileChanges">Request profile changes</button></div>
 <p class="small-note">Changes are sent to DMVExposureHoops for review. Your public profile will not change until approved.</p>
 </form>
-</div>
-<div class="account-section" id="exposure-request">
-<h2>Request exposure</h2>
-<form id="exposureForm" class="account-form">
-<label>Service
-<select id="exposureService" required>
-<option value="">Choose a service</option>
-<option>Exposure Post — $5</option><option>Player Writeup — $5</option><option>Statline Post — $5</option><option>Player Graphic — $5</option><option>Highlight Feature — $5</option><option>Photo Feature — $5</option><option>Player Feature Bundle — $7</option><option>Complete Exposure Bundle — $10</option><option>Custom Order — quote</option><option>Premium Athlete — $19.99/month inquiry</option>
-</select></label>
-<label>Request details<textarea id="exposureDetails" maxlength="1800" placeholder="Tell us what you want included. Do not add private contact information." required></textarea></label>
-<div class="account-actions"><button type="submit" id="submitExposure">Submit exposure request</button></div>
-<p class="small-note">Submitting a request does not take payment or guarantee publication. We'll review the details and confirm availability and price before any payment.</p>
-</form>
-</div>
-<div class="account-section">
-<h2>Your submissions</h2>
-<div id="submissionList" class="small-note">Loading your submissions…</div>
 </div>
 </div>
 </section>
