@@ -9,6 +9,9 @@ This folder contains the Supabase schema and optional storage setup for player a
 4. Add the verified owner user ID to `public.admin_users` from the SQL editor. Do not add admin access through the public website.
 5. The website uses only the Supabase publishable key. Keep service-role keys and other private secrets out of GitHub, website JavaScript, and chat.
 
+## Player social links
+To enable Instagram, TikTok, YouTube, and X links on approved player profiles, the project owner should run `player-social-links.sql` in Supabase SQL Editor. Player submissions and profile edits include these fields; they appear publicly only after admin approval.
+
 ## Private player video uploads
 To enable optional video uploads in the exposure request form:
 1. The project owner should run `player-media-setup.sql` in Supabase SQL Editor.
