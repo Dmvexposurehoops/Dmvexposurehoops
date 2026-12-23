@@ -127,68 +127,48 @@
 (function(){
 'use strict';
 const catalog={
-'exposure-post':{name:'Exposure Post',price:5,type:'one-time',priceId:'price_1UpdCYGpQCeLRM9PL4FMtzKa'},
-'player-writeup':{name:'Player Writeup',price:5,type:'one-time',priceId:'price_1UpdawGpQCeLRM9PxTmLjxV5'},
-'statline-post':{name:'Statline Post',price:5,type:'one-time',priceId:'price_1UpdbgGpQCeLRM9Pq2tUAiO8'},
-'player-graphic':{name:'Player Graphic',price:5,type:'one-time',priceId:'price_1UpdcEGpQCeLRM9Po3kiqmyb'},
-'highlight-feature':{name:'Highlight Feature',price:5,type:'one-time',priceId:'price_1Upe9QGpQCeLRM9PBSrTZ4jb'},
-'writeup-highlights':{name:'Writeup + Highlights',price:7,type:'one-time',priceId:'price_1Upe6bGpQCeLRM9PaNMMG0pp'},
-'graphic-highlights':{name:'Graphic + Highlights',price:7,type:'one-time',priceId:'price_1Upe74GpQCeLRM9P4QzjD5WH'},
-'graphic-writeup-highlights':{name:'Graphic + Writeup + Highlights',price:10,type:'one-time',priceId:'price_1Upe7zGpQCeLRM9Pn5EqxyaG'},
-'premium-athlete':{name:'Premium Athlete',price:19.99,type:'recurring',priceId:'price_1Upe9QGpQCeLRM9PBSrTZ4jb'}
+'exposure-post':{name:'Exposure Post',price:5,type:'one-time'},
+'player-writeup':{name:'Player Writeup',price:5,type:'one-time'},
+'statline-post':{name:'Statline Post',price:5,type:'one-time'},
+'player-graphic':{name:'Player Graphic',price:5,type:'one-time'},
+'highlight-feature':{name:'Highlight Feature',price:5,type:'one-time'},
+'writeup-highlights':{name:'Writeup + Highlights',price:7,type:'one-time'},
+'graphic-highlights':{name:'Graphic + Highlights',price:7,type:'one-time'},
+'graphic-writeup-highlights':{name:'Graphic + Writeup + Highlights',price:10,type:'one-time'}
 };
-const cart=new Map();
-const money=n=>'$'+Number(n).toFixed(2);
-const launcher=document.getElementById('cart-launcher');
-const backdrop=document.getElementById('cart-backdrop');
-const panel=document.getElementById('cart-panel');
-if(!launcher||!backdrop||!panel){console.error('DMVExposureHoops cart markup is missing.');return;}
-const open=()=>{panel.classList.add('open');backdrop.classList.add('open');};
-const close=()=>{panel.classList.remove('open');backdrop.classList.remove('open');};
-launcher.addEventListener('click',open);
-backdrop.addEventListener('click',close);
-panel.querySelector('.cart-close').addEventListener('click',close);
+const cart=new Map(),money=n=>'$'+Number(n).toFixed(2);
+const launcher=document.getElementById('cart-launcher'),backdrop=document.getElementById('cart-backdrop'),panel=document.getElementById('cart-panel');
+if(!launcher||!backdrop||!panel)return;
+const open=()=>{panel.classList.add('open');backdrop.classList.add('open');},close=()=>{panel.classList.remove('open');backdrop.classList.remove('open');};
+launcher.addEventListener('click',open);backdrop.addEventListener('click',close);panel.querySelector('.cart-close').addEventListener('click',close);
 function render(){
  const items=[...cart.entries()];
- launcher.querySelector('.cart-count').textContent=items.reduce((s,[,v])=>s+v.qty,0);
+ launcher.querySelector('.cart-count').textContent=items.reduce((sum,[,v])=>sum+v.qty,0);
  const area=panel.querySelector('.cart-items'),summary=panel.querySelector('.cart-summary');
  if(!items.length){area.textContent='Your cart is empty.';summary.innerHTML='';return;}
  area.innerHTML='';
  items.forEach(([id,item])=>{
   const row=document.createElement('div');row.className='cart-line';
   const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
-  title.textContent=item.name;meta.textContent=item.type==='recurring'?money(item.price)+'/month':money(item.price)+' each';info.append(title,meta);
+  title.textContent=item.name;meta.textContent=money(item.price)+' each';info.append(title,meta);
   const actions=document.createElement('div');actions.className='cart-line-actions';
-  if(item.type==='one-time'){
-   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.addEventListener('click',()=>{item.qty--;if(item.qty<1)cart.delete(id);render();});
-   const qty=document.createElement('span');qty.textContent=item.qty;
-   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.addEventListener('click',()=>{item.qty++;render();});
-   actions.append(minus,qty,plus);
-  }
-  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render();});actions.append(remove);
-  row.append(info,actions);area.append(row);
+  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.addEventListener('click',()=>{item.qty--;if(item.qty<1)cart.delete(id);render();});
+  const qty=document.createElement('span');qty.textContent=item.qty;
+  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.addEventListener('click',()=>{item.qty++;render();});
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render();});
+  actions.append(minus,qty,plus,remove);row.append(info,actions);area.append(row);
  });
  const total=items.reduce((sum,[,v])=>sum+v.price*v.qty,0);
  summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Request this order</button><p>No payment is collected on this page. Payment instructions will be provided after the order is reviewed.</p>';
- const checkout=summary.querySelector('.checkout-button');
- checkout.addEventListener('click',()=>{
-  const lines=[...cart.values()].map(v=>v.name+' x '+v.qty+' — '+money(v.price*v.qty));
-  window.open('https://www.instagram.com/dmvexposurehoops/','_blank','noopener');
-  const note=document.createElement('p');note.className='checkout-error';note.textContent='Instagram opened. Send this order summary: '+lines.join('; ')+' — Total '+money(total)+'.';summary.append(note);
+ summary.querySelector('.checkout-button').addEventListener('click',()=>{
+  const lines=items.map(([,v])=>v.name+' x '+v.qty+' — '+money(v.price*v.qty));
+  const note=document.createElement('p');note.className='checkout-error';note.setAttribute('role','status');
+  note.textContent='Order summary: '+lines.join('; ')+' — Total '+money(total)+'. Instagram will open so you can send this request.';
+  summary.append(note);window.open('https://www.instagram.com/dmvexposurehoops/','_blank','noopener');
  });
-
 }
-window.dmvAddToCart=function(id){
- const item=catalog[id];
- if(!item){console.error('Unknown exposure service:',id);return;}
- const old=cart.get(id);
- if(old){if(old.type==='one-time')old.qty++;}
- else cart.set(id,{...item,qty:1});
- render();open();
-};
-document.querySelectorAll('button.add-to-cart[data-service]').forEach(button=>{
- button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();window.dmvAddToCart(button.dataset.service);});
-});
+window.dmvAddToCart=id=>{const item=catalog[id];if(!item)return;const old=cart.get(id);if(old)old.qty++;else cart.set(id,{...item,qty:1});render();open();};
+document.addEventListener('click',event=>{const button=event.target.closest('.add-to-cart');if(!button)return;event.preventDefault();event.stopPropagation();window.dmvAddToCart(button.dataset.service);},true);
 render();
 })();
 </script>
@@ -205,9 +185,9 @@ items.forEach(([id,item])=>{const row=document.createElement('div');row.classNam
 if(item.type==='one-time'){const minus=document.createElement('button');minus.textContent='−';minus.addEventListener('click',()=>{item.qty--;if(item.qty<1)cart.delete(id);render()});const qty=document.createElement('span');qty.textContent=item.qty;const plus=document.createElement('button');plus.textContent='+';plus.addEventListener('click',()=>{item.qty++;render()});actions.append(minus,qty,plus)}
 const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render()});actions.append(remove);row.append(info,actions);area.append(row)});
 const one=items.reduce((s,[,v])=>s+(v.type==='one-time'?v.price*v.qty:0),0),monthly=items.reduce((s,[,v])=>s+(v.type==='recurring'?v.price:0),0);
-summary.innerHTML='<p>One-time subtotal: '+money(one)+'</p><p>Monthly recurring: '+money(monthly)+'/month</p><p>Due at first checkout: '+money(one+monthly)+'</p><button type="button" class="cart-checkout checkout-button">Continue to secure checkout</button><p>You'll review and complete payment on Stripe. Premium Athlete renews monthly until cancelled.</p>';
+summary.innerHTML='<p>One-time subtotal: '+money(one)+'</p><p>Monthly recurring: '+money(monthly)+'/month</p><p>Due at first checkout: '+money(one+monthly)+'</p><button type="button" class="cart-checkout checkout-button">Continue to secure checkout</button><p>No payment is collected on this page. Payment instructions will be provided after the order is reviewed.</p>';
 const checkout=summary.querySelector('.checkout-button');
-checkout.addEventListener('click',async()=>{if(!items.length)return;checkout.disabled=true;checkout.textContent='Connecting to Stripe…';const prior=summary.querySelector('.checkout-error');if(prior)prior.remove();try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({items:items.map(([,v])=>({priceId:v.priceId,quantity:v.qty}))})});const result=await response.json().catch(()=>({}));if(!response.ok||!result.url)throw new Error(result.error||'Checkout is not ready yet. Please try again later.');window.location.assign(result.url)}catch(error){const p=document.createElement('p');p.className='checkout-error';p.setAttribute('role','alert');p.textContent=error.message||'Could not connect to checkout. Please try again.';summary.append(p);checkout.disabled=false;checkout.textContent='Try checkout again';}});
+checkout.addEventListener('click',async()=>{if(!items.length)return;checkout.disabled=true;checkout.textContent='Preparing order request…';const prior=summary.querySelector('.checkout-error');if(prior)prior.remove();try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({items:items.map(([,v])=>({priceId:v.priceId,quantity:v.qty}))})});const result=await response.json().catch(()=>({}));if(!response.ok||!result.url)throw new Error(result.error||'Checkout is not ready yet. Please try again later.');window.location.assign(result.url)}catch(error){const p=document.createElement('p');p.className='checkout-error';p.setAttribute('role','alert');p.textContent=error.message||'Could not connect to checkout. Please try again.';summary.append(p);checkout.disabled=false;checkout.textContent='Try checkout again';}});
 }
 document.addEventListener('click',event=>{const b=event.target.closest('.add-to-cart');if(!b)return;event.preventDefault();event.stopPropagation();const id=b.dataset.service,item=catalog[id];if(!item){console.error('Unknown exposure service:',id);return}const old=cart.get(id);if(old){if(old.type==='one-time')old.qty++}else cart.set(id,{...item,qty:1});render();open();},true);render();})();
 </script>
