@@ -24,7 +24,9 @@
     subscription=await notificationRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushApplicationServerKey});
     existingPushSubscription=subscription;
    }
-   const {data:saveData,error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:subscription.toJSON()}});
+   const {data:{session:pushSession}}=await db.auth.getSession();
+   if(!pushSession?.access_token)throw new Error('Your admin session expired. Sign in again, then enable notifications.');
+   const {data:saveData,error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:subscription.toJSON()},headers:{Authorization:'Bearer '+pushSession.access_token}});
    if(saveError)throw saveError;
    if(saveData&&saveData.error)throw new Error(saveData.error);
    backgroundPushEnabled=true;
@@ -194,7 +196,8 @@
     await navigator.serviceWorker.ready;
     existingPushSubscription=await notificationRegistration.pushManager.getSubscription();
     backgroundPushEnabled=false;
-    const {data:keyData,error:keyError}=await db.functions.invoke('admin-push',{body:{action:'public-key'}});
+    const {data:{session:keySession}}=await db.auth.getSession();
+    const {data:keyData,error:keyError}=keySession?.access_token?await db.functions.invoke('admin-push',{body:{action:'public-key'},headers:{Authorization:'Bearer '+keySession.access_token}}):{data:null,error:new Error('Admin session expired. Please sign in again.')};
     if(!keyError&&keyData&&keyData.publicKey){
      const base64=keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/');
      const padded=base64+'='.repeat((4-base64.length%4)%4);
