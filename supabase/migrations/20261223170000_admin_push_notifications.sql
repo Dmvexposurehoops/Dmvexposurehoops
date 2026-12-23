@@ -76,7 +76,7 @@ begin
   return NEW;
 end;
 $$;
-revoke all on function public.notify_dmv_admin_push() from public, anon, authenticated;
+revoke execute on function public.notify_dmv_admin_push() from PUBLIC;\nrevoke execute on function public.notify_dmv_admin_push() from anon;\nrevoke execute on function public.notify_dmv_admin_push() from authenticated;
 drop trigger if exists dmv_admin_push_on_insert on public.submissions;
 drop trigger if exists dmv_admin_push_on_update on public.submissions;
 create trigger dmv_admin_push_on_insert
