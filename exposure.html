@@ -46,6 +46,25 @@
 .exposure-cta{margin-top:48px}
 @media(max-width:760px){.exposure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-card{grid-template-columns:1fr}.exposure-steps{grid-template-columns:1fr}}
 @media(max-width:500px){.exposure-grid{grid-template-columns:1fr}.exposure-heading{align-items:flex-start;flex-direction:column}.exposure-card{min-height:210px}}
+
+.cart-launcher{position:fixed;right:18px;bottom:18px;z-index:1000;border:0;border-radius:999px;padding:13px 18px;background:#ff7417;color:#17110c;font-weight:950;box-shadow:0 8px 30px #0008;cursor:pointer}
+.cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:7px;border-radius:50%;background:#17110c;color:#fff;font-size:12px}
+.cart-panel{position:fixed;inset:0 0 0 auto;width:min(430px,100%);z-index:1001;background:#101215;border-left:1px solid #343940;box-shadow:-18px 0 60px #0009;padding:22px;overflow:auto;transform:translateX(105%);transition:transform .22s ease}
+.cart-panel.open{transform:translateX(0)}
+.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+.cart-backdrop.open{opacity:1;pointer-events:auto}
+.cart-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.cart-close,.cart-line-actions button{border:1px solid #454b54;background:#1b1e22;color:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid #30343a}
+.cart-line strong{display:block;color:#fff}.cart-line small{display:block;color:#a8adb5;margin-top:4px}
+.cart-line-actions{display:flex;align-items:center;gap:7px}.cart-remove{font-size:12px!important;color:#ff9a52!important}
+.cart-summary{margin-top:22px;padding:16px;border:1px solid #343940;border-radius:13px;background:#171a1e}
+.cart-total-row{display:flex;justify-content:space-between;gap:10px;margin:8px 0;color:#c5c9cf}.cart-total-row strong{color:#fff}
+.cart-checkout{width:100%;margin-top:15px;border:0;border-radius:10px;padding:13px;background:#ff7417;color:#17110c;font-weight:950;cursor:not-allowed;opacity:.65}
+.cart-status{margin-top:12px;color:#a8adb5;font-size:12px;line-height:1.55}.cart-empty{padding:28px 10px;text-align:center;color:#a8adb5}
+.add-cart-button{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:10px 13px;border:1px solid rgba(255,116,23,.55);border-radius:9px;color:#ff9a52;background:transparent;font-size:13px;font-weight:850;cursor:pointer}
+.add-cart-button:hover{background:rgba(255,116,23,.12);border-color:#ff7417}
+
 </style>
 </head>
 <body>
@@ -124,5 +143,76 @@
 <script src="SearchIndex.js?v=20261222-exposure-refresh"></script>
 <script src="site-search.js?v=20261222-exposure-refresh"></script>
 <script src="site-shell.js?v=20261222-exposure-refresh"></script>
+
+<script>
+(function(){
+ const catalog={
+  'exposure-post':{name:'Exposure Post',price:5,type:'one-time'},
+  'player-writeup':{name:'Player Writeup',price:5,type:'one-time'},
+  'statline-post':{name:'Statline Post',price:5,type:'one-time'},
+  'player-graphic':{name:'Player Graphic',price:5,type:'one-time'},
+  'highlight-feature':{name:'Highlight Feature',price:5,type:'one-time'},
+  'photo-feature':{name:'Photo Feature',price:5,type:'one-time'},
+  'player-feature-bundle':{name:'Player Feature Bundle',price:7,type:'one-time'},
+  'complete-exposure-bundle':{name:'Complete Exposure Bundle',price:10,type:'one-time'},
+  'premium-athlete':{name:'Premium Athlete',price:19.99,type:'recurring'}
+ };
+ const cart=new Map();
+ const money=n=>'
+</html>+n.toFixed(2);
+ const launcher=document.createElement('button');
+ launcher.className='cart-launcher';launcher.type='button';
+ launcher.innerHTML='Cart <span class="cart-count">0</span>';
+ const backdrop=document.createElement('div');backdrop.className='cart-backdrop';
+ const panel=document.createElement('aside');panel.className='cart-panel';
+ panel.setAttribute('aria-label','Shopping cart');
+ panel.innerHTML='<div class="cart-top"><div><span class="eyebrow">Your order</span><h2 style="margin:5px 0 0">Shopping cart</h2></div><button type="button" class="cart-close">Close</button></div><div class="cart-items"></div><div class="cart-summary"></div>';
+ document.body.append(backdrop,panel,launcher);
+ const open=()=>{panel.classList.add('open');backdrop.classList.add('open')};
+ const close=()=>{panel.classList.remove('open');backdrop.classList.remove('open')};
+ launcher.addEventListener('click',open);backdrop.addEventListener('click',close);
+ panel.querySelector('.cart-close').addEventListener('click',close);
+ function render(){
+  const items=[...cart.entries()];
+  launcher.querySelector('.cart-count').textContent=items.reduce((s,[,v])=>s+v.qty,0);
+  const area=panel.querySelector('.cart-items'),summary=panel.querySelector('.cart-summary');
+  if(!items.length){area.innerHTML='<div class="cart-empty">Your cart is empty.<br>Choose a service or membership to get started.</div>';summary.innerHTML='';return}
+  area.innerHTML='';
+  items.forEach(([id,item])=>{
+   const row=document.createElement('div');row.className='cart-line';
+   const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
+   title.textContent=item.name;meta.textContent=(item.type==='recurring'?money(item.price)+'/month':money(item.price)+' each')+' · '+(item.type==='recurring'?'Recurring':'One-time');info.append(title,meta);
+   const actions=document.createElement('div');actions.className='cart-line-actions';
+   if(item.type==='one-time'){
+    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease quantity');
+    minus.addEventListener('click',()=>{item.qty--;if(item.qty<1)cart.delete(id);render()});
+    const qty=document.createElement('span');qty.textContent=item.qty;qty.style.color='#fff';
+    const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase quantity');plus.addEventListener('click',()=>{item.qty++;render()});
+    actions.append(minus,qty,plus);
+   }else{const qty=document.createElement('span');qty.textContent='1';qty.style.color='#fff';actions.append(qty)}
+   const remove=document.createElement('button');remove.type='button';remove.className='cart-remove';remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render()});
+   actions.append(remove);row.append(info,actions);area.append(row);
+  });
+  const oneTime=items.reduce((s,[,v])=>s+(v.type==='one-time'?v.price*v.qty:0),0);
+  const monthly=items.reduce((s,[,v])=>s+(v.type==='recurring'?v.price:0),0);
+  summary.innerHTML='<div class="cart-total-row"><span>One-time subtotal</span><strong>'+money(oneTime)+'</strong></div><div class="cart-total-row"><span>Monthly recurring</span><strong>'+money(monthly)+'/month</strong></div><div class="cart-total-row" style="border-top:1px solid #343940;padding-top:12px"><span>Due at first checkout*</span><strong>'+money(oneTime+monthly)+'</strong></div><button class="cart-checkout" type="button" disabled>Checkout setup in progress</button><p class="cart-status">*The first monthly membership payment is included in the initial checkout. Future renewals are charged monthly. Secure checkout is not enabled yet; this cart will not take payments.</p>';
+ }
+ document.querySelectorAll('.exposure-order-link').forEach(link=>{
+  const id=new URL(link.href,location.href).searchParams.get('service');
+  if(!catalog[id])return;
+  const item=catalog[id],button=document.createElement('button');
+  button.type='button';button.className='add-cart-button';
+  button.textContent='Add to Cart · '+(item.type==='recurring'?money(item.price)+'/mo':money(item.price));
+  button.addEventListener('click',()=>{
+   const existing=cart.get(id);
+   if(existing){if(existing.type==='one-time')existing.qty++}
+   else cart.set(id,{...item,qty:1});
+   render();open();
+  });
+  link.replaceWith(button);
+ });
+ render();
+})();
+</script>
 </body>
 </html>
