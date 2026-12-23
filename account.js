@@ -125,7 +125,7 @@
    const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Instagram URL',$('editInstagramUrl').value.trim()],['TikTok URL',$('editTiktokUrl').value.trim()],['YouTube URL',$('editYoutubeUrl').value.trim()],['X URL',$('editXUrl').value.trim()]];
    if(photoUrl)fields.push(['Uploaded photo URL',photoUrl]);
    if(videoUrl)fields.push(['Uploaded video URL',videoUrl]);
-   const details=fields.map(([k,v])=>k+': '+v).join('\\n');
+   const details=fields.map(([k,v])=>k+': '+v).join('\n');
    const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
    if(error)throw new Error('Your profile update could not be submitted: '+error.message);
    $('editPhotoFile').value='';$('editVideoFile').value='';
