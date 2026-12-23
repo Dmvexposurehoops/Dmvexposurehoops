@@ -89,7 +89,7 @@
    }catch(err){loading.textContent='File unavailable: '+err.message;}
   }
  }
- function render(rows,target=list){
+ function render(rows,target=list,readOnly=false){
   target.innerHTML='';
   if(!rows.length){const empty=document.createElement('div');empty.className='panel';empty.textContent='No pending submissions. You are all caught up.';target.append(empty);return;}
   rows.forEach(s=>{
@@ -98,13 +98,17 @@
    const meta=document.createElement('div');meta.className='meta';meta.textContent=(isClaim(s)?'PROFILE CLAIM':'SUBMISSION')+' · '+new Date(s.created_at).toLocaleString()+' · Account '+s.user_id;
    const body=document.createElement('pre');body.textContent=s.message||'No details provided.';
    addPrivateMedia(card,s);
-   const actions=document.createElement('div');actions.className='actions';
-   const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
-   const reject=document.createElement('button');reject.className='reject';reject.textContent='Reject';
-   let paymentButton=null;if(s.submission_type==='exposure_request'){paymentButton=document.createElement('button');paymentButton.className='secondary';paymentButton.textContent=(s.message||'').includes('Payment status: confirmed by admin')?'Payment confirmed':'Mark payment confirmed';paymentButton.disabled=paymentButton.textContent==='Payment confirmed';paymentButton.addEventListener('click',async()=>{if(!window.confirm('Confirm that the payment was independently verified by the account owner/guardian?'))return;paymentButton.disabled=true;try{const updated=(s.message||'')+'\\nPayment status: confirmed by admin on '+new Date().toISOString();const {error}=await db.from('submissions').update({message:updated}).eq('id',s.id);if(error)throw error;s.message=updated;paymentButton.textContent='Payment confirmed';say($('reviewStatus'),'Payment confirmation recorded. You can now approve the order request.','good');}catch(err){paymentButton.disabled=false;say($('reviewStatus'),'Could not record payment confirmation: '+err.message,'error');}});}
-   approve.addEventListener('click',()=>review(s,'approved',approve,reject));
-   reject.addEventListener('click',()=>review(s,'rejected',approve,reject));
-   if(paymentButton)actions.append(paymentButton);actions.append(approve,reject);card.append(heading,meta,body,actions);target.append(card);
+   card.append(heading,meta,body);
+   if(!readOnly){
+    const actions=document.createElement('div');actions.className='actions';
+    const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
+    const reject=document.createElement('button');reject.className='reject';reject.textContent='Reject';
+    let paymentButton=null;if(s.submission_type==='exposure_request'){paymentButton=document.createElement('button');paymentButton.className='secondary';paymentButton.textContent=(s.message||'').includes('Payment status: confirmed by admin')?'Payment confirmed':'Mark payment confirmed';paymentButton.disabled=paymentButton.textContent==='Payment confirmed';paymentButton.addEventListener('click',async()=>{if(!window.confirm('Confirm that the payment was independently verified by the account owner/guardian?'))return;paymentButton.disabled=true;try{const updated=(s.message||'')+'\\nPayment status: confirmed by admin on '+new Date().toISOString();const {error}=await db.from('submissions').update({message:updated}).eq('id',s.id);if(error)throw error;s.message=updated;paymentButton.textContent='Payment confirmed';say($('reviewStatus'),'Payment confirmation recorded. You can now approve the order request.','good');}catch(err){paymentButton.disabled=false;say($('reviewStatus'),'Could not record payment confirmation: '+err.message,'error');}});}
+    approve.addEventListener('click',()=>review(s,'approved',approve,reject));
+    reject.addEventListener('click',()=>review(s,'rejected',approve,reject));
+    if(paymentButton)actions.append(paymentButton);actions.append(approve,reject);card.append(actions);
+   }
+   target.append(card);
   });
  }
  async function approveClaim(s){
@@ -195,7 +199,7 @@
   const target=$('approvedOrders');target.classList.remove('hidden');target.textContent='Loading approved exposure orders…';
   const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,attachment_url,created_at,reviewed_at').eq('status','approved').eq('submission_type','exposure_request').order('reviewed_at',{ascending:false}).limit(200);
   if(error){target.textContent='Unable to load approved orders: '+error.message;return;}
-  render(data||[],target);
+  render(data||[],target,true);
   const note=document.createElement('p');note.className='meta';note.textContent=(data||[]).length+' approved exposure order(s) · files remain in private storage until removed by an administrator.';target.prepend(note);
  }
  $('loadApprovedOrdersBtn')?.addEventListener('click',loadApprovedOrders);
