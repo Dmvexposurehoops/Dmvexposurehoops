@@ -29,6 +29,8 @@
 <h2>Submit a player profile</h2>
 <form id="profileForm" class="account-form">
 <label>Player name<input id="playerName" maxlength="100" required></label>
+<label>Player photo <span class="small-note">(required · JPG, PNG or WebP · max 5 MB)</span><input id="playerPhoto" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<div id="photoPreview" class="small-note" aria-live="polite"></div>
 <label>Graduating class<input id="classYear" inputmode="numeric" placeholder="Example: 2029" maxlength="4"></label>
 <label>School<input id="school" maxlength="120"></label>
 <label>Primary Position
@@ -79,6 +81,6 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="account.js?v=20261223-submit-to-edit-flow"></script>
+<script src="account.js?v=20261223-required-player-photo"></script>
 <script src="site-shell.js?v=20261222-account"></script>
 </body></html>
