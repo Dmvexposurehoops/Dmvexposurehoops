@@ -25,8 +25,6 @@
 .exposure-price{margin-top:auto;display:flex;align-items:baseline;gap:6px;font-size:28px;font-weight:950;color:#fff;letter-spacing:-.04em}
 .exposure-price small{font-size:12px;color:#a8adb5;font-weight:650;letter-spacing:0}
 .exposure-note{margin-top:16px;padding:14px 16px;border:1px solid #343940;border-radius:12px;color:#b8bdc5;background:#121518;font-size:13px}
-.exposure-bundle{min-height:275px}
-.exposure-bundle .exposure-price{font-size:30px}
 .exposure-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .exposure-step{padding:19px;border:1px solid #30343a;border-radius:14px;background:#141619}
 .exposure-step .step-number{display:grid;place-items:center;width:32px;height:32px;margin-bottom:13px;border-radius:9px;background:#ff7417;color:#17110c;font-weight:950}
@@ -61,7 +59,7 @@
 <section class="hero exposure-hero">
 <span class="eyebrow">DMV basketball · Player promotion</span>
 <h1>PUT YOUR GAME<br><span>IN THE SPOTLIGHT.</span></h1>
-<p>Choose an individual service, bundle deal, or monthly watchlist placement. DMVExposureHoops gives DMV athletes more ways to share their basketball journey.</p>
+<p>Choose an individual exposure service or monthly watchlist placement. DMVExposureHoops gives DMV athletes more ways to share their basketball journey.</p>
 <div class="hero-buttons"><a class="button" href="#services">Explore services ↓</a><a class="button secondary" href="#packages">View packages ↗</a></div>
 </section>
 
@@ -83,21 +81,10 @@
 </div>
 </section>
 
-<section class="exposure-section" id="packages">
-<div class="exposure-heading"><div><span class="eyebrow">Multi-service packages</span><h2>Exposure packages</h2><p>Choose a complete package with multiple player features.</p></div></div>
-<div class="exposure-grid">
-<article class="exposure-card exposure-bundle"><span class="eyebrow">Bundle deal</span><h3>Writeup + Highlights</h3><p>Player writeup paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="writeup-highlights">Add to Cart ↗</button></article>
-<article class="exposure-card exposure-bundle"><span class="eyebrow">Bundle deal</span><h3>Graphic + Highlights</h3><p>A custom player graphic paired with your highlight footage or video link.</p><div class="exposure-price">$7</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-highlights">Add to Cart ↗</button></article>
-<article class="exposure-card exposure-bundle"><span class="eyebrow">Best value</span><h3>Complete Exposure Bundle</h3><p>Player graphic, detailed writeup and highlight feature combined in one package.</p><div class="exposure-price">$10</div><button class="exposure-order-link add-to-cart" type="button" data-service="graphic-writeup-highlights">Add to Cart ↗</button></article>
-</div>
-</section>
-
-
-
 <section class="exposure-section">
 <div class="exposure-heading"><div><span class="eyebrow">Simple process</span><h2>How to order</h2><p>Submit your player details, send payment, and we will create your post after payment is received.</p></div></div>
 <div class="exposure-steps">
-<article class="exposure-step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select an individual feature or one-time exposure package.</p></article>
+<article class="exposure-step"><div class="step-number">01</div><h3>Choose your service</h3><p>Select an individual exposure service or monthly watchlist.</p></article>
 <article class="exposure-step"><div class="step-number">02</div><h3>Add to your cart</h3><p>Complete your player details, Instagram, preferred payment method and optional highlight upload in the order form.</p></article>
 <article class="exposure-step"><div class="step-number">03</div><h3>Confirm and publish</h3><p>Send payment using your selected method. We create your feature after payment is received.</p></article>
 </div>
@@ -134,9 +121,6 @@ const catalog={
 'statline-post':{name:'Statline Post',price:5,type:'one-time'},
 'player-graphic':{name:'Player Graphic',price:5,type:'one-time'},
 'highlight-feature':{name:'Highlight Feature',price:5,type:'one-time'},
-'writeup-highlights':{name:'Writeup + Highlights',price:7,type:'one-time'},
-'graphic-highlights':{name:'Graphic + Highlights',price:7,type:'one-time'},
-'graphic-writeup-highlights':{name:'Complete Exposure Bundle',price:10,type:'one-time'},
 'watchlist-month':{name:'Monthly Watchlist',price:2,type:'one-time'}
 };
 const cart=new Map(),money=n=>'$'+Number(n).toFixed(2);
