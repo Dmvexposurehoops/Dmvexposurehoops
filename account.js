@@ -14,7 +14,7 @@
  function fillEditForm(p){
   setValue('editName',p.name);setValue('editClassYear',p.class_year);setValue('editSchool',p.school);
   setValue('editPosition',p.position);setValue('editSecondaryPosition',p.secondary_position);setValue('editHeight',p.height);setValue('editWeight',p.weight);setValue('editAauTeam',p.aau_team);
-  setValue('editBio',p.bio);setValue('editHighlight',p.highlight_url);setValue('editPhoto',p.photo_url);
+  setValue('editBio',p.bio);setValue('editHighlight',p.highlight_url);setValue('editPhoto',p.photo_url);setValue('editInstagramUrl',p.instagram_url);setValue('editTiktokUrl',p.tiktok_url);setValue('editYoutubeUrl',p.youtube_url);setValue('editXUrl',p.x_url);
  }
  async function loadOwnedProfile(userId){
   const box=$('linkedProfile'),form=$('editProfileForm');
@@ -50,7 +50,7 @@
   e.preventDefault();hide();const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');await refresh();return;}
   const name=$('playerName').value.trim(),year=$('classYear').value.trim();
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class, such as 2029.','error');return;}
-  const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Secondary Position: '+$('secondaryPosition').value.trim(),'Height: '+$('height').value.trim(),'Weight: '+$('weight').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
+  const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Secondary Position: '+$('secondaryPosition').value.trim(),'Height: '+$('height').value.trim(),'Weight: '+$('weight').value.trim(),'Instagram URL: '+$('instagramUrl').value.trim(),'TikTok URL: '+$('tiktokUrl').value.trim(),'YouTube URL: '+$('youtubeUrl').value.trim(),'X URL: '+$('xUrl').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
   const button=$('submitProfileButton');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details});
   button.disabled=false;if(error){show('Your request could not be submitted: '+error.message,'error');return;}
@@ -62,7 +62,7 @@
   const name=$('editName').value.trim(),year=$('editClassYear').value.trim();
   if(!name){show('Player name is required.','error');return;}
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
-  const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Highlight URL',$('editHighlight').value.trim()],['Photo URL',$('editPhoto').value.trim()]];
+  const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Highlight URL',$('editHighlight').value.trim()],['Photo URL',$('editPhoto').value.trim()],['Instagram URL',$('editInstagramUrl').value.trim()],['TikTok URL',$('editTiktokUrl').value.trim()],['YouTube URL',$('editYoutubeUrl').value.trim()],['X URL',$('editXUrl').value.trim()]];
   const details=fields.map(([k,v])=>k+': '+v).join('\n');
   const button=$('saveProfileChanges');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
