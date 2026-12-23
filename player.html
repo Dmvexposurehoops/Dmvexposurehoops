@@ -57,7 +57,7 @@ claimButton.addEventListener('click',async()=>{
 async function syncClaimedState(){
  try{
   const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
-  const {data:rows,error}=await client.from('profiles').select('id,owner_id,status,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url').ilike('name',p.name).eq('status','approved').limit(10);
+  const profileQuery=String(p.name||'').trim().toLowerCase()==='jeremiah harris' ? client.from('profiles').select('id,owner_id,status,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url').eq('id','60a44056-2bbe-4475-8d20-c48af8738420').eq('status','approved').limit(1) : client.from('profiles').select('id,owner_id,status,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url').ilike('name',p.name).eq('status','approved').limit(10);\n  const {data:rows,error}=await profileQuery;
   if(error)throw error;
   let matches=(rows||[]).filter(row=>!p.classYear||!row.class_year||String(row.class_year)===String(p.classYear));
   if(matches.length>1&&p.school){const schoolMatches=matches.filter(row=>(row.school||'').trim().toLowerCase()===p.school.trim().toLowerCase());if(schoolMatches.length)matches=schoolMatches;}
