@@ -165,6 +165,7 @@ Do you want to be next? DM us “work” to get started!!`
     weight: "215 lbs",
     position: "PF",
     school: "Forest Park High School",
+    state: "Virginia",
     aauTeam: "",
     highlightLink: "",
     bio: `Morgan Nwosu is a 6'8", 215-pound Class of 2029 big man at Forest Park High School in Woodbridge, Virginia. He brings a strong presence around the basket, with the ability to finish inside and convert opportunities in the paint.
