@@ -188,8 +188,9 @@
  async function approveExposureRequest(s){
   const orderItems=field(s.message,'Order items');
   if(orderItems.includes('Monthly Watchlist')){
-   const playerName=field(s.message,'Player name'),classYear=field(s.message,'Graduating class'),monthKey=field(s.message,'Watchlist month key'),monthLabel=field(s.message,'Watchlist month'),height=field(s.message,'Height'),school=field(s.message,'School'),position=field(s.message,'Primary Position'),secondaryPosition=field(s.message,'Secondary Position');
-   if(!playerName||!/^20\d{2}$/.test(classYear)||!monthKey||monthKey==='None'||!monthLabel||monthLabel==='None')throw new Error('The watchlist order is missing the player, class year, or selected month.');
+   const playerName=field(s.message,'Player name'),classYear=field(s.message,'Graduating class'),height=field(s.message,'Height'),school=field(s.message,'School'),position=field(s.message,'Primary Position'),secondaryPosition=field(s.message,'Secondary Position');
+   if(!playerName||!/^20\\d{2}$/.test(classYear))throw new Error('The watchlist order is missing the player name or graduating class.');
+   const now=new Date(),monthKey=now.toLocaleString('en-US',{month:'long'}).toLowerCase()+'-'+now.getFullYear(),monthLabel=now.toLocaleString('en-US',{month:'long',year:'numeric'});
    const {data:matches,error:lookupError}=await db.from('profiles').select('id').ilike('name',playerName).eq('class_year',classYear).limit(10);
    if(lookupError)throw lookupError;
    if(matches.length>1)throw new Error('More than one player profile matches this name and class. Resolve the duplicate before approving the watchlist placement.');
