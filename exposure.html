@@ -159,12 +159,10 @@ function render(){
   actions.append(minus,qty,plus,remove);row.append(info,actions);area.append(row);
  });
  const total=items.reduce((sum,[,v])=>sum+v.price*v.qty,0);
- summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Request this order</button><p>No payment is collected on this page. Payment instructions will be provided after the order is reviewed.</p>';
+ summary.innerHTML='<p>Order subtotal: '+money(total)+'</p><button type="button" class="cart-checkout checkout-button" style="cursor:pointer;opacity:1">Continue to order details</button><p>No payment is collected on this page. Payment instructions will be provided after the order is reviewed.</p>';
  summary.querySelector('.checkout-button').addEventListener('click',()=>{
-  const lines=items.map(([,v])=>v.name+' x '+v.qty+' — '+money(v.price*v.qty));
-  const note=document.createElement('p');note.className='checkout-error';note.setAttribute('role','status');
-  note.textContent='Order summary: '+lines.join('; ')+' — Total '+money(total)+'. Instagram will open so you can send this request.';
-  summary.append(note);window.open('https://www.instagram.com/dmvexposurehoops/','_blank','noopener');
+  sessionStorage.setItem('dmvExposureCart',JSON.stringify(items.map(([id,v])=>({id,qty:v.qty}))));
+  window.location.href='submit-order.html';
  });
 }
 window.dmvAddToCart=id=>{const item=catalog[id];if(!item)return;const old=cart.get(id);if(old)old.qty++;else cart.set(id,{...item,qty:1});render();open();};
