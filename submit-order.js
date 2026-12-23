@@ -7,6 +7,9 @@ const catalog={
  'statline-post':['Statline Post',5],
  'player-graphic':['Player Graphic',5],
  'highlight-feature':['Highlight Feature',5],
+ 'writeup-highlights-post':['Writeup + Highlights Post',7],
+ 'graphic-highlights-post':['Graphic + Highlights Post',7],
+ 'graphic-writeup-highlights-post':['Graphic + Writeup + Highlights Post',10],
  'watchlist-month':['Monthly Watchlist',2]
 };
 function show(msg,type){status.hidden=false;status.className='order-status '+(type||'');status.textContent=msg;}
