@@ -14,7 +14,7 @@
  function fillEditForm(p){
   setValue('editName',p.name);setValue('editClassYear',p.class_year);setValue('editSchool',p.school);
   setValue('editPosition',p.position);setValue('editSecondaryPosition',p.secondary_position);setValue('editHeight',p.height);setValue('editWeight',p.weight);setValue('editAauTeam',p.aau_team);
-  setValue('editBio',p.bio);setValue('editHighlight',p.highlight_url);setValue('editPhoto',p.photo_url);setValue('editInstagramUrl',p.instagram_url);setValue('editTiktokUrl',p.tiktok_url);setValue('editYoutubeUrl',p.youtube_url);setValue('editXUrl',p.x_url);
+  setValue('editBio',p.bio);setValue('editInstagramUrl',p.instagram_url);setValue('editTiktokUrl',p.tiktok_url);setValue('editYoutubeUrl',p.youtube_url);setValue('editXUrl',p.x_url);
  }
  async function loadOwnedProfile(userId){
   const box=$('linkedProfile'),form=$('editProfileForm'),newProfileSection=$('newProfileSection');
@@ -83,14 +83,38 @@
   e.preventDefault();hide();if(!ownedProfile){show('No claimed profile is connected to this account.','error');return;}
   const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');return;}
   const name=$('editName').value.trim(),year=$('editClassYear').value.trim();
+  const photoFile=$('editPhotoFile').files[0],videoFile=$('editVideoFile').files[0];
   if(!name){show('Player name is required.','error');return;}
-  if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
-  const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Highlight URL',$('editHighlight').value.trim()],['Photo URL',$('editPhoto').value.trim()],['Instagram URL',$('editInstagramUrl').value.trim()],['TikTok URL',$('editTiktokUrl').value.trim()],['YouTube URL',$('editYoutubeUrl').value.trim()],['X URL',$('editXUrl').value.trim()]];
-  const details=fields.map(([k,v])=>k+': '+v).join('\n');
+  if(year&&!/^20\\d{2}$/.test(year)){show('Enter a four-digit graduating class.','error');return;}
+  if(photoFile&&(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024)){show('Choose a JPG, PNG or WebP photo no larger than 5 MB.','error');return;}
+  if(videoFile&&(!['video/mp4','video/webm','video/quicktime'].includes(videoFile.type)||videoFile.size>50*1024*1024)){show('Choose an MP4, WebM or MOV video no larger than 50 MB. MP4 is recommended.','error');return;}
   const button=$('saveProfileChanges');button.disabled=true;
-  const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
-  button.disabled=false;if(error){show('Your profile update could not be submitted: '+error.message,'error');return;}
-  show('Your profile changes were sent for admin review. Your public profile will update after approval.','success');
+  let photoUrl='',videoUrl='';
+  try{
+   if(photoFile){
+    const ext=photoFile.type==='image/png'?'png':photoFile.type==='image/webp'?'webp':'jpg';
+    const path=user.id+'/'+ownedProfile.id+'/'+crypto.randomUUID()+'.'+ext;
+    const {error}=await client.storage.from('player-profile-photos').upload(path,photoFile,{contentType:photoFile.type,upsert:false});
+    if(error)throw new Error('Photo upload failed: '+error.message);
+    photoUrl=client.storage.from('player-profile-photos').getPublicUrl(path).data.publicUrl;
+   }
+   if(videoFile){
+    const ext=videoFile.type==='video/webm'?'webm':videoFile.type==='video/quicktime'?'mov':'mp4';
+    const path=user.id+'/'+ownedProfile.id+'/'+crypto.randomUUID()+'.'+ext;
+    const {error}=await client.storage.from('player-profile-videos').upload(path,videoFile,{contentType:videoFile.type,upsert:false});
+    if(error)throw new Error('Video upload failed: '+error.message);
+    videoUrl=client.storage.from('player-profile-videos').getPublicUrl(path).data.publicUrl;
+   }
+   const fields=[['Name',name],['Class',year],['School',$('editSchool').value.trim()],['Position',$('editPosition').value.trim()],['Secondary Position',$('editSecondaryPosition').value.trim()],['Height',$('editHeight').value.trim()],['Weight',$('editWeight').value.trim()],['AAU team',$('editAauTeam').value.trim()],['Bio',$('editBio').value.trim()],['Instagram URL',$('editInstagramUrl').value.trim()],['TikTok URL',$('editTiktokUrl').value.trim()],['YouTube URL',$('editYoutubeUrl').value.trim()],['X URL',$('editXUrl').value.trim()]];
+   if(photoUrl)fields.push(['Uploaded photo URL',photoUrl]);
+   if(videoUrl)fields.push(['Uploaded video URL',videoUrl]);
+   const details=fields.map(([k,v])=>k+': '+v).join('\\n');
+   const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
+   if(error)throw new Error('Your profile update could not be submitted: '+error.message);
+   $('editPhotoFile').value='';$('editVideoFile').value='';
+   show('Your profile changes and uploaded media were sent for review. Your public profile will update after approval.','success');
+  }catch(error){show(error.message||'Unable to submit your profile changes. Please try again.','error');}
+  finally{button.disabled=false;}
  });
 
  client.auth.onAuthStateChange(()=>{refresh().catch(()=>show('Unable to refresh your account. Please reload the page.','error'));});
