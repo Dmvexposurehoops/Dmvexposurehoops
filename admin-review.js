@@ -4,29 +4,48 @@
  const say=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')};
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){say(global,'Admin review is not configured.','error');return;}
  const db=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
- let notificationTimer=null,knownPendingIds=null,notificationRegistration=null,submissionChannel=null;
+ let notificationTimer=null,knownPendingIds=null,notificationRegistration=null,submissionChannel=null,backgroundPushEnabled=false;
  const notificationStatus=$('notificationStatus'),enableNotificationsBtn=$('enableNotificationsBtn');
  const notificationTypes=new Set(['new_profile','profile_edit','exposure_request','article','highlight']);
  async function enableNotifications(){
-  if(!('Notification' in window)||!('serviceWorker' in navigator)){
-   say(notificationStatus,'This browser does not support web notifications. Try opening the admin review page in Safari or Chrome.','error');return;
+  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
+   say(notificationStatus,'This browser does not support background push notifications. Open this page from the iPhone Home Screen web app in Safari.','error');return;
   }
   try{
+   const {data:{session}}=await db.auth.getSession();
+   if(!session){say(notificationStatus,'Sign in as the administrator before enabling push notifications.','error');return;}
    const permission=await Notification.requestPermission();
-   if(permission!=='granted'){say(notificationStatus,'Notifications were not allowed. You can enable them in this browser’s site settings.','error');return;}
+   if(permission!=='granted'){say(notificationStatus,'Notifications were not allowed. Enable them in iPhone Settings and try again.','error');return;}
    notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');
    await navigator.serviceWorker.ready;
-   say(notificationStatus,'Notifications enabled on this device. Keep this admin review page open to receive alerts for new requests.','good');
-   enableNotificationsBtn.textContent='Notifications enabled';enableNotificationsBtn.disabled=true;
-   if(knownPendingIds===null){const {data:{session}}=await db.auth.getSession();if(session)await seedPendingBaseline();}
-  }catch(err){say(notificationStatus,'Could not enable notifications: '+err.message,'error');}
+   const {data:keyData,error:keyError}=await db.functions.invoke('admin-push',{body:{action:'public-key'}});
+   if(keyError)throw keyError;
+   if(!keyData||!keyData.publicKey)throw new Error(keyData?.error||'The push server did not return its public key.');
+   let subscription=await notificationRegistration.pushManager.getSubscription();
+   if(!subscription){
+    const base64=keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/');
+    const padded=base64+'='.repeat((4-base64.length%4)%4);
+    const applicationServerKey=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
+    subscription=await notificationRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+   }
+   const {data:saveData,error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:subscription.toJSON()}});
+   if(saveError)throw saveError;
+   if(saveData&&saveData.error)throw new Error(saveData.error);
+   backgroundPushEnabled=true;
+   if(submissionChannel){await db.removeChannel(submissionChannel);submissionChannel=null;}
+   if(notificationTimer){clearInterval(notificationTimer);notificationTimer=null;}
+   say(notificationStatus,'Background push is enabled on this iPhone. New submissions can notify you even when this website is closed.','good');
+   enableNotificationsBtn.textContent='Background push enabled';enableNotificationsBtn.disabled=true;
+  }catch(err){
+   say(notificationStatus,'Could not enable background push: '+(err.message||String(err)),'error');
+  }
  }
  async function seedPendingBaseline(){
   const {data,error}=await db.from('submissions').select('id').eq('status','pending').limit(500);
   if(error)throw error;knownPendingIds=new Set((data||[]).map(x=>x.id));
  }
  function sendRequestNotification(item){
-  if(!notificationRegistration||Notification.permission!=='granted'||!item||!item.id||!notificationTypes.has(item.submission_type)||item.status!=='pending')return;
+  if(backgroundPushEnabled||!notificationRegistration||Notification.permission!=='granted'||!item||!item.id||!notificationTypes.has(item.submission_type)||item.status!=='pending')return;
   if(knownPendingIds===null)knownPendingIds=new Set();
   if(knownPendingIds.has(item.id))return;
   knownPendingIds.add(item.id);
@@ -43,7 +62,7 @@
    .subscribe(status=>{if(status==='SUBSCRIBED')checkForNewRequests();});
  }
  async function checkForNewRequests(){
-  if(!notificationRegistration||Notification.permission!=='granted')return;
+  if(backgroundPushEnabled||!notificationRegistration||Notification.permission!=='granted')return;
   const {data,error}=await db.from('submissions').select('id,title,submission_type,created_at').eq('status','pending').in('submission_type',Array.from(notificationTypes)).order('created_at',{ascending:false}).limit(100);
   if(error)return;
   if(knownPendingIds===null){knownPendingIds=new Set((data||[]).map(x=>x.id));return;}
