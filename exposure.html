@@ -108,7 +108,7 @@
 <p>For athletes who want consistent coverage throughout the month, not just a one-time feature.</p>
 <div class="premium-price">$19.99 <span>/ month</span></div>
 <button class="button add-to-cart" type="button" data-service="premium-athlete">Add Premium Athlete ↗</button>
-<p class="premium-disclaimer">Membership availability and start date will be confirmed before any payment. Recurring online checkout is not connected yet.</p>
+<p class="premium-disclaimer">Membership availability and start date will be confirmed before any payment. Recurring membership checkout is available through secure Stripe checkout.</p>
 </div>
 <div class="premium-perks">
 <h3>Your membership includes</h3>
@@ -147,16 +147,23 @@
 <script src="site-search.js?v=20261222-exposure-refresh"></script>
 <script src="site-shell.js?v=20261222-exposure-refresh"></script>
 
+
+<div class="cart-backdrop" id="cart-backdrop"></div>
+<aside class="cart-panel" id="cart-panel" aria-label="Shopping cart">
+  <div class="cart-top"><h2>Shopping cart</h2><button type="button" class="cart-close">Close</button></div>
+  <div class="cart-items"></div><div class="cart-summary"></div>
+</aside>
+<button class="cart-launcher" id="cart-launcher" type="button">Cart <span class="cart-count">0</span></button>
+
 <script>
 (function(){
 const SUPABASE_URL='https://ebbrnobtykevkmuoijfq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_kYxvvc7Zv4xueeAUEnk2Yg_USl-F_Ly';
 const catalog={'exposure-post':{name:'Exposure Post',price:5,type:'one-time',priceId:'price_1UpdCYGpQCeLRM9PL4FMtzKa'},'player-writeup':{name:'Player Writeup',price:5,type:'one-time',priceId:'price_1UpdawGpQCeLRM9PxTmLjxV5'},'statline-post':{name:'Statline Post',price:5,type:'one-time',priceId:'price_1UpdbgGpQCeLRM9Pq2tUAiO8'},'player-graphic':{name:'Player Graphic',price:5,type:'one-time',priceId:'price_1UpdcEGpQCeLRM9Po3kiqmyb'},'writeup-highlights':{name:'Writeup + Highlights',price:7,type:'one-time',priceId:'price_1Upe6bGpQCeLRM9PaNMMG0pp'},'graphic-highlights':{name:'Graphic + Highlights',price:7,type:'one-time',priceId:'price_1Upe74GpQCeLRM9P4QzjD5WH'},'graphic-writeup-highlights':{name:'Graphic + Writeup + Highlights',price:10,type:'one-time',priceId:'price_1Upe7zGpQCeLRM9Pn5EqxyaG'},'featured-player':{name:'Featured Player',price:15,type:'one-time',priceId:'price_1Upe8JGpQCeLRM9P8f5vySr4'},'premium-exposure':{name:'Premium Exposure',price:25,type:'one-time',priceId:'price_1Upe8hGpQCeLRM9PrnAMvIrD'},'premium-athlete':{name:'Premium Athlete',price:19.99,type:'recurring',priceId:'price_1Upe9QGpQCeLRM9PBSrTZ4jb'}};
 const cart=new Map(),money=n=>'$'+n.toFixed(2);
-const launcher=document.createElement('button');launcher.className='cart-launcher';launcher.type='button';launcher.innerHTML='Cart <span class="cart-count">0</span>';
-const backdrop=document.createElement('div');backdrop.className='cart-backdrop';
-const panel=document.createElement('aside');panel.className='cart-panel';panel.setAttribute('aria-label','Shopping cart');panel.innerHTML='<div class="cart-top"><h2>Shopping cart</h2><button type="button" class="cart-close">Close</button></div><div class="cart-items"></div><div class="cart-summary"></div>';
-document.body.append(backdrop,panel,launcher);
+const launcher=document.getElementById('cart-launcher');
+const backdrop=document.getElementById('cart-backdrop');
+const panel=document.getElementById('cart-panel');
 const open=()=>{panel.classList.add('open');backdrop.classList.add('open')},close=()=>{panel.classList.remove('open');backdrop.classList.remove('open')};
 launcher.addEventListener('click',open);backdrop.addEventListener('click',close);panel.querySelector('.cart-close').addEventListener('click',close);
 function render(){const items=[...cart.entries()];launcher.querySelector('.cart-count').textContent=items.reduce((s,[,v])=>s+v.qty,0);const area=panel.querySelector('.cart-items'),summary=panel.querySelector('.cart-summary');if(!items.length){area.textContent='Your cart is empty.';summary.innerHTML='';return}area.innerHTML='';
@@ -164,7 +171,7 @@ items.forEach(([id,item])=>{const row=document.createElement('div');row.classNam
 if(item.type==='one-time'){const minus=document.createElement('button');minus.textContent='−';minus.addEventListener('click',()=>{item.qty--;if(item.qty<1)cart.delete(id);render()});const qty=document.createElement('span');qty.textContent=item.qty;const plus=document.createElement('button');plus.textContent='+';plus.addEventListener('click',()=>{item.qty++;render()});actions.append(minus,qty,plus)}
 const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render()});actions.append(remove);row.append(info,actions);area.append(row)});
 const one=items.reduce((s,[,v])=>s+(v.type==='one-time'?v.price*v.qty:0),0),monthly=items.reduce((s,[,v])=>s+(v.type==='recurring'?v.price:0),0);
-summary.innerHTML='<p>One-time subtotal: '+money(one)+'</p><p>Monthly recurring: '+money(monthly)+'/month</p><p>Due at first checkout: '+money(one+monthly)+'</p><button type="button" class="checkout-button">Continue to secure checkout</button><p>You'll review and complete payment on Stripe. Premium Athlete renews monthly until cancelled.</p>';
+summary.innerHTML='<p>One-time subtotal: '+money(one)+'</p><p>Monthly recurring: '+money(monthly)+'/month</p><p>Due at first checkout: '+money(one+monthly)+'</p><button type="button" class="cart-checkout checkout-button">Continue to secure checkout</button><p>You'll review and complete payment on Stripe. Premium Athlete renews monthly until cancelled.</p>';
 const checkout=summary.querySelector('.checkout-button');
 checkout.addEventListener('click',async()=>{if(!items.length)return;checkout.disabled=true;checkout.textContent='Connecting to Stripe…';const prior=summary.querySelector('.checkout-error');if(prior)prior.remove();try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({items:items.map(([,v])=>({priceId:v.priceId,quantity:v.qty}))})});const result=await response.json().catch(()=>({}));if(!response.ok||!result.url)throw new Error(result.error||'Checkout is not ready yet. Please try again later.');window.location.assign(result.url)}catch(error){const p=document.createElement('p');p.className='checkout-error';p.setAttribute('role','alert');p.textContent=error.message||'Could not connect to checkout. Please try again.';summary.append(p);checkout.disabled=false;checkout.textContent='Try checkout again';}});
 }
