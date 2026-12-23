@@ -20,7 +20,7 @@
   const box=$('linkedProfile'),form=$('editProfileForm'),newProfileSection=$('newProfileSection');
   box.textContent='Checking for a claimed profile…';form.hidden=true;ownedProfile=null;
   if(newProfileSection){newProfileSection.hidden=false;newProfileSection.style.removeProperty('display');}
-  const {data,error}=await client.from('profiles').select('id,name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url,status').eq('owner_id',userId).order('created_at',{ascending:false}).limit(1);
+  const {data,error}=await client.from('profiles').select('id,name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url,status,created_at').eq('owner_id',userId).order('created_at',{ascending:false}).limit(1);
   if(error){box.textContent='Unable to load your player profile: '+error.message;return;}
   if(!data||!data.length){
    const {data:pending,error:pendingError}=await client.from('submissions').select('id,title,created_at').eq('user_id',userId).eq('submission_type','new_profile').eq('status','pending').order('created_at',{ascending:false}).limit(1);
@@ -35,7 +35,11 @@
   }
   ownedProfile=data[0];
   if(newProfileSection){newProfileSection.hidden=true;newProfileSection.style.setProperty('display','none','important');}
-  box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Approved';
+  box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Profile connected';
+  const viewActions=document.createElement('div');viewActions.className='account-actions';viewActions.style.marginTop='12px';
+  const viewButton=document.createElement('button');viewButton.type='button';viewButton.className='secondary';viewButton.textContent='View Public Profile';
+  viewButton.addEventListener('click',()=>{const params=new URLSearchParams({name:ownedProfile.name,classYear:ownedProfile.class_year||'',school:ownedProfile.school||''});location.href='player.html?'+params.toString();});
+  viewActions.append(viewButton);box.append(viewActions);
   fillEditForm(ownedProfile);form.hidden=false;
  }
 
