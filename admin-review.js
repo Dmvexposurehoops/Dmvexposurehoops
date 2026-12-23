@@ -14,12 +14,14 @@
    const heading=document.createElement('h2');heading.textContent=s.title||s.submission_type.replaceAll('_',' ');
    const meta=document.createElement('div');meta.className='meta';meta.textContent=(isClaim(s)?'PROFILE CLAIM':'SUBMISSION')+' · '+new Date(s.created_at).toLocaleString()+' · Account '+s.user_id;
    const body=document.createElement('pre');body.textContent=s.message||'No details provided.';
+   if(s.attachment_url&&s.attachment_url.startsWith('storage://player-media/')){const mediaPath=s.attachment_url.slice('storage://player-media/'.length);const media=document.createElement('p');media.className='meta';media.textContent='Private player video: preparing secure preview…';card.append(media);db.storage.from('player-media').createSignedUrl(mediaPath,900).then(({data,error})=>{if(error)throw error;const link=document.createElement('a');link.href=data.signedUrl;link.target='_blank';link.rel='noopener';link.textContent='Open private video preview';media.replaceChildren(link);}).catch(()=>{media.textContent='Private video preview unavailable. Check the storage setup and admin permissions.';});}
    const actions=document.createElement('div');actions.className='actions';
    const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
    const reject=document.createElement('button');reject.className='reject';reject.textContent='Reject';
+   let paymentButton=null;if(s.submission_type==='exposure_request'){paymentButton=document.createElement('button');paymentButton.className='secondary';paymentButton.textContent=(s.message||'').includes('Payment status: confirmed by admin')?'Payment confirmed':'Mark payment confirmed';paymentButton.disabled=paymentButton.textContent==='Payment confirmed';paymentButton.addEventListener('click',async()=>{if(!window.confirm('Confirm that the payment was independently verified by the account owner/guardian?'))return;paymentButton.disabled=true;try{const updated=(s.message||'')+'\\nPayment status: confirmed by admin on '+new Date().toISOString();const {error}=await db.from('submissions').update({message:updated}).eq('id',s.id);if(error)throw error;s.message=updated;paymentButton.textContent='Payment confirmed';say($('reviewStatus'),'Payment confirmation recorded. You can now approve the order request.','good');}catch(err){paymentButton.disabled=false;say($('reviewStatus'),'Could not record payment confirmation: '+err.message,'error');}});}
    approve.addEventListener('click',()=>review(s,'approved',approve,reject));
    reject.addEventListener('click',()=>review(s,'rejected',approve,reject));
-   actions.append(approve,reject);card.append(heading,meta,body,actions);list.append(card);
+   if(paymentButton)actions.append(paymentButton);actions.append(approve,reject);card.append(heading,meta,body,actions);list.append(card);
   });
  }
  async function approveClaim(s){
@@ -99,7 +101,7 @@
  }
  async function load(){
   say($('reviewStatus'),'Loading pending submissions…');
-  const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,attachment_url,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
   if(error){say($('reviewStatus'),'Unable to load submissions: '+error.message,'error');return;}
   render(data||[]);say($('reviewStatus'),(data||[]).length+' pending submission(s).','good');
  }
