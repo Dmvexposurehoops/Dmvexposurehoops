@@ -74,7 +74,8 @@
   const photo=field(s.message,'Uploaded photo URL');
   const video=s.attachment_url||field(s.message,'Video attachment');
   if(photo&&photo.startsWith('storage://player-media/'))entries.push({label:'Player photo',path:photo.slice('storage://player-media/'.length),kind:'image'});
-  if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight clip 1',path:video.slice('storage://player-media/'.length),kind:'video'});\n  for(let i=1;i<=5;i++){const clip=field(s.message,'Video clip '+i+' URL');if(clip&&clip.startsWith('storage://player-media/')){const path=clip.slice('storage://player-media/'.length);if(!entries.some(x=>x.path===path))entries.push({label:'Highlight clip '+i,path,kind:'video'});}}
+  if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight clip 1',path:video.slice('storage://player-media/'.length),kind:'video'});
+  for(let i=1;i<=5;i++){const clip=field(s.message,'Video clip '+i+' URL');if(clip&&clip.startsWith('storage://player-media/')){const path=clip.slice('storage://player-media/'.length);if(!entries.some(x=>x.path===path))entries.push({label:'Highlight clip '+i,path,kind:'video'});}}
   for(const entry of entries){
    const wrap=document.createElement('div');wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #343940;border-radius:10px';
    const label=document.createElement('strong');label.textContent=entry.label;wrap.append(label);
@@ -188,7 +189,7 @@
   const orderItems=field(s.message,'Order items');
   if(orderItems.includes('Monthly Watchlist')){
    const playerName=field(s.message,'Player name'),classYear=field(s.message,'Graduating class'),monthKey=field(s.message,'Watchlist month key'),monthLabel=field(s.message,'Watchlist month'),height=field(s.message,'Height'),school=field(s.message,'School'),position=field(s.message,'Primary Position'),secondaryPosition=field(s.message,'Secondary Position');
-   if(!playerName||!/^20\\d{2}$/.test(classYear)||!monthKey||monthKey==='None'||!monthLabel||monthLabel==='None')throw new Error('The watchlist order is missing the player, class year, or selected month.');
+   if(!playerName||!/^20\d{2}$/.test(classYear)||!monthKey||monthKey==='None'||!monthLabel||monthLabel==='None')throw new Error('The watchlist order is missing the player, class year, or selected month.');
    const {data:matches,error:lookupError}=await db.from('profiles').select('id').ilike('name',playerName).eq('class_year',classYear).limit(10);
    if(lookupError)throw lookupError;
    if(matches.length>1)throw new Error('More than one player profile matches this name and class. Resolve the duplicate before approving the watchlist placement.');
