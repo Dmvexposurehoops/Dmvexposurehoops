@@ -70,6 +70,10 @@
 <label>Player bio<textarea id="editBio" maxlength="1500"></textarea></label>
 <label>Highlight video URL<input id="editHighlight" type="url" maxlength="500" placeholder="https://..."></label>
 <label>Profile photo URL<input id="editPhoto" type="url" maxlength="500" placeholder="https://..."></label>
+<label>Instagram profile URL<input id="editInstagramUrl" type="url" maxlength="500" placeholder="https://instagram.com/..."></label>
+<label>TikTok profile URL<input id="editTiktokUrl" type="url" maxlength="500" placeholder="https://tiktok.com/@..."></label>
+<label>YouTube / highlights URL<input id="editYoutubeUrl" type="url" maxlength="500" placeholder="https://youtube.com/..."></label>
+<label>X profile URL<input id="editXUrl" type="url" maxlength="500" placeholder="https://x.com/..."></label>
 <div class="account-actions"><button type="submit" id="saveProfileChanges">Request profile changes</button></div>
 <p class="small-note">Changes are sent to DMVExposureHoops for review. Your public profile will not change until approved.</p>
 </form>
@@ -81,6 +85,6 @@
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="account.js?v=20261223-required-player-photo"></script>
+<script src="account.js?v=20261223-profile-socials"></script>
 <script src="site-shell.js?v=20261222-account"></script>
 </body></html>
