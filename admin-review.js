@@ -74,7 +74,7 @@
   const photo=field(s.message,'Uploaded photo URL');
   const video=s.attachment_url||field(s.message,'Video attachment');
   if(photo&&photo.startsWith('storage://player-media/'))entries.push({label:'Player photo',path:photo.slice('storage://player-media/'.length),kind:'image'});
-  if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight video',path:video.slice('storage://player-media/'.length),kind:'video'});
+  if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight clip 1',path:video.slice('storage://player-media/'.length),kind:'video'});\n  for(let i=1;i<=5;i++){const clip=field(s.message,'Video clip '+i+' URL');if(clip&&clip.startsWith('storage://player-media/')){const path=clip.slice('storage://player-media/'.length);if(!entries.some(x=>x.path===path))entries.push({label:'Highlight clip '+i,path,kind:'video'});}}
   for(const entry of entries){
    const wrap=document.createElement('div');wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #343940;border-radius:10px';
    const label=document.createElement('strong');label.textContent=entry.label;wrap.append(label);
