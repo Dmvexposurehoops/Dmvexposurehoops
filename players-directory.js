@@ -59,11 +59,11 @@
           name: row.name, classYear: row.class_year || "", school: row.school || "",
           height: row.height || "", weight: row.weight || "", position: row.position || "", secondary_position: row.secondary_position || "",
           aauTeam: row.aau_team || "", bio: row.bio || "",
-          image: row.photo_url || "", highlightLink: row.highlight_url || ""
+          image: row.photo_url || "", highlightLink: row.highlight_url || "", instagramUrl:row.instagram_url||"",tiktokUrl:row.tiktok_url||"",youtubeUrl:row.youtube_url||"",xUrl:row.x_url||""
         };
         const existing = records.find(function (p) { return samePlayer(p, incoming); });
         if (existing) {
-          ["classYear","school","height","weight","position","secondary_position","aauTeam","bio","image","highlightLink"].forEach(function (key) {
+          ["classYear","school","height","weight","position","secondary_position","aauTeam","bio","image","highlightLink","instagramUrl","tiktokUrl","youtubeUrl","xUrl"].forEach(function (key) {
             if (incoming[key]) existing[key] = incoming[key];
           });
         } else {
@@ -176,7 +176,7 @@
     if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
       const client = window.supabase.createClient(window.DMV_SUPABASE_URL, window.DMV_SUPABASE_PUBLISHABLE_KEY);
       client.from("profiles")
-        .select("name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url")
+        .select("name,class_year,school,height,weight,position,secondary_position,aau_team,bio,photo_url,highlight_url,instagram_url,tiktok_url,youtube_url,x_url")
         .eq("status", "approved")
         .order("name", { ascending: true })
         .then(function (result) {
