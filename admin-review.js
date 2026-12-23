@@ -184,6 +184,30 @@
   const {error:submissionError}=await db.from('submissions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',s.id);
   if(submissionError)throw submissionError;
  }
+ async function approveExposureRequest(s){
+  const orderItems=field(s.message,'Order items');
+  if(orderItems.includes('Monthly Watchlist')){
+   const playerName=field(s.message,'Player name'),classYear=field(s.message,'Graduating class'),monthKey=field(s.message,'Watchlist month key'),monthLabel=field(s.message,'Watchlist month'),height=field(s.message,'Height'),school=field(s.message,'School'),position=field(s.message,'Primary Position'),secondaryPosition=field(s.message,'Secondary Position');
+   if(!playerName||!/^20\\d{2}$/.test(classYear)||!monthKey||monthKey==='None'||!monthLabel||monthLabel==='None')throw new Error('The watchlist order is missing the player, class year, or selected month.');
+   const {data:matches,error:lookupError}=await db.from('profiles').select('id').ilike('name',playerName).eq('class_year',classYear).limit(10);
+   if(lookupError)throw lookupError;
+   if(matches.length>1)throw new Error('More than one player profile matches this name and class. Resolve the duplicate before approving the watchlist placement.');
+   let profileId=matches[0]?.id||null;
+   if(!profileId){
+    const {data:newProfile,error:profileError}=await db.from('profiles').insert({name:playerName,class_year:classYear,school:school||null,height:height||null,position:position||null,secondary_position:secondaryPosition||null,status:'approved'}).select('id').single();
+    if(profileError)throw profileError;profileId=newProfile.id;
+   }
+   const {data:existingEntry,error:entryLookupError}=await db.from('watchlist_entries').select('id').eq('submission_id',s.id).limit(1);
+   if(entryLookupError)throw entryLookupError;
+   if(!existingEntry?.length){const {error:entryError}=await db.from('watchlist_entries').insert({submission_id:s.id,profile_id:profileId,class_year:classYear,month_key:monthKey,month_label:monthLabel,player_name:playerName,height:height||null});if(entryError)throw entryError;}
+   const mentionTitle=monthLabel+' · Class of '+classYear+' Watchlist';
+   const {data:existingMention,error:mentionLookupError}=await db.from('mentions').select('id').eq('profile_id',profileId).eq('mention_type','watchlist').eq('title',mentionTitle).limit(1);
+   if(mentionLookupError)throw mentionLookupError;
+   if(!existingMention?.length){const {error:mentionError}=await db.from('mentions').insert({profile_id:profileId,mention_type:'watchlist',title:mentionTitle,url:classYear+'-watchlist.html'});if(mentionError)throw mentionError;}
+  }
+  const {error}=await db.from('submissions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',s.id);
+  if(error)throw error;
+ }
  async function review(s,decision,approve,reject){
   if(!window.confirm((decision==='approved'?'Approve':'Reject')+' this request?'))return;
   approve.disabled=true;reject.disabled=true;
@@ -191,6 +215,7 @@
    if(decision==='approved'&&isClaim(s))await approveClaim(s);
    else if(decision==='approved'&&s.submission_type==='profile_edit')await approveProfileEdit(s);
    else if(decision==='approved'&&s.submission_type==='new_profile')await approveNewProfile(s);
+   else if(decision==='approved'&&s.submission_type==='exposure_request')await approveExposureRequest(s);
    else {const {error}=await db.from('submissions').update({status:decision,reviewed_at:new Date().toISOString()}).eq('id',s.id);if(error)throw error;}
    say($('reviewStatus'),'Request '+decision+'.','good');await load();
   }catch(err){say($('reviewStatus'),'Could not '+decision+' this request: '+err.message,'error');approve.disabled=false;reject.disabled=false;}
