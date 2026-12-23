@@ -60,10 +60,18 @@
  $('profileForm').addEventListener('submit',async e=>{
   e.preventDefault();hide();const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');await refresh();return;}
   const name=$('playerName').value.trim(),year=$('classYear').value.trim();
+  const photoFile=$('playerPhoto').files[0];
+  if(!photoFile){show('A player photo is required.','error');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024){show('Choose a JPG, PNG or WebP photo no larger than 5 MB.','error');return;}
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class, such as 2029.','error');return;}
   const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Secondary Position: '+$('secondaryPosition').value.trim(),'Height: '+$('height').value.trim(),'Weight: '+$('weight').value.trim(),'Instagram URL: '+$('instagramUrl').value.trim(),'TikTok URL: '+$('tiktokUrl').value.trim(),'YouTube URL: '+$('youtubeUrl').value.trim(),'X URL: '+$('xUrl').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
   const button=$('submitProfileButton');button.disabled=true;
-  const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details});
+  const ext=photoFile.type==='image/png'?'png':photoFile.type==='image/webp'?'webp':'jpg';
+  const photoPath=user.id+'/'+crypto.randomUUID()+'.'+ext;
+  const {error:uploadError}=await client.storage.from('player-profile-photos').upload(photoPath,photoFile,{contentType:photoFile.type,upsert:false});
+  if(uploadError){button.disabled=false;show('Photo upload failed: '+uploadError.message,'error');return;}
+  const photoUrl=client.storage.from('player-profile-photos').getPublicUrl(photoPath).data.publicUrl;
+  const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details+'\\nPlayer photo URL: '+photoUrl});
   button.disabled=false;if(error){show('Your request could not be submitted: '+error.message,'error');return;}
   e.target.reset();
   const section=$('newProfileSection');
