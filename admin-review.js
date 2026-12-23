@@ -69,26 +69,42 @@
  enableNotificationsBtn.addEventListener('click',enableNotifications);
  function isClaim(s){return s.submission_type==='other'&&(s.title||'').startsWith('Profile claim: ');}
  function field(message,label){const line=(message||'').split('\n').find(x=>x.startsWith(label+':'));return line?line.slice(label.length+1).trim():'';}
- function render(rows){
-  list.innerHTML='';
-  if(!rows.length){const empty=document.createElement('div');empty.className='panel';empty.textContent='No pending submissions. You are all caught up.';list.append(empty);return;}
+ async function addPrivateMedia(card,s){
+  const entries=[];
+  const photo=field(s.message,'Uploaded photo URL');
+  const video=s.attachment_url||field(s.message,'Video attachment');
+  if(photo&&photo.startsWith('storage://player-media/'))entries.push({label:'Player photo',path:photo.slice('storage://player-media/'.length),kind:'image'});
+  if(video&&video.startsWith('storage://player-media/'))entries.push({label:'Highlight video',path:video.slice('storage://player-media/'.length),kind:'video'});
+  for(const entry of entries){
+   const wrap=document.createElement('div');wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #343940;border-radius:10px';
+   const label=document.createElement('strong');label.textContent=entry.label;wrap.append(label);
+   const loading=document.createElement('p');loading.className='meta';loading.textContent='Loading secure file…';wrap.append(loading);card.append(wrap);
+   try{
+    const {data,error}=await db.storage.from('player-media').createSignedUrl(entry.path,3600);
+    if(error)throw error;
+    if(entry.kind==='image'){const img=document.createElement('img');img.src=data.signedUrl;img.alt='Submitted player photo';img.loading='lazy';img.style.cssText='display:block;max-width:260px;max-height:300px;object-fit:contain;border-radius:8px;margin-top:10px';wrap.append(img);}
+    else{const videoEl=document.createElement('video');videoEl.src=data.signedUrl;videoEl.controls=true;videoEl.preload='metadata';videoEl.playsInline=true;videoEl.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:8px;margin-top:10px';wrap.append(videoEl);}
+    const download=document.createElement('a');download.href=data.signedUrl;download.target='_blank';download.rel='noopener';download.textContent='Open / save '+entry.label.toLowerCase();download.style.cssText='display:inline-block;margin-top:10px';wrap.append(download);
+    loading.remove();
+   }catch(err){loading.textContent='File unavailable: '+err.message;}
+  }
+ }
+ function render(rows,target=list){
+  target.innerHTML='';
+  if(!rows.length){const empty=document.createElement('div');empty.className='panel';empty.textContent='No pending submissions. You are all caught up.';target.append(empty);return;}
   rows.forEach(s=>{
    const card=document.createElement('article');card.className='request';
    const heading=document.createElement('h2');heading.textContent=s.title||s.submission_type.replaceAll('_',' ');
    const meta=document.createElement('div');meta.className='meta';meta.textContent=(isClaim(s)?'PROFILE CLAIM':'SUBMISSION')+' · '+new Date(s.created_at).toLocaleString()+' · Account '+s.user_id;
    const body=document.createElement('pre');body.textContent=s.message||'No details provided.';
-   const uploadedPhoto=field(s.message,'Uploaded photo URL')||field(s.message,'Player photo URL');
-   const uploadedVideo=field(s.message,'Uploaded video URL');
-   if(uploadedPhoto&&uploadedPhoto.startsWith('https://')){const preview=document.createElement('img');preview.src=uploadedPhoto;preview.alt='Submitted player photo';preview.loading='lazy';preview.style.cssText='display:block;max-width:220px;max-height:220px;object-fit:cover;border-radius:10px;margin:12px 0';card.append(preview);}
-   if(uploadedVideo&&uploadedVideo.startsWith('https://')){const preview=document.createElement('video');preview.src=uploadedVideo;preview.controls=true;preview.preload='metadata';preview.playsInline=true;preview.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:10px;margin:12px 0';card.append(preview);}
-   if(s.attachment_url&&s.attachment_url.startsWith('storage://player-media/')){const mediaPath=s.attachment_url.slice('storage://player-media/'.length);const media=document.createElement('p');media.className='meta';media.textContent='Private player video: preparing secure preview…';card.append(media);db.storage.from('player-media').createSignedUrl(mediaPath,900).then(({data,error})=>{if(error)throw error;const link=document.createElement('a');link.href=data.signedUrl;link.target='_blank';link.rel='noopener';link.textContent='Open private video preview';media.replaceChildren(link);}).catch(()=>{media.textContent='Private video preview unavailable. Check the storage setup and admin permissions.';});}
+   addPrivateMedia(card,s);
    const actions=document.createElement('div');actions.className='actions';
    const approve=document.createElement('button');approve.textContent=isClaim(s)?'Approve claim':'Approve request';
    const reject=document.createElement('button');reject.className='reject';reject.textContent='Reject';
    let paymentButton=null;if(s.submission_type==='exposure_request'){paymentButton=document.createElement('button');paymentButton.className='secondary';paymentButton.textContent=(s.message||'').includes('Payment status: confirmed by admin')?'Payment confirmed':'Mark payment confirmed';paymentButton.disabled=paymentButton.textContent==='Payment confirmed';paymentButton.addEventListener('click',async()=>{if(!window.confirm('Confirm that the payment was independently verified by the account owner/guardian?'))return;paymentButton.disabled=true;try{const updated=(s.message||'')+'\\nPayment status: confirmed by admin on '+new Date().toISOString();const {error}=await db.from('submissions').update({message:updated}).eq('id',s.id);if(error)throw error;s.message=updated;paymentButton.textContent='Payment confirmed';say($('reviewStatus'),'Payment confirmation recorded. You can now approve the order request.','good');}catch(err){paymentButton.disabled=false;say($('reviewStatus'),'Could not record payment confirmation: '+err.message,'error');}});}
    approve.addEventListener('click',()=>review(s,'approved',approve,reject));
    reject.addEventListener('click',()=>review(s,'rejected',approve,reject));
-   if(paymentButton)actions.append(paymentButton);actions.append(approve,reject);card.append(heading,meta,body,actions);list.append(card);
+   if(paymentButton)actions.append(paymentButton);actions.append(approve,reject);card.append(heading,meta,body,actions);target.append(card);
   });
  }
  async function approveClaim(s){
@@ -175,6 +191,14 @@
    say($('reviewStatus'),'Request '+decision+'.','good');await load();
   }catch(err){say($('reviewStatus'),'Could not '+decision+' this request: '+err.message,'error');approve.disabled=false;reject.disabled=false;}
  }
+ async function loadApprovedOrders(){
+  const target=$('approvedOrders');target.classList.remove('hidden');target.textContent='Loading approved exposure orders…';
+  const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,attachment_url,created_at,reviewed_at').eq('status','approved').eq('submission_type','exposure_request').order('reviewed_at',{ascending:false}).limit(200);
+  if(error){target.textContent='Unable to load approved orders: '+error.message;return;}
+  render(data||[],target);
+  const note=document.createElement('p');note.className='meta';note.textContent=(data||[]).length+' approved exposure order(s) · files remain in private storage until removed by an administrator.';target.prepend(note);
+ }
+ $('loadApprovedOrdersBtn')?.addEventListener('click',loadApprovedOrders);
  async function load(){
   say($('reviewStatus'),'Loading pending submissions…');
   const {data,error}=await db.from('submissions').select('id,user_id,profile_id,submission_type,title,message,status,attachment_url,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
