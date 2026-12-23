@@ -82,8 +82,8 @@
    const label=document.createElement('strong');label.textContent=entry.label;wrap.append(label);
    const loading=document.createElement('p');loading.className='meta';loading.textContent='Loading secure file…';wrap.append(loading);card.append(wrap);
    try{
-    const {data,error}=await db.storage.from('player-media').createSignedUrl(entry.path,3600);
-    if(error)throw error;
+    const data=entry.url?{signedUrl:entry.url}:(await db.storage.from('player-media').createSignedUrl(entry.path,3600)).data;
+    if(!data?.signedUrl)throw new Error('Secure file URL unavailable.');
     if(entry.kind==='image'){const img=document.createElement('img');img.src=data.signedUrl;img.alt='Submitted player photo';img.loading='lazy';img.style.cssText='display:block;max-width:260px;max-height:300px;object-fit:contain;border-radius:8px;margin-top:10px';wrap.append(img);}
     else{const videoEl=document.createElement('video');videoEl.src=data.signedUrl;videoEl.controls=true;videoEl.preload='metadata';videoEl.playsInline=true;videoEl.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:8px;margin-top:10px';wrap.append(videoEl);}
     const download=document.createElement('a');download.href=data.signedUrl;download.target='_blank';download.rel='noopener';download.textContent='Open / save '+entry.label.toLowerCase();download.style.cssText='display:inline-block;margin-top:10px';wrap.append(download);
