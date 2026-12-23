@@ -193,7 +193,7 @@
     notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');
     await navigator.serviceWorker.ready;
     existingPushSubscription=await notificationRegistration.pushManager.getSubscription();
-    backgroundPushEnabled=!!existingPushSubscription;
+    backgroundPushEnabled=false;
     const {data:keyData,error:keyError}=await db.functions.invoke('admin-push',{body:{action:'public-key'}});
     if(!keyError&&keyData&&keyData.publicKey){
      const base64=keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/');
@@ -201,7 +201,7 @@
      pushApplicationServerKey=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
      if(existingPushSubscription){
       const {error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:existingPushSubscription.toJSON()}});
-      if(saveError)console.warn('Could not sync existing push subscription',saveError);
+      if(saveError)console.warn('Could not sync existing push subscription',saveError);else backgroundPushEnabled=true;
      }
     }else{
      pushApplicationServerKey=null;
