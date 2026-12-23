@@ -90,6 +90,26 @@
     :root[data-de-theme="light"] [aria-label*="guide" i] *,
     :root[data-de-theme="light"] [title*="guide" i]{color:#fff!important}
   `;
+  // Explicitly style the actual floating Guide launcher by its visible label.
+  const styleGuideLauncher = () => {
+    document.querySelectorAll('button,a,[role="button"],[tabindex]').forEach(el => {
+      const label = (el.innerText || el.textContent || '').trim().replace(/\\s+/g,' ');
+      const aria = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (/^(open )?guide$/i.test(label) || /guide/i.test(aria)) {
+        el.style.setProperty('background', '#f47721', 'important');
+        el.style.setProperty('background-color', '#f47721', 'important');
+        el.style.setProperty('color', '#ffffff', 'important');
+        el.style.setProperty('border', '2px solid #f47721', 'important');
+        el.style.setProperty('opacity', '1', 'important');
+        el.style.setProperty('visibility', 'visible', 'important');
+        el.style.setProperty('display', 'inline-flex', 'important');
+        el.style.setProperty('z-index', '2147483000', 'important');
+        el.querySelectorAll('*').forEach(child => child.style.setProperty('color', '#ffffff', 'important'));
+      }
+    });
+  };
+  styleGuideLauncher();
+  new MutationObserver(styleGuideLauncher).observe(document.documentElement, {childList:true,subtree:true,attributes:true,attributeFilter:['class','style','aria-label','title']});
   document.head.appendChild(style);
   const oldHeader = document.querySelector("body > header");
   const searchWrap = document.querySelector(".site-global-search");
