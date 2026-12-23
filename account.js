@@ -6,20 +6,7 @@
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){show('Account services are temporarily unavailable. Please try again later.','error');return;}
  const client=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
  const email=$('email'),password=$('password'),nextParam=new URLSearchParams(location.search).get('next');
- const requestedService=new URLSearchParams(location.search).get('service');
- const serviceMap={
-  'exposure-post':'Exposure Post — $5',
-  'player-writeup':'Player Writeup — $5',
-  'statline-post':'Statline Post — $5',
-  'player-graphic':'Player Graphic — $5',
-  'highlight-feature':'Highlight Feature — $5',
-  'photo-feature':'Photo Feature — $5',
-  'player-feature-bundle':'Player Feature Bundle — $7',
-  'complete-exposure-bundle':'Complete Exposure Bundle — $10',
-  'custom-order':'Custom Order — quote',
-  'premium-athlete':'Premium Athlete — $19.99/month inquiry'
- };
- if(requestedService&&serviceMap[requestedService]) $('exposureService').value=serviceMap[requestedService];
+
 
  let ownedProfile=null;
  function returnToNext(){if(nextParam&&nextParam.startsWith('/')&&!nextParam.startsWith('//')){location.href=nextParam;return true;}return false;}
@@ -40,19 +27,12 @@
   box.textContent=ownedProfile.name+' · Class of '+(ownedProfile.class_year||'Not listed')+' · '+(ownedProfile.school||'School not listed')+' · Approved';
   fillEditForm(ownedProfile);form.hidden=false;
  }
- async function loadSubmissions(userId){
-  const target=$('submissionList');target.textContent='Loading your submissions…';
-  const {data,error}=await client.from('submissions').select('id,submission_type,title,status,created_at').eq('user_id',userId).order('created_at',{ascending:false}).limit(30);
-  if(error){target.textContent='Unable to load submissions: '+error.message;return;}
-  if(!data.length){target.textContent='You have not submitted anything yet.';return;}
-  target.innerHTML='';
-  data.forEach(item=>{const row=document.createElement('div');row.className='account-status';const title=document.createElement('strong');title.textContent=item.title||item.submission_type.replaceAll('_',' ');const status=document.createElement('div');status.textContent='Status: '+item.status;const date=document.createElement('div');date.textContent=new Date(item.created_at).toLocaleDateString();row.append(title,status,date);target.append(row);});
- }
+
  async function refresh(){
   const {data:{session},error}=await client.auth.getSession();if(error)throw error;
   if(!session){authPanel.hidden=false;memberPanel.hidden=true;return;}
   authPanel.hidden=true;memberPanel.hidden=false;$('memberEmail').textContent=session.user.email||'Signed-in member';
-  await Promise.all([loadOwnedProfile(session.user.id),loadSubmissions(session.user.id)]);
+  await loadOwnedProfile(session.user.id);
  }
  $('authForm').addEventListener('submit',async e=>{
   e.preventDefault();hide();const {error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
@@ -74,7 +54,7 @@
   const button=$('submitProfileButton');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,submission_type:'new_profile',title:'New player profile: '+name,message:details});
   button.disabled=false;if(error){show('Your request could not be submitted: '+error.message,'error');return;}
-  e.target.reset();show('Your player profile request has been submitted for review.','success');await loadSubmissions(user.id);
+  e.target.reset();show('Your player profile request has been submitted for review.','success');
  });
  $('editProfileForm').addEventListener('submit',async e=>{
   e.preventDefault();hide();if(!ownedProfile){show('No claimed profile is connected to this account.','error');return;}
@@ -87,17 +67,9 @@
   const button=$('saveProfileChanges');button.disabled=true;
   const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile.id,submission_type:'profile_edit',title:'Profile update: '+name,message:details});
   button.disabled=false;if(error){show('Your profile update could not be submitted: '+error.message,'error');return;}
-  show('Your profile changes were sent for admin review. Your public profile will update after approval.','success');await loadSubmissions(user.id);
+  show('Your profile changes were sent for admin review. Your public profile will update after approval.','success');
  });
- $('exposureForm').addEventListener('submit',async e=>{
-  e.preventDefault();hide();const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');return;}
-  const service=$('exposureService').value,details=$('exposureDetails').value.trim();
-  if(!service||!details){show('Choose a service and add request details.','error');return;}
-  const button=$('submitExposure');button.disabled=true;
-  const {error}=await client.from('submissions').insert({user_id:user.id,profile_id:ownedProfile?ownedProfile.id:null,submission_type:'exposure_request',title:'Exposure request: '+service,message:'Service: '+service+'\nDetails: '+details});
-  button.disabled=false;if(error){show('Your exposure request could not be submitted: '+error.message,'error');return;}
-  e.target.reset();show('Your exposure request has been submitted. We will review it and confirm availability and pricing before payment.','success');await loadSubmissions(user.id);
- });
+
  client.auth.onAuthStateChange(()=>{refresh().catch(()=>show('Unable to refresh your account. Please reload the page.','error'));});
  refresh().catch(()=>show('Unable to connect to the account service. Please reload the page.','error'));
 })();
