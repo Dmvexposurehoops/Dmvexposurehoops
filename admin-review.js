@@ -4,29 +4,25 @@
  const say=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind;el.classList.remove('hidden')};
  if(!window.supabase||!window.DMV_SUPABASE_URL||!window.DMV_SUPABASE_PUBLISHABLE_KEY){say(global,'Admin review is not configured.','error');return;}
  const db=window.supabase.createClient(window.DMV_SUPABASE_URL,window.DMV_SUPABASE_PUBLISHABLE_KEY);
- let notificationTimer=null,knownPendingIds=null,notificationRegistration=null,submissionChannel=null,backgroundPushEnabled=false;
+ let notificationTimer=null,knownPendingIds=null,notificationRegistration=null,submissionChannel=null,backgroundPushEnabled=false,pushApplicationServerKey=null,existingPushSubscription=null,currentAdminUserId=null;
  const notificationStatus=$('notificationStatus'),enableNotificationsBtn=$('enableNotificationsBtn');
  const notificationTypes=new Set(['new_profile','profile_edit','exposure_request','article','highlight']);
  async function enableNotifications(){
+  if(!currentAdminUserId){say(notificationStatus,'Sign in as the administrator before enabling background push.','error');return;}
   if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
    say(notificationStatus,'This browser does not support background push notifications. Open this page from the iPhone Home Screen web app in Safari.','error');return;
   }
   try{
-   const {data:{session}}=await db.auth.getSession();
-   if(!session){say(notificationStatus,'Sign in as the administrator before enabling push notifications.','error');return;}
-   const permission=await Notification.requestPermission();
-   if(permission!=='granted'){say(notificationStatus,'Notifications were not allowed. Enable them in iPhone Settings and try again.','error');return;}
-   notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');
-   await navigator.serviceWorker.ready;
-   const {data:keyData,error:keyError}=await db.functions.invoke('admin-push',{body:{action:'public-key'}});
-   if(keyError)throw keyError;
-   if(!keyData||!keyData.publicKey)throw new Error(keyData?.error||'The push server did not return its public key.');
-   let subscription=await notificationRegistration.pushManager.getSubscription();
+   if(Notification.permission!=='granted'){
+    const permission=await Notification.requestPermission();
+    if(permission!=='granted'){say(notificationStatus,'Notifications were not allowed. Enable them in iPhone Settings and try again.','error');return;}
+   }
+   if(!notificationRegistration)throw new Error('The notification service worker is not ready. Refresh Admin Review and try again.');
+   if(!pushApplicationServerKey)throw new Error('First generate and save the VAPID_KEY_PAIR secret using the push key setup page, then refresh this page.');
+   let subscription=existingPushSubscription;
    if(!subscription){
-    const base64=keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/');
-    const padded=base64+'='.repeat((4-base64.length%4)%4);
-    const applicationServerKey=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
-    subscription=await notificationRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+    subscription=await notificationRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushApplicationServerKey});
+    existingPushSubscription=subscription;
    }
    const {data:saveData,error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:subscription.toJSON()}});
    if(saveError)throw saveError;
@@ -186,19 +182,42 @@
  }
  async function enter(){
   const {data:{session},error}=await db.auth.getSession();if(error)throw error;
-  if(!session){authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');return;}
+  if(!session){currentAdminUserId=null;authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');return;}
   const {data:isAdmin,error:adminError}=await db.rpc('is_dmv_admin');
   if(adminError)throw adminError;
-  if(!isAdmin){await db.auth.signOut();authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');throw new Error('This account is not authorized as an administrator yet. Add its user ID to public.admin_users in Supabase SQL Editor.');}
+  if(!isAdmin){currentAdminUserId=null;await db.auth.signOut();authPanel.classList.remove('hidden');adminPanel.classList.add('hidden');throw new Error('This account is not authorized as an administrator yet. Add its user ID to public.admin_users in Supabase SQL Editor.');}
+  currentAdminUserId=session.user.id;
   authPanel.classList.add('hidden');adminPanel.classList.remove('hidden');$('adminIdentity').textContent=session.user.email||'Administrator';
-  if(!notificationRegistration&&'Notification' in window&&Notification.permission==='granted'&&'serviceWorker' in navigator){try{notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');await navigator.serviceWorker.ready;}catch(e){console.warn('Notification service worker unavailable',e);}}
+  if('Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window){
+   try{
+    notificationRegistration=await navigator.serviceWorker.register('./admin-notifications-sw.js');
+    await navigator.serviceWorker.ready;
+    existingPushSubscription=await notificationRegistration.pushManager.getSubscription();
+    backgroundPushEnabled=!!existingPushSubscription;
+    const {data:keyData,error:keyError}=await db.functions.invoke('admin-push',{body:{action:'public-key'}});
+    if(!keyError&&keyData&&keyData.publicKey){
+     const base64=keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/');
+     const padded=base64+'='.repeat((4-base64.length%4)%4);
+     pushApplicationServerKey=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
+     if(existingPushSubscription){
+      const {error:saveError}=await db.functions.invoke('admin-push',{body:{action:'subscribe',subscription:existingPushSubscription.toJSON()}});
+      if(saveError)console.warn('Could not sync existing push subscription',saveError);
+     }
+    }else{
+     pushApplicationServerKey=null;
+     if(!backgroundPushEnabled)say(notificationStatus,'First-time setup: generate and save your VAPID key using the link above, then refresh this page.','error');
+    }
+   }catch(e){console.warn('Background push preparation failed',e);}
+  }
   await load();
-  if(notificationRegistration){startSubmissionRealtime();checkForNewRequests();}
-  if(notificationTimer)clearInterval(notificationTimer);notificationTimer=setInterval(checkForNewRequests,5000);
+  if(notificationRegistration&&!backgroundPushEnabled){startSubmissionRealtime();checkForNewRequests();}
+  if(notificationTimer)clearInterval(notificationTimer);
+  if(!backgroundPushEnabled)notificationTimer=setInterval(checkForNewRequests,5000);
+  if(backgroundPushEnabled){say(notificationStatus,'Background push is enabled on this iPhone. New submissions can notify you even when this website is closed.','good');enableNotificationsBtn.textContent='Background push enabled';enableNotificationsBtn.disabled=true;}
  }
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say(global,'Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say(global,error.message,'error');return;}try{await enter();global.classList.add('hidden');}catch(err){say(global,err.message,'error');}});
  $('refreshBtn').addEventListener('click',()=>load());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&notificationRegistration)checkForNewRequests();});
- $('signOutBtn').addEventListener('click',async()=>{if(notificationTimer)clearInterval(notificationTimer);notificationTimer=null;await db.auth.signOut();await enter();});
+ $('signOutBtn').addEventListener('click',async()=>{if(notificationTimer)clearInterval(notificationTimer);notificationTimer=null;await db.auth.signOut();currentAdminUserId=null;backgroundPushEnabled=false;existingPushSubscription=null;pushApplicationServerKey=null;await enter();});
  enter().catch(err=>say(global,err.message,'error'));
 })();
