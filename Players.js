@@ -3553,3 +3553,4 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
 Gabler also brings playmaking ability, can knock down shots, and provides strong defense. His ability to contribute as a scorer, facilitator, and defender gives him multiple ways to impact the game.`
   },
 ];
+
