@@ -1,5 +1,17 @@
 /* Generated from all published rankings, watchlists, and articles. Keep in sync when adding coverage. */
 window.playerMentions = {
+  "jeremiahhopkins": [
+    {
+      "type": "ranking",
+      "label": "Class of 2030 rankings · #4",
+      "url": "2030-rankings.html#player-jeremiah-hopkins"
+    },
+    {
+      "type": "article",
+      "label": "Jeremiah Hopkins Receives an Offer from Old Dominion",
+      "url": "article.html?id=3"
+    }
+  ],
   "damarismith": [
     {
       "type": "article",
@@ -1161,13 +1173,6 @@ window.playerMentions = {
     }
   ],
   "jacksonbonner": [
-    {
-      "type": "ranking",
-      "label": "Class of 2030 rankings",
-      "url": "2030-rankings.html"
-    }
-  ],
-  "kibibibonner": [
     {
       "type": "ranking",
       "label": "Class of 2030 rankings",

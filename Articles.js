@@ -17,4 +17,10 @@ const articles = [
     date: "December 24, 2026",
     content: "Class of 2029 prospect Kaedyn Cole has received an offer from Virginia Tech, according to a recruiting update shared by Patrick O'Brien. The reported offer is another notable recruiting milestone for the Petersburg High School standout as his recruitment continues to develop.\n\nCole is listed at 6'7\" and plays small forward on his DMVExposureHoops player profile. He is also featured at No. 9 in the DMVExposureHoops Class of 2029 rankings, placing him among the prospects the platform is tracking in Virginia's 2029 class.\n\nAn offer represents an opportunity and a sign of a college program's interest. Cole's next steps will come through continued development and performance with his high school and club teams. DMVExposureHoops will continue following his recruiting journey. Congratulations to Kaedyn Cole on the reported Virginia Tech offer.\n\nSource: Patrick O'Brien (@POBScout), recruiting update posted December 24, 2026."
   },
+  {
+    title: "Jeremiah Hopkins Receives an Offer from Old Dominion",
+    classYear: "2030",
+    date: "December 24, 2026",
+    content: "Class of 2030 small forward Jeremiah Hopkins has received an offer from Old Dominion University. The 6'7\" prospect attends St. Paul VI Catholic High School and is now ranked No. 4 in the DMVExposureHoops Class of 2030 rankings.\n\nThe Old Dominion offer marks an important recruiting milestone for Hopkins as he continues his high-school basketball journey. At 6'7\", Hopkins brings positional size to the small forward spot. His development and performances at St. Paul VI will be worth following as his recruitment progresses.\n\nDMVExposureHoops congratulates Jeremiah Hopkins on his offer from Old Dominion University and will continue tracking his progress in the Class of 2030."
+  },
 ];

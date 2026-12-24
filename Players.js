@@ -175,7 +175,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "J’Lon Lyons",
     "classYear": "2027",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "PG",
     "school": "Grace Brethren Christian",
@@ -187,7 +187,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Brandon Woodard",
     "classYear": "2027",
-    "height": "6'8"",
+    "height": "6'8\"",
     "weight": "",
     "position": "PF",
     "school": "Bishop McNamara",
@@ -199,7 +199,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Terence Jones III",
     "classYear": "2027",
-    "height": "5'11"",
+    "height": "5'11\"",
     "weight": "",
     "position": "PG",
     "school": "St. Frances Academy",
@@ -211,7 +211,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Ian Condon",
     "classYear": "2027",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "PF",
     "school": "Sidwell Friends School",
@@ -223,7 +223,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Corey Dixon",
     "classYear": "2027",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "PG",
     "school": "Bishop O’Connell",
@@ -247,7 +247,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jordan Hunter",
     "classYear": "2027",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SG",
     "school": "Highland School",
@@ -259,7 +259,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jymin Veney",
     "classYear": "2027",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SG",
     "school": "St. John’s College High School",
@@ -271,7 +271,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jared Jeffers",
     "classYear": "2027",
-    "height": "6'9"",
+    "height": "6'9\"",
     "weight": "",
     "position": "C",
     "school": "DeMatha Catholic",
@@ -295,7 +295,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Kirby Duran",
     "classYear": "2027",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "SG",
     "school": "Bishop McNamara",
@@ -307,7 +307,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Daniel Abass",
     "classYear": "2027",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "PF",
     "school": "DeMatha Catholic",
@@ -331,7 +331,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jahmai Drayton",
     "classYear": "2027",
-    "height": "6'11"",
+    "height": "6'11\"",
     "weight": "",
     "position": "PF",
     "school": "The St. James",
@@ -355,7 +355,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jordan Taylor",
     "classYear": "2027",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "St. John’s College High School",
@@ -367,7 +367,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Ashton Graves",
     "classYear": "2027",
-    "height": "6'4"",
+    "height": "6'4\"",
     "weight": "",
     "position": "SG",
     "school": "Hudson Catholic",
@@ -439,7 +439,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Isaiah Carpenter",
     "classYear": "2027",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "Clinton Grace Christian",
@@ -451,7 +451,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Junior Mancho",
     "classYear": "2027",
-    "height": "6'9"",
+    "height": "6'9\"",
     "weight": "",
     "position": "PF",
     "school": "Our Lady of Mount Carmel",
@@ -463,7 +463,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Keon Scott",
     "classYear": "2027",
-    "height": "6'2"",
+    "height": "6'2\"",
     "weight": "",
     "position": "PG",
     "school": "Meade High School",
@@ -475,7 +475,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Izzy Tchoubfong",
     "classYear": "2027",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "The Bullis School",
@@ -511,7 +511,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Kyle Logan",
     "classYear": "2027",
-    "height": "6'4"",
+    "height": "6'4\"",
     "weight": "",
     "position": "SG",
     "school": "Riverdale Baptist",
@@ -535,7 +535,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Makiah Gray",
     "classYear": "2027",
-    "height": "6'0"",
+    "height": "6'0\"",
     "weight": "",
     "position": "PG",
     "school": "The St. James Academy",
@@ -775,7 +775,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Isaiah Carter",
     "classYear": "2028",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "SF",
     "school": "The St. James (VA)",
@@ -787,7 +787,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Chacho Womack",
     "classYear": "2028",
-    "height": "6'4"",
+    "height": "6'4\"",
     "weight": "",
     "position": "SG",
     "school": "Petersburg High School (VA)",
@@ -799,7 +799,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Damien Robinson",
     "classYear": "2028",
-    "height": "6'2"",
+    "height": "6'2\"",
     "weight": "",
     "position": "PG",
     "school": "St. Paul VI Catholic (VA)",
@@ -811,7 +811,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Nash Avery",
     "classYear": "2028",
-    "height": "6'8"",
+    "height": "6'8\"",
     "weight": "",
     "position": "PF",
     "school": "Archbishop Spalding (MD)",
@@ -823,7 +823,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Ephriam Moore",
     "classYear": "2028",
-    "height": "6'9"",
+    "height": "6'9\"",
     "weight": "",
     "position": "C",
     "school": "Oak Hill Academy (VA)",
@@ -835,7 +835,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jaleel Smith",
     "classYear": "2028",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "SG",
     "school": "Oak Hill Academy (VA)",
@@ -907,7 +907,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Elijah McQueen",
     "classYear": "2028",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SG",
     "school": "Bishop O’Connell (VA)",
@@ -943,7 +943,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Kyle Brown",
     "classYear": "2028",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "SG",
     "school": "St. John’s College High School (DC)",
@@ -1315,7 +1315,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jahad Mansour",
     "classYear": "2028",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SG",
     "school": "Edison High School (VA)",
@@ -1375,7 +1375,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Alex Alexander",
     "classYear": "2029",
-    "height": "6'10"",
+    "height": "6'10\"",
     "weight": "",
     "position": "PF",
     "school": "Gillion Academy (VA)",
@@ -1387,7 +1387,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "King Bacot",
     "classYear": "2029",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SG",
     "school": "Petersburg High School (VA)",
@@ -1399,7 +1399,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Damari Smith",
     "classYear": "2029",
-    "height": "6'0"",
+    "height": "6'0\"",
     "weight": "",
     "position": "PG",
     "school": "St. Christopher’s School (VA)",
@@ -1423,7 +1423,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Nas Abraham",
     "classYear": "2029",
-    "height": "6'9"",
+    "height": "6'9\"",
     "weight": "",
     "position": "PF",
     "school": "Prince George’s Christian Academy (MD)",
@@ -1507,7 +1507,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Toby Echebi",
     "classYear": "2029",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "SF",
     "school": "Bishop McNamara (MD)",
@@ -1519,7 +1519,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Harlem Nuñez",
     "classYear": "2029",
-    "height": "6'8"",
+    "height": "6'8\"",
     "weight": "",
     "position": "SF",
     "school": "The St. James (VA)",
@@ -1531,7 +1531,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Brayden Ragland",
     "classYear": "2029",
-    "height": "6'6"",
+    "height": "6'6\"",
     "weight": "",
     "position": "PF",
     "school": "Highland School (VA)",
@@ -1543,7 +1543,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jaiden Hunter",
     "classYear": "2029",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "PF",
     "school": "Miller School (VA)",
@@ -1603,7 +1603,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Aydin Jones",
     "classYear": "2029",
-    "height": "6'0"",
+    "height": "6'0\"",
     "weight": "",
     "position": "PG",
     "school": "Norview High School (VA)",
@@ -1627,7 +1627,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Joel Fullwood",
     "classYear": "2029",
-    "height": "5'10"",
+    "height": "5'10\"",
     "weight": "",
     "position": "SG",
     "school": "Hampton High School (VA)",
@@ -1651,7 +1651,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Mason Williams",
     "classYear": "2029",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "SG",
     "school": "Roanoke Catholic School (VA)",
@@ -1711,7 +1711,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Corey Brandon",
     "classYear": "2029",
-    "height": "6'0"",
+    "height": "6'0\"",
     "weight": "",
     "position": "PG",
     "school": "The Potomac School (VA)",
@@ -1855,7 +1855,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Shaquantay Evans Jr.",
     "classYear": "2029",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "PG",
     "school": "Lake Taylor High School (VA)",
@@ -1867,7 +1867,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Paxton Tolliver",
     "classYear": "2029",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "Miller School (VA)",
@@ -1879,7 +1879,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Kane Winiarski",
     "classYear": "2029",
-    "height": "6'2"",
+    "height": "6'2\"",
     "weight": "",
     "position": "PG",
     "school": "Trinity Episcopal School (VA)",
@@ -1963,7 +1963,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Jayden Nunez",
     "classYear": "2030",
-    "height": "6'7"",
+    "height": "6'7\"",
     "weight": "",
     "position": "PF",
     "school": "Bishop Ireton",
@@ -1975,7 +1975,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Titus Coleman",
     "classYear": "2030",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "Bishop Ireton",
@@ -1987,7 +1987,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "DJ Walker",
     "classYear": "2030",
-    "height": "6'3"",
+    "height": "6'3\"",
     "weight": "",
     "position": "SF",
     "school": "McDonogh",
@@ -1999,7 +1999,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Chase Oliver",
     "classYear": "2030",
-    "height": "6'2"",
+    "height": "6'2\"",
     "weight": "",
     "position": "PG",
     "school": "St. Frances Academy",
@@ -2011,7 +2011,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "KJ Worsley",
     "classYear": "2030",
-    "height": "6'1"",
+    "height": "6'1\"",
     "weight": "",
     "position": "SG",
     "school": "Archbishop Spalding",
@@ -2023,7 +2023,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Khyri Tomlinson",
     "classYear": "2030",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "Gonzaga",
@@ -2035,7 +2035,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Baye Dame Keita",
     "classYear": "2030",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SG",
     "school": "S3 Academy",
@@ -2047,7 +2047,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Elliott Franklin",
     "classYear": "2030",
-    "height": "6'5"",
+    "height": "6'5\"",
     "weight": "",
     "position": "SF",
     "school": "The Potomac School",
@@ -2059,7 +2059,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Elex Churchwell",
     "classYear": "2030",
-    "height": "6'4"",
+    "height": "6'4\"",
     "weight": "",
     "position": "SF",
     "school": "St. Christopher's",
@@ -2071,7 +2071,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Amir Richardson",
     "classYear": "2030",
-    "height": "6'2"",
+    "height": "6'2\"",
     "weight": "",
     "position": "SG",
     "school": "St. Frances Academy",
@@ -2083,7 +2083,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Eli Nelson",
     "classYear": "2030",
-    "height": "5'10"",
+    "height": "5'10\"",
     "weight": "",
     "position": "PG",
     "school": "Trinity Episcopal",
@@ -2095,7 +2095,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Grant Wimmer",
     "classYear": "2030",
-    "height": "6'0"",
+    "height": "6'0\"",
     "weight": "",
     "position": "SG",
     "school": "Trinity Episcopal",
@@ -2107,7 +2107,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
   {
     "name": "Wale Oladotun",
     "classYear": "2030",
-    "height": "5'11"",
+    "height": "5'11\"",
     "weight": "",
     "position": "SG",
     "school": "James Hubert Blake",
@@ -3564,5 +3564,16 @@ Gabler also brings playmaking ability, can knock down shots, and provides strong
     highlightLink: "",
     bio: "Kaedyn Cole is a 6'7\" small forward in the Class of 2029 at Petersburg High School in Virginia. He is listed at No. 9 in the DMVExposureHoops Class of 2029 rankings."
   },
+  {
+    name: "Jeremiah Hopkins",
+    classYear: "2030",
+    height: "6'7\"",
+    weight: "",
+    position: "SF",
+    school: "St. Paul VI Catholic High School",
+    state: "Virginia",
+    aauTeam: "",
+    highlightLink: "",
+    bio: "Jeremiah Hopkins is a 6'7\" small forward in the Class of 2030 at St. Paul VI Catholic High School. He has received an offer from Old Dominion University. He is listed at No. 4 in the DMVExposureHoops Class of 2030 rankings."
+  },
 ];
-

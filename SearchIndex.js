@@ -1,5 +1,26 @@
 window.siteSearchIndex = [
   {
+    "name": "Jeremiah Hopkins",
+    "type": "Player Profile",
+    "detail": "Class of 2030 · 6'7\" SF · St. Paul VI Catholic High School",
+    "url": "player.html?name=Jeremiah%20Hopkins",
+    "searchText": "Jeremiah Hopkins St. Paul VI Catholic High School 2030 6'7 SF"
+  },
+  {
+    "name": "Jeremiah Hopkins",
+    "type": "Ranking",
+    "detail": "Class of 2030 · #4 · St. Paul VI Catholic High School",
+    "url": "2030-rankings.html#player-jeremiah-hopkins",
+    "searchText": "Jeremiah Hopkins St. Paul VI Catholic High School 2030 #4"
+  },
+  {
+    "name": "Jeremiah Hopkins",
+    "type": "Article",
+    "detail": "Old Dominion offer · Class of 2030",
+    "url": "article.html?id=3",
+    "searchText": "Jeremiah Hopkins Old Dominion University offer 2030"
+  },
+  {
     "name": "Malik Caldwell",
     "type": "Player Profile",
     "detail": "Class of 2028 · Player profile",
@@ -1227,13 +1248,6 @@ window.siteSearchIndex = [
     "detail": "Class of 2030 · #15 · Maret",
     "url": "2030-rankings.html#player-jackson-bonner",
     "searchText": "Jackson Bonner Maret 2030"
-  },
-  {
-    "name": "Kibibi Bonner",
-    "type": "Ranking",
-    "detail": "Class of 2030 · #16 · Maret",
-    "url": "2030-rankings.html#player-kibibi-bonner",
-    "searchText": "Kibibi Bonner Maret 2030"
   },
   {
     "name": "Cailen Springs",
