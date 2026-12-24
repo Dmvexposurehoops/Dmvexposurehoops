@@ -146,13 +146,12 @@
   const weight=field(s.message,'Weight');
   const bio=field(s.message,'Additional information');
   const photo=field(s.message,'Player photo URL');
-  if(!photo)throw new Error('A player photo is required before this profile can be approved.');
   const instagram=field(s.message,'Instagram URL'),tiktok=field(s.message,'TikTok URL'),youtube=field(s.message,'YouTube URL'),xUrl=field(s.message,'X URL');
   const {data:existing,error:lookupError}=await db.from('profiles').select('id').eq('owner_id',s.user_id).ilike('name',name).limit(1);
   if(lookupError)throw lookupError;
   if(existing&&existing.length)throw new Error('This account already has a profile with that name. Submit a profile update instead.');
   const {data:profile,error}=await db.from('profiles').insert({
-   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,secondary_position:secondaryPosition||null,height:height||null,weight:weight||null,bio:bio||null,photo_url:photo,instagram_url:instagram||null,tiktok_url:tiktok||null,youtube_url:youtube||null,x_url:xUrl||null,status:'approved'
+   owner_id:s.user_id,name,class_year:year||null,school:school||null,position:position||null,secondary_position:secondaryPosition||null,height:height||null,weight:weight||null,bio:bio||null,photo_url:photo||null,instagram_url:instagram||null,tiktok_url:tiktok||null,youtube_url:youtube||null,x_url:xUrl||null,status:'approved'
   }).select('id').single();
   if(error)throw error;
   const {error:submissionError}=await db.from('submissions').update({status:'approved',profile_id:profile.id,reviewed_at:new Date().toISOString()}).eq('id',s.id);
