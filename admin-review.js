@@ -68,7 +68,7 @@
  }
  enableNotificationsBtn.addEventListener('click',enableNotifications);
  function isClaim(s){return s.submission_type==='other'&&(s.title||'').startsWith('Profile claim: ');}
- function field(message,label){const line=(message||'').split('\n').find(x=>x.startsWith(label+':'));return line?line.slice(label.length+1).trim():'';}
+ function field(message,label){const line=(message||'').split(/\\n|\r?\n/).find(x=>x.startsWith(label+':'));return line?line.slice(label.length+1).trim():'';}
  async function addPrivateMedia(card,s){
   const entries=[];
   const photo=field(s.message,'Uploaded photo URL');
