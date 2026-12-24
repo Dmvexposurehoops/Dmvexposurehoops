@@ -1,5 +1,12 @@
 window.siteSearchIndex = [
   {
+    "name": "Basir Smallwood",
+    "type": "Player Profile",
+    "detail": "Class of 2030 · 6'5\" SG/PG · Bethel Academy",
+    "url": "player.html?name=Basir%20Smallwood",
+    "searchText": "Basir Smallwood Bethel Academy 2030 6'5 SG PG"
+  },
+  {
     "name": "Jeremiah Hopkins",
     "type": "Player Profile",
     "detail": "Class of 2030 · 6'7\" SF · St. Paul VI Catholic High School",
@@ -41,7 +48,6 @@ window.siteSearchIndex = [
     "url": "player.html?name=Kingsley%20Chen",
     "searchText": "Kingsley Chen Point Guard 2031 slasher speed attacking rim three point shooting"
   },
-
   {
     "name": "Mason Gregory",
     "type": "Player Profile",
@@ -49,7 +55,6 @@ window.siteSearchIndex = [
     "url": "player.html?name=Mason%20Gregory",
     "searchText": "Mason Gregory College Achieve Monmouth Regional Point Guard 2029 mid-range finishing defense"
   },
-
   {
     "name": "Tristan Hutchins",
     "type": "Player Profile",
@@ -57,7 +62,6 @@ window.siteSearchIndex = [
     "url": "player.html?name=Tristan%20Hutchins",
     "searchText": "Tristan Hutchins University High School Shooting Guard Combo Guard 2028 facilitator court vision defense"
   },
-
   {
     "name": "Zach Taylor",
     "type": "Player Profile",
@@ -65,7 +69,6 @@ window.siteSearchIndex = [
     "url": "player.html?name=Zach%20Taylor",
     "searchText": "Zach Taylor Hebron High School Point Guard 2030 playmaking shooter"
   },
-
   {
     "name": "Adrian Pena",
     "type": "Player Profile",
@@ -1149,112 +1152,105 @@ window.siteSearchIndex = [
     "type": "Ranking",
     "detail": "Class of 2030 · #1 · DeMatha Catholic",
     "url": "2030-rankings.html#player-jayden-nunez",
-    "searchText": "Jayden Nunez DeMatha Catholic 2030"
+    "searchText": "Jayden Nunez DeMatha Catholic 2030 #1"
   },
   {
     "name": "Titus Coleman",
     "type": "Ranking",
     "detail": "Class of 2030 · #2 · Bishop Ireton",
     "url": "2030-rankings.html#player-titus-coleman",
-    "searchText": "Titus Coleman Bishop Ireton 2030"
+    "searchText": "Titus Coleman Bishop Ireton 2030 #2"
   },
   {
     "name": "DJ Walker",
     "type": "Ranking",
     "detail": "Class of 2030 · #3 · McDonogh",
     "url": "2030-rankings.html#player-dj-walker",
-    "searchText": "DJ Walker McDonogh 2030"
+    "searchText": "DJ Walker McDonogh 2030 #3"
   },
   {
     "name": "Chase Oliver",
     "type": "Ranking",
-    "detail": "Class of 2030 · #4 · St. Frances Academy",
+    "detail": "Class of 2030 · #5 · St. Frances Academy",
     "url": "2030-rankings.html#player-chase-oliver",
-    "searchText": "Chase Oliver St. Frances Academy 2030"
+    "searchText": "Chase Oliver St. Frances Academy 2030 #5"
   },
   {
     "name": "KJ Worsley",
     "type": "Ranking",
-    "detail": "Class of 2030 · #5 · Archbishop Spalding",
+    "detail": "Class of 2030 · #6 · Archbishop Spalding",
     "url": "2030-rankings.html#player-kj-worsley",
-    "searchText": "KJ Worsley Archbishop Spalding 2030"
+    "searchText": "KJ Worsley Archbishop Spalding 2030 #6"
   },
   {
     "name": "Khyri Tomlinson",
     "type": "Ranking",
-    "detail": "Class of 2030 · #6 · Gonzaga",
+    "detail": "Class of 2030 · #7 · Gonzaga",
     "url": "2030-rankings.html#player-khyri-tomlinson",
-    "searchText": "Khyri Tomlinson Gonzaga 2030"
+    "searchText": "Khyri Tomlinson Gonzaga 2030 #7"
   },
   {
     "name": "Baye Dame Keita",
     "type": "Ranking",
-    "detail": "Class of 2030 · #7 · S3 Academy",
+    "detail": "Class of 2030 · #8 · S3 Academy",
     "url": "2030-rankings.html#player-baye-dame-keita",
-    "searchText": "Baye Dame Keita S3 Academy 2030"
+    "searchText": "Baye Dame Keita S3 Academy 2030 #8"
   },
   {
     "name": "Elliott Franklin",
     "type": "Ranking",
-    "detail": "Class of 2030 · #8 · The Potomac School",
+    "detail": "Class of 2030 · #9 · The Potomac School",
     "url": "2030-rankings.html#player-elliott-franklin",
-    "searchText": "Elliott Franklin The Potomac School 2030"
+    "searchText": "Elliott Franklin The Potomac School 2030 #9"
   },
   {
     "name": "Elex Churchwell",
     "type": "Ranking",
-    "detail": "Class of 2030 · #9 · St. Christopher's",
+    "detail": "Class of 2030 · #11 · St. Christopher's",
     "url": "2030-rankings.html#player-elex-churchwell",
-    "searchText": "Elex Churchwell St. Christopher's 2030"
+    "searchText": "Elex Churchwell St. Christopher's 2030 #11"
   },
   {
     "name": "Amir Richardson",
     "type": "Ranking",
-    "detail": "Class of 2030 · #10 · St. Frances Academy",
+    "detail": "Class of 2030 · #12 · St. Frances Academy",
     "url": "2030-rankings.html#player-amir-richardson",
-    "searchText": "Amir Richardson St. Frances Academy 2030"
+    "searchText": "Amir Richardson St. Frances Academy 2030 #12"
   },
   {
     "name": "Eli Nelson",
     "type": "Ranking",
-    "detail": "Class of 2030 · #11 · Trinity Episcopal",
+    "detail": "Class of 2030 · #13 · Trinity Episcopal",
     "url": "2030-rankings.html#player-eli-nelson",
-    "searchText": "Eli Nelson Trinity Episcopal 2030"
+    "searchText": "Eli Nelson Trinity Episcopal 2030 #13"
   },
   {
     "name": "Grant Wimmer",
     "type": "Ranking",
-    "detail": "Class of 2030 · #12 · Trinity Episcopal",
+    "detail": "Class of 2030 · #14 · Trinity Episcopal",
     "url": "2030-rankings.html#player-grant-wimmer",
-    "searchText": "Grant Wimmer Trinity Episcopal 2030"
+    "searchText": "Grant Wimmer Trinity Episcopal 2030 #14"
   },
   {
     "name": "Wale Oladotun",
     "type": "Ranking",
-    "detail": "Class of 2030 · #13 · James Hubert Blake",
+    "detail": "Class of 2030 · #15 · James Hubert Blake",
     "url": "2030-rankings.html#player-wale-oladotun",
-    "searchText": "Wale Oladotun James Hubert Blake 2030"
+    "searchText": "Wale Oladotun James Hubert Blake 2030 #15"
   },
   {
     "name": "Cameron Hall",
     "type": "Ranking",
-    "detail": "Class of 2030 · #14 · Maret",
+    "detail": "Class of 2030 · #16 · Maret",
     "url": "2030-rankings.html#player-cameron-hall",
-    "searchText": "Cameron Hall Maret 2030"
-  },
-  {
-    "name": "Jackson Bonner",
-    "type": "Ranking",
-    "detail": "Class of 2030 · #15 · Maret",
-    "url": "2030-rankings.html#player-jackson-bonner",
-    "searchText": "Jackson Bonner Maret 2030"
+    "searchText": "Cameron Hall Maret 2030 #16"
   },
   {
     "name": "Cailen Springs",
     "type": "Ranking",
     "detail": "Class of 2030 · #17 · The Boys' Latin School",
     "url": "2030-rankings.html#player-cailen-springs",
-    "searchText": "Cailen Springs The Boys' Latin School 2030"
+    "searchText": "Cailen Springs The Boys' Latin School 2030 #17"
   },
   {
     "name": "Micah Hogg",
@@ -2235,4 +2231,12 @@ window.siteSearchIndex = [
     "detail": "Class of 2031 · October 2026",
     "url": "2031-watchlist.html?month=october#player-jayden-chen",
     "searchText": "Jayden Chen 2031 october"
-  }];
+  },
+  {
+    "name": "Basir Smallwood",
+    "type": "Ranking",
+    "detail": "Class of 2030 · #10 · Bethel Academy",
+    "url": "2030-rankings.html#player-basir-smallwood",
+    "searchText": "Basir Smallwood Bethel Academy 2030 #10"
+  }
+];

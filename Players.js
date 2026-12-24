@@ -3576,4 +3576,17 @@ Gabler also brings playmaking ability, can knock down shots, and provides strong
     highlightLink: "",
     bio: "Jeremiah Hopkins is a 6'7\" small forward in the Class of 2030 at St. Paul VI Catholic High School. He has received an offer from Old Dominion University. He is listed at No. 4 in the DMVExposureHoops Class of 2030 rankings."
   },
+
+  {
+    "name": "Basir Smallwood",
+    "classYear": "2030",
+    "height": "6'5\"",
+    "weight": "",
+    "position": "SG/PG",
+    "school": "Bethel Academy",
+    "state": "",
+    "aauTeam": "",
+    "highlightLink": "",
+    "bio": "Basir Smallwood is a 6'5\" guard at Bethel Academy in the Class of 2030. He is listed as a shooting guard and point guard."
+  },
 ];

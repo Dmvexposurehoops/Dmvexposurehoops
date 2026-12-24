@@ -1172,14 +1172,7 @@ window.playerMentions = {
       "url": "2030-rankings.html"
     }
   ],
-  "jacksonbonner": [
-    {
-      "type": "ranking",
-      "label": "Class of 2030 rankings",
-      "url": "2030-rankings.html"
-    }
-  ],
-  "cailensprings": [
+"cailensprings": [
     {
       "type": "ranking",
       "label": "Class of 2030 rankings",
@@ -2165,6 +2158,13 @@ window.playerMentions = {
       "type": "article",
       "label": "Kaedyn Cole Receives an Offer from Virginia Tech",
       "url": "article.html?id=2"
+    }
+  ],
+  "basirsmallwood": [
+    {
+      "type": "ranking",
+      "label": "Class of 2030 rankings · #10",
+      "url": "2030-rankings.html#player-basir-smallwood"
     }
   ],
 };
