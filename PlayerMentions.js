@@ -2166,5 +2166,10 @@ window.playerMentions = {
       "label": "Class of 2030 rankings · #10",
       "url": "2030-rankings.html#player-basir-smallwood"
     }
-  ],
+
+    {
+      "type": "performance",
+      "label": "Performance Spotlight · 22 PTS / 11 REB / 7 AST",
+      "url": "performance-basir-smallwood.html"
+    },  ],
 };

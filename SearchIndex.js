@@ -2238,5 +2238,12 @@ window.siteSearchIndex = [
     "detail": "Class of 2030 · #10 · Bethel Academy",
     "url": "2030-rankings.html#player-basir-smallwood",
     "searchText": "Basir Smallwood Bethel Academy 2030 #10"
+  },
+  {
+    "name": "Basir Smallwood Performance Spotlight",
+    "type": "Performance",
+    "detail": "22 points · 11 rebounds · 7 assists · Bethel Academy",
+    "url": "performance-basir-smallwood.html",
+    "searchText": "Basir Smallwood 22 points 11 rebounds 7 assists Bethel Academy performance spotlight"
   }
 ];
