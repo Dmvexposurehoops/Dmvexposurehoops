@@ -2138,4 +2138,11 @@ window.playerMentions = {
       "url": "2031-watchlist.html"
     }
   ]
+  "kaedyncole": [
+    {
+      "type": "ranking",
+      "label": "Class of 2029 DMV Top 50",
+      "url": "2029-rankings.html"
+    }
+  ],
 };
