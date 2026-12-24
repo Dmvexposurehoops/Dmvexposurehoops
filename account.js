@@ -66,7 +66,7 @@
   e.preventDefault();hide();const {data:{user}}=await client.auth.getUser();if(!user){show('Please sign in again.','error');await refresh();return;}
   const name=$('playerName').value.trim(),year=$('classYear').value.trim();
   const photoFile=$('playerPhoto').files[0];
-  if(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024){show('Choose a JPG, PNG or WebP photo no larger than 5 MB.','error');return;}
+  if(photoFile&&(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024)){show('Choose a JPG, PNG or WebP photo no larger than 5 MB.','error');return;}
   if(year&&!/^20\d{2}$/.test(year)){show('Enter a four-digit graduating class, such as 2029.','error');return;}
   const details=['Player name: '+name,'Graduating class: '+(year||'Not provided'),'School: '+$('school').value.trim(),'Position: '+$('position').value.trim(),'Secondary Position: '+$('secondaryPosition').value.trim(),'Height: '+$('height').value.trim(),'Weight: '+$('weight').value.trim(),'Instagram URL: '+$('instagramUrl').value.trim(),'TikTok URL: '+$('tiktokUrl').value.trim(),'YouTube URL: '+$('youtubeUrl').value.trim(),'X URL: '+$('xUrl').value.trim(),'Additional information: '+$('bio').value.trim()].join('\n');
   const button=$('submitProfileButton');button.disabled=true;
