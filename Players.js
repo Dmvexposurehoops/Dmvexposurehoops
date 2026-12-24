@@ -3562,7 +3562,7 @@ Gabler also brings playmaking ability, can knock down shots, and provides strong
     state: "Virginia",
     aauTeam: "",
     highlightLink: "",
-    bio: "Kaedyn Cole is a 6'6\" small forward in the Class of 2029 at Petersburg High School in Virginia. He is listed at No. 9 in the DMVExposureHoops Class of 2029 rankings."
+    bio: "Kaedyn Cole is a 6'7\" small forward in the Class of 2029 at Petersburg High School in Virginia. He is listed at No. 9 in the DMVExposureHoops Class of 2029 rankings."
   },
 ];
 
