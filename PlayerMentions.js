@@ -1,6 +1,6 @@
 /* Generated from all published rankings, watchlists, and articles. Keep in sync when adding coverage. */
 window.playerMentions = {
-  "jlonlyons": [
+  "damarismith": [\n    {\n      "type": "article",\n      "label": "Coastal California offer feature",\n      "url": "article.html?id=0"\n    },\n    {\n      "type": "ranking",\n      "label": "Class of 2029 rankings",\n      "url": "2029-rankings.html"\n    }\n  ],\n  "jlonlyons": [
     {
       "type": "ranking",
       "label": "Class of 2027 rankings",
