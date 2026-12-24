@@ -2143,6 +2143,11 @@ window.playerMentions = {
       "type": "ranking",
       "label": "Class of 2029 DMV Top 50",
       "url": "2029-rankings.html"
+    },
+    {
+      "type": "article",
+      "label": "Kaedyn Cole Receives an Offer from Virginia Tech",
+      "url": "article.html?id=2"
     }
   ],
 };
