@@ -3539,4 +3539,17 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "highlightLink": "",
     "bio": "This player profile was created because Jayden Chen appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
   }
+  {
+    name: "Easton Gabler",
+    classYear: "2031",
+    height: "5'10\"",
+    weight: "145 lbs",
+    position: "PG",
+    school: "Taylor Middle School",
+    aauTeam: "",
+    highlightLink: "",
+    bio: `Easton Gabler is a 5'10", 145-pound Class of 2031 point guard at Taylor Middle School. He brings an attacking mindset to the court as a slasher who looks to get downhill and put pressure on opposing defenses.
+
+Gabler also brings playmaking ability, can knock down shots, and provides strong defense. His ability to contribute as a scorer, facilitator, and defender gives him multiple ways to impact the game.`
+  },
 ];
