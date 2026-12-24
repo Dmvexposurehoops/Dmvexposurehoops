@@ -1,5 +1,12 @@
 const articles = [
   {
+    title: "Basir Smallwood Posts 22 Points, 11 Rebounds and 7 Assists",
+    classYear: "2030",
+    date: "December 24, 2026",
+    content: "Bethel Academy Class of 2030 guard Basir Smallwood delivered an all-around performance, finishing with 22 points, 11 rebounds and 7 assists in a game against Clinton Grace on December 22. The 6'5\" guard filled the stat sheet on both ends, contributing as a scorer, rebounder and playmaker.\n\nSmallwood's 22 points led his scoring contribution, while his 11 rebounds added a strong presence on the glass. He also recorded 7 assists, showing his ability to create opportunities for teammates and impact the game beyond scoring. The balanced stat line highlights the multiple ways he contributed to Bethel Academy.\n\nSmallwood is listed as a Class of 2030 prospect and appears at No. 10 in the DMVExposureHoops Class of 2030 rankings. DMVExposureHoops will continue following his development and performances throughout the season.\n\nPerformance graphic/photo credit: @Clinton Grace (12/22)."
+  },
+
+  {
     title: "Damari Smith Picks Up an Offer from Coastal California",
     classYear: "2029",
     date: "December 23, 2026",

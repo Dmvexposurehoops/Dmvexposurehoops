@@ -24,7 +24,7 @@ window.siteSearchIndex = [
     "name": "Jeremiah Hopkins",
     "type": "Article",
     "detail": "Old Dominion offer · Class of 2030",
-    "url": "article.html?id=3",
+    "url": "article.html?id=4",
     "searchText": "Jeremiah Hopkins Old Dominion University offer 2030"
   },
   {
@@ -2245,5 +2245,12 @@ window.siteSearchIndex = [
     "detail": "22 points · 11 rebounds · 7 assists · Bethel Academy",
     "url": "performance-basir-smallwood.html",
     "searchText": "Basir Smallwood 22 points 11 rebounds 7 assists Bethel Academy performance spotlight"
+  },
+  {
+    "name": "Basir Smallwood Posts 22 Points, 11 Rebounds and 7 Assists",
+    "type": "Article",
+    "detail": "Class of 2030 · Bethel Academy · 22 PTS / 11 REB / 7 AST",
+    "url": "article.html?id=0",
+    "searchText": "Basir Smallwood Bethel Academy 22 points 11 rebounds 7 assists Clinton Grace December 22 2026"
   }
 ];
