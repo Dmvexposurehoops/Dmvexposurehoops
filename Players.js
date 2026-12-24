@@ -3555,7 +3555,7 @@ Gabler also brings playmaking ability, can knock down shots, and provides strong
   {
     name: "Kaedyn Cole",
     classYear: "2029",
-    height: "6'6\"",
+    height: "6'7\"",
     weight: "",
     position: "SF",
     school: "Petersburg High School",
