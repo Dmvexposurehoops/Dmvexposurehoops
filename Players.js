@@ -3538,7 +3538,7 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
     "aauTeam": "",
     "highlightLink": "",
     "bio": "This player profile was created because Jayden Chen appears in DMVExposureHoops rankings, watchlists, or articles. Player details have not yet been submitted or verified."
-  }
+  },
   {
     name: "Easton Gabler",
     classYear: "2031",
