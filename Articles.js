@@ -11,4 +11,10 @@ const articles = [
     date: "December 7, 2026",
     content: "DJ Spears, a 2030 5’9”, 185-pound guard from Alexander Central, put together an impressive all-around performance, finishing with 17 points, 8 rebounds, 6 assists, 4 steals, and 2 blocks. His ability to contribute across multiple statistical categories made this a standout performance, showing that his impact went well beyond scoring.\n\nAs a playmaker, Spears showcases the ability to affect the game in multiple ways. His 6 assists highlight his ability to create opportunities for teammates, while his 8 rebounds and 4 steals demonstrate his activity on the defensive end. Adding 2 blocks to his statline further emphasizes his defensive contributions. Combined with his 17 points, Spears showed the versatility to contribute as both a scorer and facilitator while making plays on the other end of the floor."
   }
+  {
+    title: "Kaedyn Cole Receives an Offer from Virginia Tech",
+    classYear: "2029",
+    date: "December 24, 2026",
+    content: "Class of 2029 prospect Kaedyn Cole has received an offer from Virginia Tech, according to a recruiting update shared by Patrick O'Brien. The reported offer is another notable recruiting milestone for the Petersburg High School standout as his recruitment continues to develop.\n\nCole is listed at 6'7\" and plays small forward on his DMVExposureHoops player profile. He is also featured at No. 9 in the DMVExposureHoops Class of 2029 rankings, placing him among the prospects the platform is tracking in Virginia's 2029 class.\n\nAn offer represents an opportunity and a sign of a college program's interest. Cole's next steps will come through continued development and performance with his high school and club teams. DMVExposureHoops will continue following his recruiting journey. Congratulations to Kaedyn Cole on the reported Virginia Tech offer.\n\nSource: Patrick O'Brien (@POBScout), recruiting update posted December 24, 2026."
+  },
 ];
