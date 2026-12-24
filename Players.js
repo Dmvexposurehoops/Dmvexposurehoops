@@ -3552,5 +3552,17 @@ Nwosu also makes an impact on the defensive end as a good shot blocker, using hi
 
 Gabler also brings playmaking ability, can knock down shots, and provides strong defense. His ability to contribute as a scorer, facilitator, and defender gives him multiple ways to impact the game.`
   },
+  {
+    name: "Kaedyn Cole",
+    classYear: "2029",
+    height: "6'6\"",
+    weight: "",
+    position: "SF",
+    school: "Petersburg High School",
+    state: "Virginia",
+    aauTeam: "",
+    highlightLink: "",
+    bio: "Kaedyn Cole is a 6'6\" small forward in the Class of 2029 at Petersburg High School in Virginia. He is listed at No. 9 in the DMVExposureHoops Class of 2029 rankings."
+  },
 ];
 
