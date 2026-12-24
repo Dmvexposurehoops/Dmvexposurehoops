@@ -1,4 +1,4 @@
-const articles = [
+var articles = window.articles = [
   {
     title: "Basir Smallwood Posts 22 Points, 11 Rebounds and 7 Assists",
     classYear: "2030",

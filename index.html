@@ -62,6 +62,16 @@
 .home-empty{padding:24px;border:1px dashed #444a52;border-radius:14px;color:#a8adb5;text-align:center}
 .home-proofline{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
 .home-proofline span{padding:7px 10px;border:1px solid #353a41;border-radius:7px;color:#b8bdc5;font-size:11px;font-weight:750}
+.home-visual-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.72fr);align-items:center;gap:clamp(18px,4vw,42px);margin:30px 0;padding:clamp(16px,3vw,26px);border:1px solid #303640;border-radius:18px;background:linear-gradient(120deg,#15191f,#0c1016);color:#f5f7fa;text-decoration:none;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.home-visual-feature.reverse{grid-template-columns:minmax(210px,.72fr) minmax(0,1fr)}
+.home-visual-feature.reverse img{order:-1}
+.home-visual-feature .visual-copy{padding:8px}
+.home-visual-feature .visual-kicker{display:block;color:#ff974e;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.home-visual-feature h2{font-size:clamp(1.45rem,3.5vw,2.35rem);line-height:1.04;margin:0 0 10px}
+.home-visual-feature p{color:#b8bdc5;margin:0 0 15px;max-width:520px}
+.home-visual-feature .visual-link{color:#ff974e;font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.home-visual-feature img{display:block;width:100%;max-height:440px;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:11px;border:1px solid #343b46}
+@media(max-width:760px){.home-visual-feature,.home-visual-feature.reverse{grid-template-columns:1fr;gap:14px}.home-visual-feature.reverse img{order:0}.home-visual-feature img{max-height:460px;max-width:420px;justify-self:center}.home-visual-feature .visual-copy{padding:4px 2px}}
 @media(max-width:760px){.home-hero{grid-template-columns:1fr!important;min-height:0!important}.hero-art{min-height:230px}.court-ring{width:220px}.art-label{right:4%;bottom:2%}.home-feature-grid,.home-player-grid{grid-template-columns:1fr 1fr}.home-section-head{align-items:flex-start;flex-direction:column}.home-feed{grid-template-columns:1fr}}
 @media(max-width:480px){.home-feature-grid,.home-player-grid{grid-template-columns:1fr}.home-hero h1{font-size:clamp(2.8rem,14vw,4rem)!important}.home-actions a{flex:1 1 100%}}
 </style>
@@ -83,7 +93,13 @@
 </section>
 
 <section class="home-section">
-<div class="home-section-head"><div><span class="eyebrow">Explore the platform</span><h2>Everything DMV basketball, in one place.</h2><p>Follow the players and stories shaping the region.</p></div></div>
+<div class="home-section-head"><div><span class="eyebrow">Explore the platform
+
+<a class="home-visual-feature" href="article.html?id=4">
+ <div class="visual-copy"><span class="visual-kicker">Recruiting update · Class of 2030</span><h2>Jeremiah Hopkins earns an offer from Old Dominion</h2><p>The Paul VI forward is adding a major recruiting milestone to his Class of 2030 journey.</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148094810-875c0c66-a59f-4f5b-a6d2-a85b8e526b05.webp" alt="Jeremiah Hopkins Old Dominion offer graphic" loading="lazy">
+</a>
+</span><h2>Everything DMV basketball, in one place.</h2><p>Follow the players and stories shaping the region.</p></div></div>
 <div class="home-feature-grid">
 <a class="home-feature" href="players.html"><div class="feature-icon">01</div><h3>Player Profiles</h3><p>Discover DMV players, their backgrounds, positions, schools and highlights.</p></a>
 <a class="home-feature" href="rankings.html"><div class="feature-icon">02</div><h3>Rankings</h3><p>Explore our DMV player rankings and follow talent across the region.</p></a>
@@ -92,12 +108,24 @@
 </section>
 
 <section class="home-section" id="featured-players">
+
+<a class="home-visual-feature reverse" href="article.html?id=3">
+ <div class="visual-copy"><span class="visual-kicker">Recruiting update · Class of 2029</span><h2>Kaedyn Cole receives a Virginia Tech offer</h2><p>The Petersburg standout adds a Power Four program to his recruiting story.</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148097027-3b9cc211-d915-4805-b3aa-372797213f4c.webp" alt="Kaedyn Cole Virginia Tech offer graphic" loading="lazy">
+</a>
+
 <div class="home-section-head"><div><span class="eyebrow">Know the names</span><h2>Players to watch</h2><p>Get familiar with players making an impact around the DMV.</p></div><a class="home-text-link" href="players.html">All player profiles ↗</a></div>
 <div id="homePlayerGrid" class="home-player-grid"><div class="home-empty">Loading player profiles…</div></div>
 </section>
 
 <section class="home-section">
-<div class="home-section-head"><div><span class="eyebrow">Get in the mix</span><h2>Put your game on the map.</h2><p>Share your basketball journey with the DMV community.</p></div></div>
+<div class="home-section-head"><div><span class="eyebrow">Get in the mix
+
+<a class="home-visual-feature" href="players.html">
+ <div class="visual-copy"><span class="visual-kicker">Prospect watch · Class of 2030</span><h2>A rising Class of 2030 guard</h2><p>A new young guard has the DMV basketball community asking questions. Who do you think it is?</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148100876-29914510-0b3e-48b3-bd9f-c100ba3940ab.jpg" alt="Class of 2030 guard teaser photo" loading="lazy">
+</a>
+</span><h2>Put your game on the map.</h2><p>Share your basketball journey with the DMV community.</p></div></div>
 <div class="home-feature-grid">
 <a class="home-feature" href="exposure.html"><div class="feature-icon">↗</div><h3>Request Exposure</h3><p>Submit your highlights, stats or accomplishments for potential coverage.</p></a>
 <a class="home-feature" href="exposure.html"><div class="feature-icon">＋</div><h3>Player Submissions</h3><p>Send in player information and content for the DMVExposureHoops team to review.</p></a>
@@ -115,11 +143,23 @@
 </section>
 
 <section class="home-section" id="featured-articles">
+
+<a class="home-visual-feature" href="article.html?id=1">
+ <div class="visual-copy"><span class="visual-kicker">Recruiting update · Class of 2029</span><h2>Damari Smith picks up a Coastal California offer</h2><p>The Class of 2029 point guard continues to build his recruiting profile.</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148099067-4520f345-fa25-41bd-bfee-4dd6dc1fed5d.webp" alt="Damari Smith Coastal California offer graphic" loading="lazy">
+</a>
+
 <div class="home-section-head"><div><span class="eyebrow">Around the region</span><h2>Latest coverage</h2><p>Player stories and basketball updates from the DMV.</p></div><a class="home-text-link" href="articles.html">All articles ↗</a></div>
 <div id="homeArticleGrid" class="home-feed"><div class="home-empty">Loading latest coverage…</div></div>
 </section>
 
 <section class="home-cta">
+
+<a class="home-visual-feature reverse" href="players.html">
+ <div class="visual-copy"><span class="visual-kicker">Prospect watch · Class of 2029</span><h2>Another DMV guard to know</h2><p>A Class of 2029 guard is drawing attention. Stay tuned as we continue spotlighting emerging talent.</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148103073-0779188d-20a1-48b9-83f4-491471089bcc.jpg" alt="Class of 2029 guard teaser photo" loading="lazy">
+</a>
+
 <span class="eyebrow">Your next step starts here</span>
 <h2>Are you a DMV basketball player?</h2>
 <p>Get your name in front of the DMV basketball community. Explore the available exposure options and send in your information for review. Submissions are reviewed before anything is published, and exposure does not guarantee recruiting offers.</p>
@@ -127,7 +167,13 @@
 </section>
 
 <section class="home-section">
-<div class="home-section-head"><div><span class="eyebrow">Need to know</span><h2>Frequently asked questions</h2><p>Learn how the platform works.</p></div><a class="home-text-link" href="faq.html">Visit FAQ ↗</a></div>
+<div class="home-section-head"><div><span class="eyebrow">Need to know
+
+<a class="home-visual-feature" href="players.html">
+ <div class="visual-copy"><span class="visual-kicker">Player profile · Class of 2029</span><h2>Luka Prostran | Shovel Town National Team</h2><p>Get to know the Cardinal Spellman guard featured in our player coverage.</p><span class="visual-link">Explore the story ↗</span></div>
+ <img src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxm4xghrgley14k9zfdbnpur/mcp-file/1798148105321-315260dc-6cc8-4dea-aa40-b0a12cbcdfec.webp" alt="Luka Prostran player feature graphic" loading="lazy">
+</a>
+</span><h2>Frequently asked questions</h2><p>Learn how the platform works.</p></div><a class="home-text-link" href="faq.html">Visit FAQ ↗</a></div>
 <div class="faq-list">
 <details class="faq-item"><summary>What is DMVExposureHoops?</summary><p>A basketball media and exposure platform covering players, rankings, watchlists and stories across Washington, D.C., Maryland and Virginia.</p></details>
 <details class="faq-item"><summary>Who can be featured?</summary><p>Players from across the DMV can submit information for consideration. All submissions are reviewed before publication.</p></details>
@@ -139,7 +185,7 @@
 <footer>© <span id="year"></span> DMVExposureHoops · Finding the best players in the DMV.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="Players.js?v=20261222-home-refresh"></script>
-<script src="Articles.js?v=20261224-basir-performance-article"></script>
+<script src="Articles.js?v=20261224-home-randomized-feed"></script>
 <script>
 (function(){
  const grid=document.getElementById('homePlayerGrid');
@@ -160,11 +206,15 @@
   body.append(h,pos,details,more);a.append(top,body);grid.append(a);
  });
  const articleGrid=document.getElementById('homeArticleGrid');
- const items=Array.isArray(window.articles)?window.articles.slice(0,2):[];
+ const sourceArticles=Array.isArray(window.articles)?window.articles:[];
+ const shuffledArticles=sourceArticles.map((item,index)=>({item,index}));
+ for(let i=shuffledArticles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffledArticles[i],shuffledArticles[j]]=[shuffledArticles[j],shuffledArticles[i]];}
+ const items=shuffledArticles.slice(0,3);
  articleGrid.innerHTML='';
  if(!items.length){articleGrid.innerHTML='<div class="home-empty">More player stories and coverage coming soon.</div>';return;}
- items.forEach(item=>{
-  const card=document.createElement('a');card.className='home-feed-card';card.href='article.html?id='+window.articles.indexOf(item);card.style.textDecoration='none';card.style.color='inherit';
+ items.forEach(entry=>{
+  const item=entry.item;
+  const card=document.createElement('a');card.className='home-feed-card';card.href='article.html?id='+entry.index;card.style.textDecoration='none';card.style.color='inherit';
   const type=document.createElement('span');type.className='feed-type';type.textContent='DMVExposureHoops coverage';
   const title=document.createElement('h3');title.textContent=item.title||'DMV Basketball Update';
   const p=document.createElement('p');const raw=item.content||item.description||'';p.textContent=raw.slice(0,180)+(raw.length>180?'…':'');
@@ -174,5 +224,5 @@
 </script>
 <script src="SearchIndex.js?v=20261224-basir-performance-article"></script>
 <script src="site-search.js?v=20261222-home-refresh"></script>
-<script src="site-shell.js?v=20261224-performance-spotlight"></script>
+<script src="site-shell.js?v=20261224-home-visuals"></script>
 </body></html>
