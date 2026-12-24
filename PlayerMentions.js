@@ -1,6 +1,18 @@
 /* Generated from all published rankings, watchlists, and articles. Keep in sync when adding coverage. */
 window.playerMentions = {
-  "damarismith": [\n    {\n      "type": "article",\n      "label": "Coastal California offer feature",\n      "url": "article.html?id=0"\n    },\n    {\n      "type": "ranking",\n      "label": "Class of 2029 rankings",\n      "url": "2029-rankings.html"\n    }\n  ],\n  "jlonlyons": [
+  "damarismith": [
+    {
+      "type": "article",
+      "label": "Coastal California offer feature",
+      "url": "article.html?id=0"
+    },
+    {
+      "type": "ranking",
+      "label": "Class of 2029 rankings",
+      "url": "2029-rankings.html"
+    }
+  ],
+  "jlonlyons": [
     {
       "type": "ranking",
       "label": "Class of 2027 rankings",
@@ -2137,7 +2149,7 @@ window.playerMentions = {
       "label": "Class of 2031 october watchlist",
       "url": "2031-watchlist.html"
     }
-  ]
+  ],
   "kaedyncole": [
     {
       "type": "ranking",
