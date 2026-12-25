@@ -82,11 +82,15 @@
    const label=document.createElement('strong');label.textContent=entry.label;wrap.append(label);
    const loading=document.createElement('p');loading.className='meta';loading.textContent='Loading secure file…';wrap.append(loading);card.append(wrap);
    try{
-    const data=entry.url?{signedUrl:entry.url}:(await db.storage.from('player-media').createSignedUrl(entry.path,3600)).data;
-    if(!data?.signedUrl)throw new Error('Secure file URL unavailable.');
+    const extension=(entry.path||entry.url||'').split('?')[0].split('.').pop().toLowerCase();
+    const safeExtension=/^[a-z0-9]{2,6}$/.test(extension)?extension:(entry.kind==='video'?'mp4':'jpg');
+    const fileName='dmvexposurehoops-'+entry.label.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.'+safeExtension;
+    const data=entry.url?{signedUrl:entry.url}:(await db.storage.from('player-media').createSignedUrl(entry.path,3600,{download:fileName})).data;
+    if(!data?.signedUrl)throw new Error('Secure file URL unavailable. Check the private player-media bucket and administrator storage permissions.');
     if(entry.kind==='image'){const img=document.createElement('img');img.src=data.signedUrl;img.alt='Submitted player photo';img.loading='lazy';img.style.cssText='display:block;max-width:260px;max-height:300px;object-fit:contain;border-radius:8px;margin-top:10px';wrap.append(img);}
     else{const videoEl=document.createElement('video');videoEl.src=data.signedUrl;videoEl.controls=true;videoEl.preload='metadata';videoEl.playsInline=true;videoEl.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:8px;margin-top:10px';wrap.append(videoEl);}
-    const download=document.createElement('a');download.href=data.signedUrl;download.target='_blank';download.rel='noopener';download.textContent='Open / save '+entry.label.toLowerCase();download.style.cssText='display:inline-block;margin-top:10px';wrap.append(download);
+    const download=document.createElement('a');download.href=data.signedUrl;download.download=fileName;download.target='_blank';download.rel='noopener';download.textContent='Download '+entry.label.toLowerCase();download.style.cssText='display:inline-block;margin:10px 12px 0 0;padding:9px 12px;background:#ff7417;color:#17110c;border-radius:7px;font-weight:800;text-decoration:none';wrap.append(download);
+    const open=document.createElement('a');open.href=data.signedUrl;open.target='_blank';open.rel='noopener';open.textContent='Open clip in new tab';open.style.cssText='display:inline-block;margin-top:10px';wrap.append(open);
     loading.remove();
    }catch(err){loading.textContent='File unavailable: '+err.message;}
   }
