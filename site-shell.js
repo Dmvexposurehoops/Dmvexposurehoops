@@ -7,6 +7,8 @@
     ["Rankings","rankings.html"],
     ["Frequently Asked Questions","faq.html"],
     ["Get Exposure","exposure.html"],
+    ["Recruiting Center","recruiting-center.html"],
+    ["Compare Players","players.html#playerGrid"],
     ["Player Account","account.html"]
   ];
   const style = document.createElement("style");
