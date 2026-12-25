@@ -89,8 +89,25 @@
     if(!data?.signedUrl)throw new Error('Secure file URL unavailable. Check the private player-media bucket and administrator storage permissions.');
     if(entry.kind==='image'){const img=document.createElement('img');img.src=data.signedUrl;img.alt='Submitted player photo';img.loading='lazy';img.style.cssText='display:block;max-width:260px;max-height:300px;object-fit:contain;border-radius:8px;margin-top:10px';wrap.append(img);}
     else{const videoEl=document.createElement('video');videoEl.src=data.signedUrl;videoEl.controls=true;videoEl.preload='metadata';videoEl.playsInline=true;videoEl.style.cssText='display:block;width:100%;max-width:520px;max-height:340px;background:#000;border-radius:8px;margin-top:10px';wrap.append(videoEl);}
-    const download=document.createElement('a');download.href=data.signedUrl;download.download=fileName;download.target='_blank';download.rel='noopener';download.textContent='Download '+entry.label.toLowerCase();download.style.cssText='display:inline-block;margin:10px 12px 0 0;padding:9px 12px;background:#ff7417;color:#17110c;border-radius:7px;font-weight:800;text-decoration:none';wrap.append(download);
-    const open=document.createElement('a');open.href=data.signedUrl;open.target='_blank';open.rel='noopener';open.textContent='Open clip in new tab';open.style.cssText='display:inline-block;margin-top:10px';wrap.append(open);
+    const save=document.createElement('button');save.type='button';save.textContent=entry.kind==='video'?'Save to Camera Roll':'Save to Photos';save.style.cssText='display:inline-block;margin:10px 12px 0 0;padding:10px 14px;background:#ff7417;color:#17110c;border:0;border-radius:7px;font-weight:800;cursor:pointer';
+    save.addEventListener('click',async()=>{
+     const original=save.textContent;save.disabled=true;save.textContent='Preparing file…';
+     try{
+      const response=await fetch(data.signedUrl);if(!response.ok)throw new Error('Could not retrieve the original file.');
+      const blob=await response.blob();const mime=blob.type||(entry.kind==='video'?'video/mp4':'image/jpeg');
+      const file=new File([blob],fileName,{type:mime});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+       await navigator.share({files:[file],title:entry.label,text:entry.kind==='video'?'Save this video to Photos.':'Save this photo to Photos.'});
+       save.textContent='Share sheet opened';
+      }else{
+       const objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=fileName;link.style.display='none';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+       save.textContent='File downloaded';
+       const note=document.createElement('p');note.className='meta';note.textContent='If you are on iPhone, open the downloaded file and use Share → Save Video to add it to Photos.';wrap.append(note);
+      }
+     }catch(error){if(error.name==='AbortError'){save.textContent='Save cancelled';}else{save.textContent='Try saving again';const note=document.createElement('p');note.className='meta';note.textContent='Could not prepare file: '+error.message;wrap.append(note);}}
+     finally{save.disabled=false;if(save.textContent==='Preparing file…')save.textContent=original;}
+    });
+    wrap.append(save);
     loading.remove();
    }catch(err){loading.textContent='File unavailable: '+err.message;}
   }
