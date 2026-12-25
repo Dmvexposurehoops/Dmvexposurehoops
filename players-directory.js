@@ -11,6 +11,7 @@
     const empty = document.getElementById("empty");
     const compareBar=document.getElementById("compareBar"),compareCount=document.getElementById("compareCount"),compareButton=document.getElementById("compareButton"),clearCompare=document.getElementById("clearCompare"),compareResult=document.getElementById("compareResult");
     const selected=new Set();
+    const initialParams=new URLSearchParams(location.search);
     if (!grid || !search || !classFilter || !schoolFilter || !positionFilter || !stateFilter || !count || !empty) return;
 
     const records = (Array.isArray(window.players) ? window.players : []).filter(function (p) {
@@ -111,7 +112,7 @@
       const selectedState = stateFilter.value;
       const matches = records.filter(function (p) {
         const positions = positionParts(p.position, p.secondary_position || p.secondaryPosition); p.position = positions.primary; p.secondary_position = positions.secondary;
-        const values = [p.name, p.school, p.position, p.secondary_position, p.aauTeam, p.classYear, p.state, p.stateCode];
+        const values = [p.name, p.school, p.position, p.secondary_position, p.aauTeam, p.classYear, p.height, p.weight, p.state, p.stateCode];
         const searchable = values.map(function (v) { return v == null ? "" : String(v); }).join(" ").toLowerCase();
         return (!selectedClass || String(p.classYear || "") === selectedClass) &&
           (!selectedSchool || String(p.school || "") === selectedSchool) &&
@@ -175,10 +176,15 @@
     [search].forEach(function (el) { el.addEventListener("input", render); });
     [classFilter, schoolFilter, positionFilter, stateFilter].forEach(function (el) { el.addEventListener("change", render); });
     function updateCompare(){if(!compareBar)return;compareBar.hidden=selected.size===0;compareCount.textContent=selected.size+" selected";compareResult.hidden=true;compareResult.replaceChildren();}
-    function showComparison(){const chosen=records.filter(p=>selected.has(p.name));if(!chosen.length)return;compareResult.hidden=false;compareResult.replaceChildren();const title=document.createElement("h3");title.textContent="Player comparison";const table=document.createElement("table");const fields=[["Class","classYear"],["School","school"],["Height","height"],["Position","position"],["Secondary position","secondaryPosition"],["AAU team","aauTeam"]];const head=document.createElement("tr");head.append(document.createElement("th"));chosen.forEach(p=>{const th=document.createElement("th");th.textContent=p.name;head.append(th);});table.append(head);fields.forEach(([label,key])=>{const row=document.createElement("tr"),th=document.createElement("th");th.textContent=label;row.append(th);chosen.forEach(p=>{const td=document.createElement("td");td.textContent=p[key]||p[key==="secondaryPosition"?"secondary_position":key]||"—";row.append(td);});table.append(row);});compareResult.append(title,table);compareResult.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    function showComparison(){const chosen=records.filter(p=>selected.has(p.name));if(!chosen.length)return;compareResult.hidden=false;compareResult.replaceChildren();const title=document.createElement("h3");title.textContent="Player comparison";const table=document.createElement("table");const fields=[["Class","classYear"],["School","school"],["State","state"],["Height","height"],["Weight","weight"],["Primary position","position"],["Secondary position","secondaryPosition"],["AAU team","aauTeam"],["Bio","bio"],["Highlights","highlightLink"]];const head=document.createElement("tr");head.append(document.createElement("th"));chosen.forEach(p=>{const th=document.createElement("th");th.textContent=p.name;head.append(th);});table.append(head);fields.forEach(([label,key])=>{const row=document.createElement("tr"),th=document.createElement("th");th.textContent=label;row.append(th);chosen.forEach(p=>{const td=document.createElement("td");td.textContent=p[key]||p[key==="secondaryPosition"?"secondary_position":key]||"—";row.append(td);});table.append(row);});compareResult.append(title,table);compareResult.scrollIntoView({behavior:"smooth",block:"nearest"});}
     if(compareButton)compareButton.addEventListener("click",showComparison);
     if(clearCompare)clearCompare.addEventListener("click",function(){selected.clear();updateCompare();render();});
     refreshFilters();
+    if(initialParams.get("q"))search.value=initialParams.get("q");
+    if(initialParams.get("class"))classFilter.value=initialParams.get("class");
+    if(initialParams.get("school"))schoolFilter.value=initialParams.get("school");
+    if(initialParams.get("position"))positionFilter.value=initialParams.get("position");
+    if(initialParams.get("state"))stateFilter.value=initialParams.get("state");
     render();
     updateCompare();
     if (window.supabase && window.DMV_SUPABASE_URL && window.DMV_SUPABASE_PUBLISHABLE_KEY) {
