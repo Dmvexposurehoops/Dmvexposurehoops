@@ -7,6 +7,8 @@
     ["Rankings","rankings.html"],
     ["Frequently Asked Questions","faq.html"],
     ["Get Exposure","exposure.html"],
+    ["College Directory","college-directory.html"],
+    ["Recruiting Needs","college-directory.html#recruiting-needs"],
     ["Recruiting Center","recruiting-center.html"],
     ["College Coach Contacts","college-contacts.html"],
     ["Compare Players","players.html#playerGrid"],
