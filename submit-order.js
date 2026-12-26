@@ -10,7 +10,9 @@ const catalog={
  'writeup-highlights-post':['Writeup + Highlights Post',7],
  'graphic-highlights-post':['Graphic + Highlights Post',7],
  'graphic-writeup-highlights-post':['Graphic + Writeup + Highlights Post',10],
- 'watchlist-month':['Monthly Watchlist',2]
+ 'watchlist-month':['Monthly Watchlist',2],
+ 'recruiting-outreach':['Recruiting Outreach Package',15],
+ 'premium-exposure':['Premium Exposure Package',25]
 };
 function show(msg,type){status.hidden=false;status.className='order-status '+(type||'');status.textContent=msg;}
 let items=[];try{items=JSON.parse(sessionStorage.getItem('dmvExposureCart')||'[]');}catch(e){}
@@ -46,6 +48,8 @@ form.addEventListener('submit',async e=>{
   attachmentUrl=uploadedClips[0]||'';
   const total=valid.reduce((n,x)=>n+x.price*x.qty,0);
   const lines=[
+   'Package details: '+(valid.some(x=>x.id==='recruiting-outreach'||x.id==='premium-exposure')?'Recruiting outreach included. Create coach-matched individualized email drafts for review; do not send automatically.':'Standard exposure request.'),
+   'AAU / club team: '+$('aau').value.trim(),
    'Order items: '+valid.map(x=>x.name+' x '+x.qty+' ($'+(x.price*x.qty).toFixed(2)+')').join('; '),
    'Order total: $'+total.toFixed(2),
    'Player name: '+$('playerName').value.trim(),
@@ -59,6 +63,10 @@ form.addEventListener('submit',async e=>{
    'Instagram: '+$('instagram').value.trim(),
    'Preferred payment method: '+$('paymentMethod').value,
    'Contact email: '+$('contactEmail').value.trim(),
+   'Upcoming schedule: '+$('schedule').value.trim(),
+   'Highlight link: '+$('highlightLink').value.trim(),
+   'Player personal introduction / why college: '+$('personalMessage').value.trim(),
+   'College preferences: '+$('collegePreferences').value.trim(),
    'Instructions: '+$('instructions').value.trim(),
    'Uploaded photo URL: '+(photoUrl||'None'),
    ...uploadedClips.map((url,i)=>'Video clip '+(i+1)+' URL: '+url),
